@@ -14,6 +14,7 @@ const items = [
 ] satisfies TabsItem[];
 
 const authModel = reactive({
+	username: "",
 	email: "",
 	password: "",
 	confirmPassword: "",
@@ -42,8 +43,8 @@ const handleRegister = () => {
 			</p>
 
 			<UForm :state="authModel" class="flex flex-col gap-4 px-4">
-				<UFormField label="Email" name="email" required size="lg">
-					<UInput v-model="authModel.email" icon="i-lucide-user" type="email" class="w-full" placeholder="Enter your email" />
+				<UFormField label="Username" name="username" required size="lg">
+					<UInput v-model="authModel.username" icon="i-lucide-user" type="text" class="w-full" placeholder="Enter your username" />
 				</UFormField>
 				<UFormField label="Password" name="password" required size="lg">
 					<UInput
@@ -88,8 +89,11 @@ const handleRegister = () => {
 			</p>
 
 			<UForm :state="authModel" class="flex flex-col gap-4 px-4">
+				<UFormField label="Username" name="username" required size="lg">
+					<UInput v-model="authModel.username" icon="i-lucide-user" type="text" class="w-full" placeholder="Enter your username" />
+				</UFormField>
 				<UFormField label="Email" name="email" required size="lg">
-					<UInput v-model="authModel.email" icon="i-lucide-user" type="email" class="w-full" placeholder="Enter your email" />
+					<UInput v-model="authModel.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
 				</UFormField>
 				<UFormField label="Password" name="password" required size="lg">
 					<UInput
@@ -142,7 +146,7 @@ const handleRegister = () => {
 				<UFormField name="remember" required size="lg">
 					<UCheckbox v-model="authModel.acceptTerms">
 						<template #label>
-							<div class="text-black/60">
+							<div class="text-muted">
 								Dengan mendaftar di Garudaku, berarti saya telah menyetujui
 								<span class="font-bold">syarat dan ketentuan</span> yang berlaku.
 							</div>
