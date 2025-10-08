@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+	--font-sans: "Ubuntu", sans-serif;
+
+	--color-primary: #d11117;
+}
+
+:root {
+	--ui-bg: rgb(241, 243, 244);
+	--ui-container: var(--container-lg);
+}
+
+button {
+	@apply cursor-pointer;
+}
+
+.auth-topup {
+	background-image: url(https://assets.garudaku.com/contents/footer/16355224841741758315.webp);
+	background-repeat: no-repeat;
+	background-size: cover;
+	color: rgb(255, 255, 255);
+}

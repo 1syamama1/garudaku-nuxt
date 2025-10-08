@@ -1,0 +1,11 @@
+export default defineAppConfig({
+	ui: {
+		colors: {
+			primary: "red",
+			neutral: "neutral",
+		},
+		container: {
+			base: "w-full min-h-screen max-w-(--ui-container) bg-white shadow-lg mx-auto",
+		},
+	},
+});
