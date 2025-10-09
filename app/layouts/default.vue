@@ -8,11 +8,7 @@ import AppNavbar from "~/components/AppNavbar.vue";
 	<UContainer class="!px-0">
 		<AppHeader />
 
-		<div class="pt-[90px] pb-[90px]">
 			<slot />
-
-			<AppFooter />
-		</div>
 
 		<AppNavbar />
 	</UContainer>

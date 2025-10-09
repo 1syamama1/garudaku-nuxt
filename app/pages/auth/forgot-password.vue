@@ -63,7 +63,7 @@ const handleForgotPassword = async () => {
 
 			<div class="w-full flex flex-col items-center justify-center gap-2">
 				<!-- Title -->
-				<div class="text-[22px] text-black font-bold">Lupa kata sandi</div>
+				<div class="text-[22px] text-neutral font-bold">Lupa kata sandi</div>
 
 				<!-- Separator Line -->
 				<div class="w-[70px] h-[3px] bg-black"></div>

@@ -141,7 +141,7 @@ const handleSubmitOTP = async () => {
 					<div class="text-[14px] text-center font-normal">Kode verifikasi OTP telah dikirim melalui SMS ke:</div>
 				</div>
 
-				<div class="text-[24px] text-black text-center font-bold">{{ otpModel.phone }}</div>
+				<div class="text-[24px] text-neutral text-center font-bold">{{ otpModel.phone }}</div>
 
 				<UPinInput v-model="otpModel.code" type="number" otp length="6" size="xl" />
 
