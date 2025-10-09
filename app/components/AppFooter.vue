@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-	<div class="w-full flex flex-col items-center justify-center px-0 pt-24">
+	<div class="w-full flex flex-col items-center justify-center">
 		<!-- Topup Banner -->
 		<div class="auth-topup w-full h-auto flex flex-col items-start justify-center gap-4 px-4 py-4">
 			<div class="w-full text-[16px] text-white font-bold">Topup Game Praktis, Sekarang Juga!</div>

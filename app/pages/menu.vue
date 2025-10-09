@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-	<div class="w-full h-full flex flex-1 flex-col items-center justify-start gap-5 bg-[#f6f6f6] px-4 pt-[90px] pb-[90px]">
+	<div class="w-full h-full flex flex-1 flex-col items-center justify-start gap-5 bg-[#f6f6f6] px-4 pt-8 pb-20">
 		<!-- User Information -->
 		<div class="w-full flex items-center justify-between">
 			<div class="flex items-center justify-center gap-2">
