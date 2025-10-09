@@ -1,5 +1,10 @@
 <template>
-	<UApp>
+	<UApp
+		:toaster="{
+			duration: 3000,
+			position: 'top-right',
+		}"
+	>
 		<NuxtLoadingIndicator />
 
 		<NuxtLayout>

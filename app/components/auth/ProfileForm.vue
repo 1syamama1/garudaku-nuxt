@@ -280,7 +280,6 @@ const handleSubmit = async () => {
 					variant="outline"
 					block
 					size="xl"
-					class="self-end"
 				/>
 				<UButton
 					v-if="stepper?.hasNext"
@@ -291,7 +290,6 @@ const handleSubmit = async () => {
 					variant="solid"
 					block
 					size="xl"
-					class="self-end"
 				/>
 			</div>
 		</template>
@@ -416,7 +414,6 @@ const handleSubmit = async () => {
 					variant="outline"
 					block
 					size="xl"
-					class="self-end"
 				/>
 				<UButton
 					v-if="stepper?.hasNext"
@@ -427,7 +424,6 @@ const handleSubmit = async () => {
 					variant="solid"
 					block
 					size="xl"
-					class="self-end"
 				/>
 			</div>
 		</template>
@@ -453,17 +449,16 @@ const handleSubmit = async () => {
 						variant="outline"
 						block
 						size="xl"
-						class="self-end"
 					/>
 					<UButton
 						@click="handleSubmit"
+						:disabled="!profile.city"
 						loading-auto
 						label="Continue"
 						type="button"
 						variant="solid"
 						block
 						size="xl"
-						class="self-end"
 					/>
 				</div>
 			</div>

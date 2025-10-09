@@ -45,6 +45,7 @@ export default defineNuxtConfig({
 		"@vueuse/nuxt",
 		"dayjs-nuxt",
 		"nuxt-vitalizer",
+		"nuxt-countdown",
 	],
 
 	css: ["~/assets/css/main.css"],
