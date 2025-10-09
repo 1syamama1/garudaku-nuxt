@@ -9,10 +9,10 @@
 
 :root {
 	--ui-bg: rgb(241, 243, 244);
-	--ui-container: var(--container-lg);
+	--ui-container: var(--container-xl);
 }
 
-button {
+button:not(:disabled) {
 	@apply cursor-pointer;
 }
 

@@ -1,6 +1,9 @@
 <template>
 	<UApp>
 		<NuxtLoadingIndicator />
-		<NuxtPage />
+
+		<NuxtLayout>
+			<NuxtPage :keepalive="true" />
+		</NuxtLayout>
 	</UApp>
 </template>

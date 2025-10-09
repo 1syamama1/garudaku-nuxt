@@ -5,7 +5,7 @@ export default defineAppConfig({
 			neutral: "neutral",
 		},
 		container: {
-			base: "w-full min-h-screen max-w-(--ui-container) bg-white shadow-lg mx-auto",
+			base: "w-full min-h-screen max-w-(--ui-container) bg-white shadow-xl mx-auto relative",
 		},
 	},
 });

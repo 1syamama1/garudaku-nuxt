@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import AppFooter from "~/components/AppFooter.vue";
 import AuthForm from "~/components/auth/AuthForm.vue";
+
+definePageMeta({
+	layout: "clean",
+});
 </script>
 
 <template>
-	<UContainer class="!px-0 pt-6">
+	<UPage class="pt-24">
 		<LazyNuxtImg src="https://assets.garudaku.com/contents/logo/10584792751738920225.svg" class="w-full h-[150px]" />
 
 		<div class="w-full flex flex-col items-center justify-center py-6">
@@ -13,7 +16,5 @@ import AuthForm from "~/components/auth/AuthForm.vue";
 		</div>
 
 		<AuthForm />
-
-		<AppFooter />
-	</UContainer>
+	</UPage>
 </template>
