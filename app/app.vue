@@ -5,10 +5,11 @@
 			position: 'top-right',
 		}"
 	>
-		<NuxtLoadingIndicator />
-
-		<NuxtLayout>
-			<NuxtPage :keepalive="true" />
-		</NuxtLayout>
+		<UMain>
+			<NuxtLoadingIndicator />
+			<NuxtLayout>
+				<NuxtPage :keepalive="true" />
+			</NuxtLayout>
+		</UMain>
 	</UApp>
 </template>

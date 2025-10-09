@@ -56,10 +56,10 @@ const handleForgotPassword = async () => {
 	<div class="relative w-full h-screen flex flex-col items-center justify-between py-6">
 		<div class="w-full h-full flex flex-col items-center justify-start gap-8 px-4">
 			<!-- Back Button -->
-			<NuxtLink to="/auth" class="w-full flex items-center justify-start gap-1">
+			<ULink to="/auth" class="w-full flex items-center justify-start gap-1">
 				<UIcon name="i-lucide-arrow-left" class="text-[16px] text-primary" />
 				<div class="text-[14px] font-normal text-primary">Kembali</div>
-			</NuxtLink>
+			</ULink>
 
 			<div class="w-full flex flex-col items-center justify-center gap-2">
 				<!-- Title -->

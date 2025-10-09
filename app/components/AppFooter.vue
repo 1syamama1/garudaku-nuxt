@@ -47,7 +47,7 @@
 			<div class="w-full flex flex-col items-start justify-center gap-2">
 				<div class="text-[16px] text-white font-bold">Kontak</div>
 				<div class="text-[14px] text-white">(021) 22235879</div>
-				<NuxtLink href="mailto:partnership@garudaku.com" class="text-[14px] text-white">partnership@garudaku.com</NuxtLink>
+				<ULink href="mailto:partnership@garudaku.com" class="text-[14px] text-white">partnership@garudaku.com</ULink>
 			</div>
 
 			<!-- Company Additional -->
@@ -55,30 +55,30 @@
 				<!-- Feature -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-[16px] text-white font-bold">Fitur</div>
-					<NuxtLink to="/tournament" class="text-[14px] text-white">Turnamen</NuxtLink>
-					<NuxtLink to="/academy" class="text-[14px] text-white">Akademi Garudaku</NuxtLink>
-					<NuxtLink to="/event" class="text-[14px] text-white">Event</NuxtLink>
-					<NuxtLink to="/esport" class="text-[14px] text-white">Esport Masterclass</NuxtLink>
-					<NuxtLink to="/topup" class="text-[14px] text-white">Top Up Voucher</NuxtLink>
+					<ULink to="/tournament" class="text-[14px] text-white">Turnamen</ULink>
+					<ULink to="/academy" class="text-[14px] text-white">Akademi Garudaku</ULink>
+					<ULink to="/event" class="text-[14px] text-white">Event</ULink>
+					<ULink to="/esport" class="text-[14px] text-white">Esport Masterclass</ULink>
+					<ULink to="/topup" class="text-[14px] text-white">Top Up Voucher</ULink>
 				</div>
 
 				<!-- Legal -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-[16px] text-white font-bold">Legal</div>
-					<NuxtLink to="/legal-notice" class="text-[14px] text-white">Legal Notice</NuxtLink>
-					<NuxtLink to="/privacy-policy" class="text-[14px] text-white">Privacy Policy</NuxtLink>
-					<NuxtLink to="/terms-and-conditions" class="text-[14px] text-white">Terms and Conditions</NuxtLink>
-					<NuxtLink to="/faq" class="text-[14px] text-white">Frequently Asked Questions</NuxtLink>
+					<ULink to="/legal-notice" class="text-[14px] text-white">Legal Notice</ULink>
+					<ULink to="/privacy-policy" class="text-[14px] text-white">Privacy Policy</ULink>
+					<ULink to="/terms-and-conditions" class="text-[14px] text-white">Terms and Conditions</ULink>
+					<ULink to="/faq" class="text-[14px] text-white">Frequently Asked Questions</ULink>
 				</div>
 
 				<!-- Social Media -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-[16px] text-white font-bold">Social Media</div>
-					<NuxtLink to="https://www.instagram.com/garudaku/" target="_blank" class="text-[14px] text-white">Instagram</NuxtLink>
-					<NuxtLink to="https://www.tiktok.com/@garudaku" target="_blank" class="text-[14px] text-white">Tiktok</NuxtLink>
-					<NuxtLink to="https://twitter.com/garudaku" target="_blank" class="text-[14px] text-white">X</NuxtLink>
-					<NuxtLink to="https://www.facebook.com/garudaku" target="_blank" class="text-[14px] text-white">Facebook</NuxtLink>
-					<NuxtLink to="https://www.youtube.com/@garudaku" target="_blank" class="text-[14px] text-white">Youtube</NuxtLink>
+					<ULink to="https://www.instagram.com/garudaku/" target="_blank" class="text-[14px] text-white">Instagram</ULink>
+					<ULink to="https://www.tiktok.com/@garudaku" target="_blank" class="text-[14px] text-white">Tiktok</ULink>
+					<ULink to="https://twitter.com/garudaku" target="_blank" class="text-[14px] text-white">X</ULink>
+					<ULink to="https://www.facebook.com/garudaku" target="_blank" class="text-[14px] text-white">Facebook</ULink>
+					<ULink to="https://www.youtube.com/@garudaku" target="_blank" class="text-[14px] text-white">Youtube</ULink>
 				</div>
 			</div>
 		</div>
