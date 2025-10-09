@@ -24,5 +24,3 @@ export interface NewsItem {
 
 // Event categories
 export type EventCategory = string;
-
-
