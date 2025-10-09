@@ -111,7 +111,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-	<UStepper ref="stepper" :items="items" class="w-full h-screen justify-between py-4" :ui="{ content: 'relative' }">
+	<UStepper ref="stepper" :items="items" disabled class="w-full h-screen justify-between py-4" :ui="{ content: 'relative' }">
 		<template #basic-info>
 			<UForm :state="profile" class="size-full flex flex-col gap-4 px-4">
 				<div class="w-full flex flex-col items-center justify-center gap-2">
@@ -129,6 +129,7 @@ const handleSubmit = async () => {
 
 					<!-- Upload Avatar -->
 					<div
+						@click="handleFileUpload"
 						class="relative size-[140px] flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
 					>
 						<template v-if="profile.avatar">
@@ -429,12 +430,12 @@ const handleSubmit = async () => {
 		</template>
 
 		<template #verification>
-			<div class="relative size-full flex flex-col items-center justify-center gap-6 px-2">
-				<div class="w-[80%] h-full flex flex-col items-center justify-center gap-2">
+			<div class="relative size-full flex flex-col items-center justify-center px-2">
+				<div class="w-[80%] flex flex-col items-center justify-center gap-2">
 					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[50%]" />
 
 					<div class="text-[28px] text-center text-black font-bold">Verifikasi Nomor Kamu Sekarang</div>
-					<div class="text-[16px] text-center text-black font-normal">
+					<div class="text-[16px] text-center text-muted font-normal text-balance">
 						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
 					</div>
 				</div>
@@ -450,16 +451,7 @@ const handleSubmit = async () => {
 						block
 						size="xl"
 					/>
-					<UButton
-						@click="handleSubmit"
-						:disabled="!profile.city"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						block
-						size="xl"
-					/>
+					<UButton @click="handleSubmit" loading-auto label="Continue" type="button" variant="solid" block size="xl" />
 				</div>
 			</div>
 		</template>
