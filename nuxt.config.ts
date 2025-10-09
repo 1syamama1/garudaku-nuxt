@@ -26,14 +26,14 @@ export default defineNuxtConfig({
 		dbName: "garudaku",
 
 		// Session Config
-		session: {
-			name: "auth-session",
-			password: "superDup3RS3creTPassw0Rd",
-			cookie: {
-				sameSite: "lax",
-				secure: import.meta.env.PROD,
-			},
-		},
+		// session: {
+		// 	name: "auth-session",
+		// 	password: "superDup3RS3creTPassw0Rd",
+		// 	cookie: {
+		// 		sameSite: "lax",
+		// 		secure: import.meta.env.PROD,
+		// 	},
+		// },
 	},
 
 	modules: [
