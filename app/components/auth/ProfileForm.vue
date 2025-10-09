@@ -35,7 +35,6 @@ const profile = reactive({
 	phoneNumber: "",
 	gender: "",
 	dob: "",
-	age: 0,
 	password: "",
 	province: "",
 	city: "",
@@ -103,7 +102,7 @@ const handleSubmit = async () => {
 		console.log("Submitting profile...");
 
 		await new Promise<void>(res => setTimeout(res, 1000));
-		await navigateTo("/");
+		await navigateTo("/auth/otp");
 	} catch (error) {
 		console.error(error);
 	}
@@ -357,19 +356,9 @@ const handleSubmit = async () => {
 					</UInput>
 				</UFormField>
 
-				<UFormField label="Gender" name="gender" required size="lg">
-					<USelectMenu
-						v-model="profile.gender"
-						:items="['Male', 'Female']"
-						icon="i-lucide-user"
-						placeholder="Select Gender"
-						class="w-full"
-					/>
-				</UFormField>
-
-				<UFormField label="Date of Birth" name="dob" required size="lg">
-					<div class="flex items-center justify-center gap-2">
-						<UPopover class="flex-1">
+				<div class="w-full flex items-center justify-center gap-2">
+					<UFormField label="Date of Birth" name="dob" required size="lg" class="flex-1">
+						<UPopover class="w-full">
 							<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg">
 								{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
 							</UButton>
@@ -378,10 +367,18 @@ const handleSubmit = async () => {
 								<UCalendar v-model="selectedDate" class="p-2" />
 							</template>
 						</UPopover>
+					</UFormField>
 
-						<UInput v-model="profile.age" readonly type="number" placeholder="Enter your age" size="lg" class="w-[49%]" />
-					</div>
-				</UFormField>
+					<UFormField label="Gender" name="gender" required size="lg" class="flex-1">
+						<USelectMenu
+							v-model="profile.gender"
+							:items="['Male', 'Female']"
+							icon="i-lucide-user"
+							placeholder="Select Gender"
+							class="w-full"
+						/>
+					</UFormField>
+				</div>
 
 				<UFormField label="Province" name="province" required size="lg">
 					<USelectMenu

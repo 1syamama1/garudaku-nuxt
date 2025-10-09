@@ -1,19 +1,14 @@
 <script setup lang="ts">
+import { useEvents, useNews } from "#imports";
 import AppFooter from "~/components/AppFooter.vue";
 import HomeCategory from "~/components/HomeCategory.vue";
 import UserInformation from "~/components/UserInformation.vue";
-import type { ApiResponse, Event, NewsItem, EventCategory } from "#shared/types/api";
 
 const activeCategory = ref("Semua");
 
-// Fetch data from API endpoints
-const { data: eventCategoriesData } = await useFetch<ApiResponse<EventCategory[]>>("/api/event-categories");
-const { data: eventsData } = await useFetch<ApiResponse<Event[]>>("/api/events");
-const { data: newsData } = await useFetch<ApiResponse<NewsItem[]>>("/api/news");
-
-const eventCategories = computed(() => eventCategoriesData.value?.data || []);
-const events = computed(() => eventsData.value?.data || []);
-const news = computed(() => newsData.value?.data || []);
+// Use composables for data fetching
+const { events, eventCategories } = useEvents();
+const { news } = useNews();
 </script>
 
 <template>
@@ -57,7 +52,7 @@ const news = computed(() => newsData.value?.data || []);
 		<div class="w-full flex flex-col items-start justify-center gap-4">
 			<div class="w-full flex items-center justify-between">
 				<div class="text-[16px] leading-none text-black font-bold uppercase px-4">BERITA GARUDAKU</div>
-				<ULink to="/profile/edit" class="flex items-center justify-center text-muted">
+				<ULink to="/news" class="flex items-center justify-center text-muted">
 					<div class="text-[16px] text-neutral font-medium">Berita Lainnya</div>
 					<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
 				</ULink>

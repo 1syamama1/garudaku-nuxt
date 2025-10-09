@@ -57,12 +57,12 @@ const handleSubmitOTP = async () => {
 
 	await new Promise(resolve => setTimeout(resolve, 2000));
 
-	toast.add({
-		title: "Failed",
-		description: "OTP tidak valid",
-		color: "error",
-		icon: "i-lucide-circle-x",
-	});
+	// toast.add({
+	// 	title: "Failed",
+	// 	description: "OTP tidak valid",
+	// 	color: "error",
+	// 	icon: "i-lucide-circle-x",
+	// });
 
 	toast.add({
 		title: "Success",
@@ -73,6 +73,8 @@ const handleSubmitOTP = async () => {
 
 	otpModel.code = [];
 	otpModel.attempts++;
+
+	await navigateTo("/");
 };
 </script>
 
