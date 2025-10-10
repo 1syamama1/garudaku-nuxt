@@ -23,10 +23,12 @@ export default defineEventHandler(async event => {
 			},
 		});
 
+		console.log(response);
+
 		// Return the response data
 		return {
 			success: true,
-			data: response.data.list,
+			data: response.data.list || [],
 		};
 	} catch (error: any) {
 		console.error("Error fetching tournaments from external API:", error);
