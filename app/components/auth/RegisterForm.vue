@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { reactive } from "vue";
-
 const authModel = reactive({
 	username: "",
 	email: "",
@@ -18,6 +16,7 @@ const handleRegister = async () => {
 	console.log("Register");
 
 	await new Promise<void>(res => setTimeout(res, 1000));
+
 	await navigateTo("/auth/profile");
 };
 </script>

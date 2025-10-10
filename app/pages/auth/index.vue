@@ -3,6 +3,11 @@ import AuthForm from "~/components/auth/AuthForm.vue";
 
 definePageMeta({
 	layout: "clean",
+	middleware: ["guest"],
+});
+
+useHead({
+	title: "Login | Garudaku",
 });
 </script>
 

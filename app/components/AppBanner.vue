@@ -8,7 +8,7 @@ defineEmits(["closed"]);
 			<div class="text-[14px] text-white font-bold">Sekarang Top Up Game di Garudaku bisa tanpa login.</div>
 			<div class="text-[12px] text-white font-normal">
 				Dapatkan penawaran terbaik cukup dengan nomor whatsapp saja!
-				<ULink class="text-white font-bold underline hover:text-white">Top-Up Sekarang!</ULink>
+				<ULink to="/topup" class="text-white font-bold underline hover:text-white">Top-Up Sekarang!</ULink>
 			</div>
 		</div>
 

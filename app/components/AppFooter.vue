@@ -8,7 +8,14 @@
 			<div class="w-full text-[14px] text-white font-medium">
 				Segera akses Topup Garudaku untuk berbagai macam item game cukup dengan nomor telpon dan dapatkan penawaran terbaik!
 			</div>
-			<UButton type="button" variant="soft" color="neutral" size="xl" class="rounded-sm hover:bg-white hover:text-primary">
+			<UButton
+				to="/topup"
+				type="button"
+				variant="soft"
+				color="neutral"
+				size="xl"
+				class="rounded-sm hover:bg-white hover:text-primary"
+			>
 				<template #default>
 					<div class="w-full text-[12px] text-primary px-2">Top Up Game Favoritmu Sekarang!</div>
 				</template>

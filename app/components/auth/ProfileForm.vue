@@ -128,7 +128,6 @@ const handleSubmit = async () => {
 
 					<!-- Upload Avatar -->
 					<div
-						@click="handleFileUpload"
 						class="relative size-[140px] flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
 					>
 						<template v-if="profile.avatar">

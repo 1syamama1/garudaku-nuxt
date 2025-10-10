@@ -1,0 +1,55 @@
+<script setup lang="ts">
+const activeTab = ref<"turnamen" | "event">("turnamen");
+
+const { events, tournaments } = useEvents();
+
+definePageMeta({
+	middleware: ["auth"],
+});
+
+useHead({
+	title: "Tournament & Event | Garudaku",
+});
+</script>
+
+<template>
+	<div class="w-full h-full flex flex-1 flex-col items-center justify-start pt-4 pb-20 gap-4">
+		<LazyEventBannerSlider :items="tournaments.slice(10)" />
+
+		<!-- Category Tab -->
+		<div class="w-full flex items-center justify-center px-2 py-2 bg-[#f1f1f1] divide-x-2 divide-gray-300">
+			<UButton
+				@click="activeTab = 'turnamen'"
+				variant="link"
+				block
+				class="text-center text-[16px] text-muted rounded-none"
+				:class="{ 'text-primary font-bold': activeTab === 'turnamen' }"
+			>
+				Turnamen
+			</UButton>
+			<UButton
+				@click="activeTab = 'event'"
+				variant="link"
+				block
+				class="text-center text-[16px] text-muted rounded-none"
+				:class="{ 'text-primary font-bold': activeTab === 'event' }"
+			>
+				Event
+			</UButton>
+		</div>
+
+		<template v-if="activeTab === 'turnamen'">
+			<div class="w-full h-full flex flex-col items-center justify-start gap-4">
+				<LazyTournamentCard v-for="item in tournaments" :key="item.link" :item="item" />
+			</div>
+		</template>
+
+		<template v-else-if="activeTab === 'event'">
+			<div class="w-full h-full flex flex-col items-center justify-start gap-4">
+				<LazyEventCard v-for="item in events" :key="item.id" :item="item" />
+			</div>
+		</template>
+
+		<AppFooter />
+	</div>
+</template>

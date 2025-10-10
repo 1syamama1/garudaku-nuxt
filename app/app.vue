@@ -2,7 +2,7 @@
 	<UApp
 		:toaster="{
 			duration: 3000,
-			position: 'top-right',
+			position: 'top-center',
 		}"
 	>
 		<UMain>

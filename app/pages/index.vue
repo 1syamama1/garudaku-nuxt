@@ -7,12 +7,25 @@ import UserInformation from "~/components/UserInformation.vue";
 const activeCategory = ref("Semua");
 
 // Use composables for data fetching
-const { events, eventCategories } = useEvents();
+const { tournaments, eventCategories } = useEvents();
 const { news } = useNews();
+
+definePageMeta({
+	middleware: ["auth"],
+});
+
+useHead({
+	title: "Home | Garudaku",
+	meta: [
+		{ name: "description", content: "Garudaku adalah platform yang menyediakan berbagai macam event dan turnamen." },
+		{ name: "keywords", content: "garudaku, event, turnamen, platform" },
+	],
+	link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+});
 </script>
 
 <template>
-	<div class="w-full h-full flex flex-col items-center justify-start gap-8 bg-white pt-4 pb-20">
+	<div class="w-full h-full flex flex-1 flex-col items-center justify-start gap-8 bg-white pt-4 pb-20">
 		<div class="w-full flex flex-col items-center justify-center gap-8 px-4">
 			<UserInformation />
 
@@ -41,9 +54,9 @@ const { news } = useNews();
 				</button>
 			</div>
 
-			<UCarousel v-slot="{ item }" wheelGestures align="start" :items="events" :ui="{ viewport: 'px-4', item: 'basis-[70%]' }">
-				<NuxtLink :to="item.link">
-					<NuxtImg :src="item.image" class="rounded-lg" loading="lazy" />
+			<UCarousel v-slot="{ item }" align="start" :items="tournaments.slice(10)" :ui="{ viewport: 'px-4', item: 'basis-[70%]' }">
+				<NuxtLink :to="`/tournaments/${item.link}`">
+					<NuxtImg :src="item.banner" class="rounded-lg" loading="lazy" />
 				</NuxtLink>
 			</UCarousel>
 		</div>
@@ -58,14 +71,7 @@ const { news } = useNews();
 				</ULink>
 			</div>
 
-			<UCarousel
-				v-slot="{ item }"
-				wheelGestures
-				align="start"
-				:items="news"
-				class="w-full"
-				:ui="{ viewport: 'px-4', item: 'basis-[45%]' }"
-			>
+			<UCarousel v-slot="{ item }" align="start" :items="news" class="w-full" :ui="{ viewport: 'px-4', item: 'basis-[45%]' }">
 				<NuxtLink :to="item.link" class="w-full flex flex-col items-start justify-center gap-2">
 					<NuxtImg :src="item.image" class="w-full h-[128px] object-cover rounded-md" loading="lazy" />
 
