@@ -57,7 +57,7 @@ const handleLogout = async () => {
 			<div class="flex flex-col items-start justify-center">
 				<div class="text-[12px] text-muted">Poin Saya</div>
 				<div class="flex items-center justify-start gap-1">
-					<div class="text-[16px] font-bold">0</div>
+					<div class="text-[16px] font-bold">{{ userStore.balance }}</div>
 					<NuxtImg src="https://assets.garudaku.com/platform/img/garudaku-poin.008359a.svg" class="size-[16px]" />
 				</div>
 			</div>
