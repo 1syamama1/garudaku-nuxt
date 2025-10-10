@@ -31,15 +31,15 @@ export default defineEventHandler(async event => {
 				ip: getRequestIP(event) || "127.0.0.1",
 			},
 		});
-		
-				if (!response.success) {
-					setResponseStatus(event, 400);
 
-					return {
-						success: false,
-						message: response.message,
-					};
-				}
+		if (!response.success) {
+			setResponseStatus(event, 400);
+
+			return {
+				success: false,
+				message: response.message,
+			};
+		}
 
 		// Return the response data
 		return {
