@@ -4,6 +4,7 @@ export const useEvents = () => {
 	const events = useState<Event[]>("events");
 	const eventCategories = useState<EventCategory[]>("eventCategories");
 	const tournaments = useState<Tournament[]>("tournaments");
+	const tournamentsUrl = useState<string>("tournamentsUrl");
 
 	const fetchEvents = async () => {
 		const { data, error } = await useFetch<ApiResponse<Event[]>>("/api/events");
@@ -11,7 +12,7 @@ export const useEvents = () => {
 		if (error.value) {
 			console.error("Error fetching events:", error.value);
 		}
-
+		
 		if (data.value?.success) {
 			events.value = data?.value?.data;
 		}
@@ -30,15 +31,46 @@ export const useEvents = () => {
 	};
 
 	const fetchTournaments = async () => {
-		const { data, error } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments");
-
+		const { data, error } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists");
+		
 		if (error.value) {
 			console.error("Error fetching tournaments:", error.value);
 		}
 
 		if (data.value?.success) {
 			tournaments.value = data?.value?.data;
+		}else{
+			tournaments.value = [];
 		}
+		
+		
+	};
+
+
+	const joinTournament = async (tournamentId: number) => {
+		console.log(tournamentId);
+		
+		const { data, error } = await useFetch<any>("/api/tournaments/join", {
+			method: 'POST',
+            body: {
+                tournamentId: tournamentId
+            }
+		});
+		
+
+		if (error.value) {
+			console.error("Error joining tournaments:", error.value);
+		}
+
+		if (data.value?.success) {
+			tournamentsUrl.value = data?.value?.data.join_url;
+		}else{
+			tournamentsUrl.value = '';
+		}
+
+		console.log(data?.value?.data);
+		
+		
 	};
 
 	callOnce(async () => {
@@ -49,5 +81,7 @@ export const useEvents = () => {
 		events,
 		eventCategories,
 		tournaments,
+		tournamentsUrl,
+		joinTournament
 	};
 };
