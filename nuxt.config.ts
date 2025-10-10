@@ -25,6 +25,15 @@ export default defineNuxtConfig({
 		dbPassword: "postgres",
 		dbName: "garudaku",
 
+		// API Config
+		apiBaseUrl: process.env.FRONT_API_BASE_URL,
+		apiToken: process.env.FRONT_API_TOKEN,
+
+		public: {
+			// Public runtime config exposed to client-side
+			apiBaseUrl: "sv-api-dev.pborado.com",
+		},
+
 		// Session Config
 		// session: {
 		// 	name: "auth-session",

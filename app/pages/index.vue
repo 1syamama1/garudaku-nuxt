@@ -4,6 +4,9 @@ import AppFooter from "~/components/AppFooter.vue";
 import HomeCategory from "~/components/HomeCategory.vue";
 import UserInformation from "~/components/UserInformation.vue";
 
+import dayjs from 'dayjs'
+import 'dayjs/locale/id'
+
 const activeCategory = ref("Semua");
 
 // Use composables for data fetching
@@ -50,11 +53,37 @@ useHead({
 				</button>
 			</div>
 
-			<UCarousel v-slot="{ item }" align="start" :items="tournaments.slice(10)" :ui="{ viewport: 'px-4', item: 'basis-[70%]' }">
-				<NuxtLink :to="`/tournaments/${item.link}`">
-					<NuxtImg :src="item.banner" class="rounded-lg" loading="lazy" />
-				</NuxtLink>
-			</UCarousel>
+			<!-- Tournament Carousel -->
+			<div v-if="tournaments?.length > 0" class="w-full">
+				<UCarousel
+					v-slot="{ item }"
+					align="start"
+					:items="tournaments"
+					:ui="{ viewport: 'px-4', item: 'basis-[70%] md:basis-[30%]' }"
+				>
+					<NuxtLink :to="`/tournaments/${item.link}`" class="block">
+					<NuxtImg
+						:src="item.banner ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
+						class="rounded-lg w-full h-48 object-cover"
+						loading="lazy"
+					/>
+					<div class="mt-2 text-sm font-semibold text-gray-700">{{ item.RoomName }}</div>
+					<div class="text-xs text-gray-500">{{ dayjs(item.StartTime).format('DD MMMM YYYY, HH:mm') }}</div>
+					</NuxtLink>
+				</UCarousel>
+			</div>
+
+			<!-- Empty State -->
+			<div v-else class="w-full flex flex-col items-center justify-center gap-4 py-12 px-4">
+				<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
+					<UIcon name="i-lucide-trophy" class="text-[32px] text-gray-400" />
+				</div>
+				<div class="text-center">
+					<div class="text-[16px] font-semibold text-gray-700 mb-1">Belum Ada Tournament</div>
+					<div class="text-[14px] text-gray-500">Tournament akan segera hadir, pantau terus ya!</div>
+				</div>
+			</div>
+
 		</div>
 
 		<!-- Berita -->

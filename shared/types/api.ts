@@ -5,6 +5,15 @@ export interface ApiResponse<T> {
 	message?: string;
 }
 
+export interface ApiListResponse<T> {
+    data: {
+        list: T[];
+    };
+    success: boolean;
+    message?: string;
+}
+
+
 // Event types
 export interface Event {
 	id: number;
