@@ -169,12 +169,12 @@ const items = [
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Tanggal Lahir</div>
-								<div class="font-semibold text-slate-900">7 Februari 2000</div>
+								<div class="font-semibold text-slate-900">8 Agustus 1995</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Usia</div>
-								<div class="font-semibold text-slate-900">25 Tahun</div>
+								<div class="font-semibold text-slate-900">30 Tahun</div>
 							</div>
 
 							<div>
