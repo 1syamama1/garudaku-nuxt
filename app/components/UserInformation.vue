@@ -1,8 +1,4 @@
 <script setup lang="ts">
-useHead({
-	title: "Menu | Garudaku",
-});
-
 const userStore = useUserStore();
 </script>
 
