@@ -6,7 +6,7 @@ definePageMeta({
 });
 
 useHead({
-	title: "Berita",
+	title: "Berita | Garudaku",
 });
 </script>
 

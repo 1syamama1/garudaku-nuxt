@@ -76,6 +76,10 @@ const handleSubmitOTP = async () => {
 
 	await navigateTo("/");
 };
+
+useHead({
+	title: "OTP | Garudaku",
+});
 </script>
 
 <template>

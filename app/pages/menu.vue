@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-	title: "Menu",
+	title: "Menu | Garudaku",
 });
 </script>
 

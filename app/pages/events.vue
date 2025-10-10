@@ -4,7 +4,7 @@ const activeTab = ref("event");
 const { events, tournaments } = useEvents();
 
 useHead({
-	title: "Tournament & Event",
+	title: "Tournament & Event | Garudaku",
 });
 </script>
 

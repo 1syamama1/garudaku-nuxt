@@ -50,6 +50,10 @@ const handleForgotPassword = async () => {
 		color: "success",
 	});
 };
+
+useHead({
+	title: "Lupa Kata Sandi | Garudaku",
+});
 </script>
 
 <template>

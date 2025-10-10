@@ -11,7 +11,7 @@ const { tournaments, eventCategories } = useEvents();
 const { news } = useNews();
 
 useHead({
-	title: "Garudaku",
+	title: "Home | Garudaku",
 	meta: [
 		{ name: "description", content: "Garudaku adalah platform yang menyediakan berbagai macam event dan turnamen." },
 		{ name: "keywords", content: "garudaku, event, turnamen, platform" },
