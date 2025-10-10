@@ -26,20 +26,20 @@ export default defineNuxtConfig({
 		dbName: "garudaku",
 
 		// SupernovaApi Config
-		apiBaseURL: import.meta.env.SUPERNOVA_API_BASE_URL,
-		apiClientID: import.meta.env.SUPERNOVA_API_CLIENT_ID,
-		apiClientSecret: import.meta.env.SUPERNOVA_API_CLIENT_SECRET,
-		apiClientToken: import.meta.env.SUPERNOVA_API_CLIENT_TOKEN,
-		apiPasswordID: import.meta.env.SUPERNOVA_API_PASSWORD_ID,
-		apiPasswordSecret: import.meta.env.SUPERNOVA_API_PASSWORD_SECRET,
+		apiBaseURL: process.env.SUPERNOVA_API_BASE_URL,
+		apiClientID: process.env.SUPERNOVA_API_CLIENT_ID,
+		apiClientSecret: process.env.SUPERNOVA_API_CLIENT_SECRET,
+		apiClientToken: process.env.SUPERNOVA_API_CLIENT_TOKEN,
+		apiPasswordID: process.env.SUPERNOVA_API_PASSWORD_ID,
+		apiPasswordSecret: process.env.SUPERNOVA_API_PASSWORD_SECRET,
 
 		api: {
-			baseURL: import.meta.env.SUPERNOVA_API_BASE_URL,
-			clientID: import.meta.env.SUPERNOVA_API_CLIENT_ID,
-			clientSecret: import.meta.env.SUPERNOVA_API_CLIENT_SECRET,
-			clientToken: import.meta.env.SUPERNOVA_API_CLIENT_TOKEN,
-			passwordID: import.meta.env.SUPERNOVA_API_PASSWORD_ID,
-			passwordSecret: import.meta.env.SUPERNOVA_API_PASSWORD_SECRET,
+			baseURL: process.env.SUPERNOVA_API_BASE_URL,
+			clientID: process.env.SUPERNOVA_API_CLIENT_ID,
+			clientSecret: process.env.SUPERNOVA_API_CLIENT_SECRET,
+			clientToken: process.env.SUPERNOVA_API_CLIENT_TOKEN,
+			passwordID: process.env.SUPERNOVA_API_PASSWORD_ID,
+			passwordSecret: process.env.SUPERNOVA_API_PASSWORD_SECRET,
 		},
 
 		// Session Config
@@ -80,10 +80,6 @@ export default defineNuxtConfig({
 
 	$meta: {
 		name: "supernova",
-	},
-
-	vite: {
-		envPrefix: "SUPERNOVA_",
 	},
 
 	dayjs: {
