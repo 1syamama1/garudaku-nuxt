@@ -1,7 +1,7 @@
 import { FrontApiResponse } from "~~/server/types/api-response";
 
 export default defineEventHandler(async event => {
-	const config = useRuntimeConfig();
+	const config = useRuntimeConfig(event);
 
 	try {
 		const authHeader = getRequestHeader(event, "Authorization");
@@ -18,8 +18,8 @@ export default defineEventHandler(async event => {
 		const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/tournament/list`, {
 			method: "GET",
 			headers: {
-				Authorization: `${authHeader}`,
 				"Content-Type": "application/json",
+				Authorization: `${authHeader}`,
 			},
 		});
 

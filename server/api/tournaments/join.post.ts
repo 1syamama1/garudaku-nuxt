@@ -1,7 +1,7 @@
 import { FrontApiResponse } from "~~/server/types/api-response";
 
 export default defineEventHandler(async event => {
-	const config = useRuntimeConfig();
+	const config = useRuntimeConfig(event);
 
 	try {
 		// Untuk POST request, ambil dari body
