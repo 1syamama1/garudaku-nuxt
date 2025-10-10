@@ -7,7 +7,7 @@ export default defineEventHandler(async event => {
 		// Untuk POST request, ambil dari body
 		const body = await readBody(event);
 		const tournamentId = body.tournamentId;
-		
+
 		const authHeader = getRequestHeader(event, "Authorization");
 		if (!authHeader) {
 			setResponseStatus(event, 401);
