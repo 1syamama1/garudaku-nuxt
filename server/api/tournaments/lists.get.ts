@@ -1,9 +1,9 @@
 import { FrontApiResponse } from "~~/server/types/api-response";
 
 export default defineEventHandler(async event => {
-	const config = useRuntimeConfig(event);
-
 	try {
+		const config = useRuntimeConfig(event);
+
 		const authHeader = getRequestHeader(event, "Authorization");
 		if (!authHeader) {
 			setResponseStatus(event, 401);
@@ -19,7 +19,7 @@ export default defineEventHandler(async event => {
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
-				Authorization: `${authHeader}`,
+				Authorization: authHeader,
 			},
 		});
 

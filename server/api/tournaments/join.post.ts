@@ -1,9 +1,9 @@
 import { FrontApiResponse } from "~~/server/types/api-response";
 
 export default defineEventHandler(async event => {
-	const config = useRuntimeConfig(event);
-
 	try {
+		const config = useRuntimeConfig(event);
+
 		// Untuk POST request, ambil dari body
 		const body = await readBody(event);
 		const tournamentId = body.tournamentId;
@@ -23,7 +23,7 @@ export default defineEventHandler(async event => {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
-				Authorization: `${authHeader}`,
+				Authorization: authHeader,
 				Secret: "anothersupersecret",
 			},
 			body: {

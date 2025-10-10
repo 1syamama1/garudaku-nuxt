@@ -8,6 +8,7 @@ interface LoginRequest {
 interface LoginResponse {
 	token_type: string;
 	access_token: string;
+	refresh_token: string;
 	expires_in: number;
 }
 
@@ -35,6 +36,7 @@ export interface AuthInfo {
 	tokenType: string | null;
 	accessToken: string | null;
 	expiresIn: number | null;
+	refreshToken: string | null;
 }
 
 export const useAuthStore = defineStore(
@@ -44,6 +46,7 @@ export const useAuthStore = defineStore(
 
 		const tokenType = ref<string | null>(null);
 		const accessToken = ref<string | null>(null);
+		const refreshToken = ref<string | null>(null);
 		const expiresIn = ref<number | null>(null);
 
 		const login = async (credentials: LoginRequest) => {
@@ -63,6 +66,7 @@ export const useAuthStore = defineStore(
 
 			tokenType.value = data.token_type;
 			accessToken.value = data.access_token;
+			refreshToken.value = data.refresh_token;
 			expiresIn.value = data.expires_in;
 
 			// Fetch User
@@ -113,6 +117,7 @@ export const useAuthStore = defineStore(
 
 			tokenType.value = null;
 			accessToken.value = null;
+			refreshToken.value = null;
 			expiresIn.value = null;
 
 			user.clearUser();
@@ -121,6 +126,7 @@ export const useAuthStore = defineStore(
 		return {
 			accessToken,
 			expiresIn,
+			refreshToken,
 
 			login,
 			register,
