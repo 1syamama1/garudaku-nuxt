@@ -39,6 +39,10 @@ export default defineEventHandler(async event => {
 	const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/registration`, {
 		ignoreResponseError: true,
 		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			Authorization: `Bearer ${config.api.clientToken}`,
+		},
 		body: {
 			username: body.username,
 			password: body.password,

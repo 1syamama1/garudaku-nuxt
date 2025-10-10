@@ -29,6 +29,7 @@ export default defineNuxtConfig({
 		apiBaseURL: import.meta.env.SUPERNOVA_API_BASE_URL,
 		apiClientID: import.meta.env.SUPERNOVA_API_CLIENT_ID,
 		apiClientSecret: import.meta.env.SUPERNOVA_API_CLIENT_SECRET,
+		apiClientToken: import.meta.env.SUPERNOVA_API_CLIENT_TOKEN,
 		apiPasswordID: import.meta.env.SUPERNOVA_API_PASSWORD_ID,
 		apiPasswordSecret: import.meta.env.SUPERNOVA_API_PASSWORD_SECRET,
 
@@ -36,6 +37,7 @@ export default defineNuxtConfig({
 			baseURL: import.meta.env.SUPERNOVA_API_BASE_URL,
 			clientID: import.meta.env.SUPERNOVA_API_CLIENT_ID,
 			clientSecret: import.meta.env.SUPERNOVA_API_CLIENT_SECRET,
+			clientToken: import.meta.env.SUPERNOVA_API_CLIENT_TOKEN,
 			passwordID: import.meta.env.SUPERNOVA_API_PASSWORD_ID,
 			passwordSecret: import.meta.env.SUPERNOVA_API_PASSWORD_SECRET,
 		},

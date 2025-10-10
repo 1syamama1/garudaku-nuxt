@@ -6,13 +6,12 @@ export interface ApiResponse<T> {
 }
 
 export interface ApiListResponse<T> {
-    data: {
-        list: T[];
-    };
-    success: boolean;
-    message?: string;
+	data: {
+		list: T[];
+	};
+	success: boolean;
+	message?: string;
 }
-
 
 // Event types
 export interface Event {

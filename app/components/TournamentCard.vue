@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Tournament } from "#shared/types/api";
 
-import dayjs from 'dayjs'
-import 'dayjs/locale/id'
+import dayjs from "dayjs";
+import "dayjs/locale/id";
 
 const props = defineProps<{
 	item: Tournament;
@@ -13,44 +13,43 @@ const props = defineProps<{
 const { joinTournament, tournamentsUrl } = useEvents();
 
 const handleCardClick = async (event: Event) => {
-    event.preventDefault(); // Prevent default link navigation
-	
-    await joinTournament(props.item.Id);
+	event.preventDefault(); // Prevent default link navigation
+
+	await joinTournament(props.item.Id);
 	console.log(tournamentsUrl);
-	
-    if (tournamentsUrl.value) {
-        window.open(tournamentsUrl.value, '_blank');
-    }
+
+	if (tournamentsUrl.value) {
+		window.open(tournamentsUrl.value, "_blank");
+	}
 };
 
 // Function untuk mendapatkan label status
 const getStatusLabel = (status: string) => {
-    switch (status) {
-        case '0':
-            return 'Daftar';
-        case '1':
-            return 'Berlangsung';
-        case '2':
-            return 'Selesai';
-        default:
-            return status;
-    }
+	switch (status) {
+		case "0":
+			return "Daftar";
+		case "1":
+			return "Berlangsung";
+		case "2":
+			return "Selesai";
+		default:
+			return status;
+	}
 };
 
 // Function untuk mendapatkan label status
 const getGameType = (status: string) => {
-    switch (status) {
-        case '0':
-            return 'Umum';
-        case '1':
-            return 'VIP';
-        case '2':
-            return 'Tier 1';
-        default:
-            return status;
-    }
+	switch (status) {
+		case "0":
+			return "Umum";
+		case "1":
+			return "VIP";
+		case "2":
+			return "Tier 1";
+		default:
+			return status;
+	}
 };
-
 </script>
 
 <template>
@@ -86,7 +85,10 @@ const getGameType = (status: string) => {
 				</span>
 			</div>
 			<div class="w-full flex items-center justify-start gap-2">
-				<NuxtImg :src="item.game_icon ?? 'https://assets.garudaku.com/game/66c44df00e30d_default.png'" class="size-[30px] rounded-lg" />
+				<NuxtImg
+					:src="item.game_icon ?? 'https://assets.garudaku.com/game/66c44df00e30d_default.png'"
+					class="size-[30px] rounded-lg"
+				/>
 				<div class="text-[14px] text-black font-bold">{{ item.RoomName }}</div>
 			</div>
 		</div>
@@ -101,11 +103,11 @@ const getGameType = (status: string) => {
 			</div>
 			<div class="flex flex-col items-start justify-center">
 				<div class="text-[12px] text-dimmed uppercase">Date</div>
-				<div class="text-[12px] text-black font-bold">{{ dayjs(item.StartTime).format('DD MMMM YYYY') }}</div>
+				<div class="text-[12px] text-black font-bold">{{ dayjs(item.StartTime).format("DD MMMM YYYY") }}</div>
 			</div>
 			<div class="w-[10%] flex flex-col items-start justify-center">
 				<div class="text-[12px] text-dimmed uppercase">Time</div>
-				<div class="text-[12px] text-black font-bold">{{ dayjs(item.StartTime).format('HH:mm') }}</div>
+				<div class="text-[12px] text-black font-bold">{{ dayjs(item.StartTime).format("HH:mm") }}</div>
 			</div>
 		</div>
 	</div>

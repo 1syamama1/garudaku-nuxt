@@ -5,8 +5,8 @@ import HomeCategory from "~/components/HomeCategory.vue";
 import UserInformation from "~/components/UserInformation.vue";
 
 const userStore = useUserStore();
-import dayjs from 'dayjs'
-import 'dayjs/locale/id'
+import dayjs from "dayjs";
+import "dayjs/locale/id";
 
 const activeCategory = ref("Semua");
 
@@ -69,13 +69,13 @@ await callOnce(userStore.fetchUser);
 					:ui="{ viewport: 'px-4', item: 'basis-[70%] md:basis-[30%]' }"
 				>
 					<NuxtLink :to="`/tournaments/${item.link}`" class="block">
-					<NuxtImg
-						:src="item.banner ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
-						class="rounded-lg w-full h-48 object-cover"
-						loading="lazy"
-					/>
-					<div class="mt-2 text-sm font-semibold text-gray-700">{{ item.RoomName }}</div>
-					<div class="text-xs text-gray-500">{{ dayjs(item.StartTime).format('DD MMMM YYYY, HH:mm') }}</div>
+						<NuxtImg
+							:src="item.banner ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
+							class="rounded-lg w-full h-48 object-cover"
+							loading="lazy"
+						/>
+						<div class="mt-2 text-sm font-semibold text-gray-700">{{ item.RoomName }}</div>
+						<div class="text-xs text-gray-500">{{ dayjs(item.StartTime).format("DD MMMM YYYY, HH:mm") }}</div>
 					</NuxtLink>
 				</UCarousel>
 			</div>
@@ -90,7 +90,6 @@ await callOnce(userStore.fetchUser);
 					<div class="text-[14px] text-gray-500">Tournament akan segera hadir, pantau terus ya!</div>
 				</div>
 			</div>
-
 		</div>
 
 		<!-- Berita -->

@@ -1,6 +1,8 @@
 import type { ApiResponse, Event, EventCategory } from "#shared/types/api";
 
 export const useEvents = () => {
+	const authStore = useAuthStore();
+
 	const events = useState<Event[]>("events");
 	const eventCategories = useState<EventCategory[]>("eventCategories");
 	const tournaments = useState<Tournament[]>("tournaments");
@@ -12,7 +14,7 @@ export const useEvents = () => {
 		if (error.value) {
 			console.error("Error fetching events:", error.value);
 		}
-		
+
 		if (data.value?.success) {
 			events.value = data?.value?.data;
 		}
@@ -31,32 +33,35 @@ export const useEvents = () => {
 	};
 
 	const fetchTournaments = async () => {
-		const { data, error } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists");
-		
+		const { data, error } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists", {
+			headers: {
+				Authorization: `Bearer ${authStore.accessToken}`,
+			},
+		});
+
 		if (error.value) {
 			console.error("Error fetching tournaments:", error.value);
 		}
 
 		if (data.value?.success) {
 			tournaments.value = data?.value?.data;
-		}else{
+		} else {
 			tournaments.value = [];
 		}
-		
-		
 	};
-
 
 	const joinTournament = async (tournamentId: number) => {
 		console.log(tournamentId);
-		
+
 		const { data, error } = await useFetch<any>("/api/tournaments/join", {
-			method: 'POST',
-            body: {
-                tournamentId: tournamentId
-            }
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${authStore.accessToken}`,
+			},
+			body: {
+				tournamentId: tournamentId,
+			},
 		});
-		
 
 		if (error.value) {
 			console.error("Error joining tournaments:", error.value);
@@ -64,13 +69,11 @@ export const useEvents = () => {
 
 		if (data.value?.success) {
 			tournamentsUrl.value = data?.value?.data.join_url;
-		}else{
-			tournamentsUrl.value = '';
+		} else {
+			tournamentsUrl.value = "";
 		}
 
 		console.log(data?.value?.data);
-		
-		
 	};
 
 	callOnce(async () => {
@@ -82,6 +85,6 @@ export const useEvents = () => {
 		eventCategories,
 		tournaments,
 		tournamentsUrl,
-		joinTournament
+		joinTournament,
 	};
 };
