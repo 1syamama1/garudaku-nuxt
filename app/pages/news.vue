@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import HeaderNav from "~/components/HeaderNav.vue";
+
+definePageMeta({
+	layout: "clean",
+});
+
+useHead({
+	title: "Berita",
+});
+</script>
+
+<template>
+	<HeaderNav title="News" backTo="/" />
+</template>
