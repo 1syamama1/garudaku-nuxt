@@ -28,7 +28,7 @@ export default defineEventHandler(async event => {
 			},
 			body: {
 				tournament_id: tournamentId,
-				ip: getRequestIP(event),
+				ip: getRequestIP(event) || "127.0.0.1",
 			},
 		});
 

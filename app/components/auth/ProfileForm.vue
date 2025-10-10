@@ -48,6 +48,10 @@ watch(selectedDate, () => {
 	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
 });
 
+onMounted(() => {
+	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
+});
+
 const fileUploadRef = ref<HTMLInputElement | null>(null);
 
 const handleFileUpload = () => {
@@ -80,8 +84,8 @@ const handleSubmit = async () => {
 			fullname: form.value.fullname,
 			email: form.value.email,
 			phone: `${form.value.phoneCode}${form.value.phoneNumber}`,
-			birthdate: form.value.birthdate,
-			gender: form.value.gender,
+			birthdate: `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`,
+			gender: form.value.gender.toLowerCase(),
 			province: form.value.province,
 			city: form.value.city,
 			isMobile: isMobile,
@@ -89,7 +93,7 @@ const handleSubmit = async () => {
 
 		toast.add({
 			title: "Success",
-			description: "Account successfully registered, please login",
+			description: "Account successfully registered!",
 			color: "success",
 			icon: "i-lucide-circle-check",
 		});

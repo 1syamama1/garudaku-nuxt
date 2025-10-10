@@ -32,6 +32,17 @@ export default defineEventHandler(async event => {
 		}),
 	});
 
+	console.log(response);
+
+	if (response?.error) {
+		setResponseStatus(event, 401);
+
+		return {
+			success: false,
+			message: response.message,
+		};
+	}
+
 	return {
 		success: true,
 		data: response,

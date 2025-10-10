@@ -54,13 +54,23 @@ export default defineEventHandler(async event => {
 			birth_date: body.birthdate,
 			province: body.province,
 			city: body.city,
-			signup_ip: getRequestIP(event),
-			is_mobile: body.isMobile,
+			signup_ip: getRequestIP(event) || "127.0.0.1",
+			is_mobile: +body.isMobile,
 		},
 	});
 
+	if (!response.success) {
+		setResponseStatus(event, 400);
+
+		return {
+			success: false,
+			data: response.errors,
+			message: response.message,
+		};
+	}
+
 	return {
 		success: true,
-		data: response?.data,
+		data: response?.data.profile,
 	};
 });

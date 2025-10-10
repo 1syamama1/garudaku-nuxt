@@ -47,7 +47,7 @@ export const useAuthStore = defineStore(
 		const expiresIn = ref<number | null>(null);
 
 		const login = async (credentials: LoginRequest) => {
-			const response = await $fetch<ApiResponse<LoginResponse>>("/api/auth/login", {
+			const response = await $fetch<ApiResponse<LoginResponse | ApiResponse<any>>>("/api/auth/login", {
 				method: "POST",
 				body: {
 					username: credentials.username,
@@ -56,12 +56,14 @@ export const useAuthStore = defineStore(
 			});
 
 			if (!response.success) {
-				throw new Error(response.message);
+				throw Error(response.message || "Unknown error");
 			}
 
-			tokenType.value = response.data.token_type;
-			accessToken.value = response.data.access_token;
-			expiresIn.value = response.data.expires_in;
+			const data = response.data as LoginResponse;
+
+			tokenType.value = data.token_type;
+			accessToken.value = data.access_token;
+			expiresIn.value = data.expires_in;
 
 			// Fetch User
 			await user.fetchUser();
