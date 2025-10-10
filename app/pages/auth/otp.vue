@@ -71,7 +71,7 @@ const handleSubmitOTP = async () => {
 
 	toast.add({
 		title: "Success",
-		description: "Verifikasi OTP berhasil",
+		description: "Account successfully registered, please login",
 		color: "success",
 		icon: "i-lucide-circle-check",
 	});
@@ -88,7 +88,7 @@ const handleSubmitOTP = async () => {
 		<div class="relative w-full h-screen flex flex-col items-center justify-between py-6">
 			<div class="w-full h-full flex flex-col items-center justify-start gap-8 px-4">
 				<!-- Back Button -->
-				<ULink to="/auth/profile" class="w-full flex items-center justify-start gap-1">
+				<ULink to="/auth/register" class="w-full flex items-center justify-start gap-1">
 					<UIcon name="i-lucide-arrow-left" class="text-[16px] text-primary" />
 					<div class="text-[14px] font-normal text-primary">Kembali</div>
 				</ULink>
@@ -124,7 +124,7 @@ const handleSubmitOTP = async () => {
 			</div>
 
 			<div class="text-[14px] text-center font-normal">
-				Nomor tidak aktif? <ULink to="/auth/profile" class="font-bold underline text-primary">Ubah nomor telepon</ULink>
+				Nomor tidak aktif? <ULink to="/auth/register" class="font-bold underline text-primary">Ubah nomor telepon</ULink>
 			</div>
 		</div>
 	</template>
@@ -132,7 +132,7 @@ const handleSubmitOTP = async () => {
 		<div class="relative w-full h-screen flex flex-col items-center justify-between py-6">
 			<div class="w-full h-full flex flex-col items-center justify-start gap-8 px-4">
 				<!-- Back Button -->
-				<ULink to="/auth/profile" class="w-full flex items-center justify-start gap-1">
+				<ULink to="/auth/register" class="w-full flex items-center justify-start gap-1">
 					<UIcon name="i-lucide-arrow-left" class="text-[16px] text-primary" />
 					<div class="text-[14px] font-normal text-primary">Kembali</div>
 				</ULink>

@@ -34,13 +34,14 @@ const handleLogout = async () => {
 		<!-- User Information -->
 		<div class="w-full flex items-center justify-between">
 			<div class="flex items-center justify-center gap-2">
-				<NuxtImg
-					src="https://assets.garudaku.com/avatar/68e6366040133_default.png"
-					class="size-12 aspect-square object-cover rounded-lg"
-				/>
+				<div class="size-12 flex flex-col items-center justify-center bg-[#f5f5f5] rounded-lg">
+					<NuxtImg v-if="userStore.avatar" :src="userStore.avatar" class="size-full aspect-square object-cover rounded-lg" />
+
+					<UIcon v-else name="i-lucide-user" size="24" class="text-dimmed" />
+				</div>
 
 				<div class="flex flex-col items-start justify-center">
-					<div class="text-[14px] text-neutral font-bold">{{ userStore.name }}</div>
+					<div class="text-[14px] text-neutral font-bold">{{ userStore.fullname }}</div>
 					<div class="text-[12px] text-neutral">{{ userStore.username }}</div>
 				</div>
 			</div>

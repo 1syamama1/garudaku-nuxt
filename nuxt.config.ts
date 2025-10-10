@@ -25,6 +25,21 @@ export default defineNuxtConfig({
 		dbPassword: "postgres",
 		dbName: "garudaku",
 
+		// SupernovaApi Config
+		apiBaseURL: import.meta.env.SUPERNOVA_API_BASE_URL,
+		apiClientID: import.meta.env.SUPERNOVA_API_CLIENT_ID,
+		apiClientSecret: import.meta.env.SUPERNOVA_API_CLIENT_SECRET,
+		apiPasswordID: import.meta.env.SUPERNOVA_API_PASSWORD_ID,
+		apiPasswordSecret: import.meta.env.SUPERNOVA_API_PASSWORD_SECRET,
+
+		api: {
+			baseURL: import.meta.env.SUPERNOVA_API_BASE_URL,
+			clientID: import.meta.env.SUPERNOVA_API_CLIENT_ID,
+			clientSecret: import.meta.env.SUPERNOVA_API_CLIENT_SECRET,
+			passwordID: import.meta.env.SUPERNOVA_API_PASSWORD_ID,
+			passwordSecret: import.meta.env.SUPERNOVA_API_PASSWORD_SECRET,
+		},
+
 		// Session Config
 		// session: {
 		// 	name: "auth-session",

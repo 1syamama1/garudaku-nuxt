@@ -1,15 +1,12 @@
 <script setup lang="ts">
-const authModel = reactive({
-	username: "",
-	email: "",
-	password: "",
-	confirmPassword: "",
-	revealPassword: false,
-	acceptTerms: false,
-});
+const { form } = useRegisterForm();
+
+const toast = useToast();
+const isAcceptedTerms = ref(false);
+const isPasswordRevealed = ref(false);
 
 const isDisabled = computed(() => {
-	return !authModel.username || !authModel.email || !authModel.password || !authModel.confirmPassword || !authModel.acceptTerms;
+	return !form.value.username || !form.value.email || !form.value.password || !form.value.passwordConfirmation || !isAcceptedTerms;
 });
 
 const handleRegister = async () => {
@@ -17,25 +14,35 @@ const handleRegister = async () => {
 
 	await new Promise<void>(res => setTimeout(res, 1000));
 
-	await navigateTo("/auth/profile");
+	if (form.value.password !== form.value.passwordConfirmation) {
+		toast.add({
+			title: "Password tidak cocok",
+			description: "Pastikan password dan konfirmasi password sama",
+			color: "error",
+			icon: "i-lucide-circle-x",
+		});
+		return;
+	}
+
+	await navigateTo("/auth/register");
 };
 </script>
 
 <template>
-	<UForm :state="authModel" class="flex flex-col gap-4 px-4">
+	<UForm :state="form" class="flex flex-col gap-4 px-4">
 		<UFormField label="Username" name="username" required size="lg">
-			<UInput v-model="authModel.username" icon="i-lucide-user" type="text" class="w-full" placeholder="Enter your username" />
+			<UInput v-model="form.username" icon="i-lucide-user" type="text" class="w-full" placeholder="Enter your username" />
 		</UFormField>
 		<UFormField label="Email" name="email" required size="lg">
-			<UInput v-model="authModel.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
+			<UInput v-model="form.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
 		</UFormField>
 		<UFormField label="Password" name="password" required size="lg">
 			<UInput
-				v-model="authModel.password"
+				v-model="form.password"
 				icon="i-lucide-lock"
 				class="w-full"
 				placeholder="Enter your password"
-				:type="authModel.revealPassword ? 'text' : 'password'"
+				:type="isPasswordRevealed ? 'text' : 'password'"
 				:ui="{ trailing: 'pe-1' }"
 			>
 				<template #trailing>
@@ -43,22 +50,22 @@ const handleRegister = async () => {
 						color="neutral"
 						variant="link"
 						size="sm"
-						:icon="authModel.revealPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-						:aria-label="authModel.revealPassword ? 'Hide password' : 'Show password'"
-						:aria-pressed="authModel.revealPassword"
+						:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+						:aria-label="isPasswordRevealed ? 'Hide password' : 'Show password'"
+						:aria-pressed="isPasswordRevealed"
 						aria-controls="password"
-						@click="authModel.revealPassword = !authModel.revealPassword"
+						@click="isPasswordRevealed = !isPasswordRevealed"
 					/>
 				</template>
 			</UInput>
 		</UFormField>
-		<UFormField label="Confirm Password" name="confirm" required size="lg">
+		<UFormField label="Confirm Password" name="password_confirmation" required size="lg">
 			<UInput
-				v-model="authModel.confirmPassword"
+				v-model="form.passwordConfirmation"
 				icon="i-lucide-lock"
 				class="w-full"
 				placeholder="Confirm your password"
-				:type="authModel.revealPassword ? 'text' : 'password'"
+				:type="isPasswordRevealed ? 'text' : 'password'"
 				:ui="{ trailing: 'pe-1' }"
 			>
 				<template #trailing>
@@ -66,11 +73,11 @@ const handleRegister = async () => {
 						color="neutral"
 						variant="link"
 						size="sm"
-						:icon="authModel.revealPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-						:aria-label="authModel.revealPassword ? 'Hide password' : 'Show password'"
-						:aria-pressed="authModel.revealPassword"
-						aria-controls="confirmPassword"
-						@click="authModel.revealPassword = !authModel.revealPassword"
+						:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+						:aria-label="isPasswordRevealed ? 'Hide password' : 'Show password'"
+						:aria-pressed="isPasswordRevealed"
+						aria-controls="passwordConfirmation"
+						@click="isPasswordRevealed = !isPasswordRevealed"
 					/>
 				</template>
 			</UInput>
@@ -78,7 +85,7 @@ const handleRegister = async () => {
 
 		<!-- Checkbox -->
 		<UFormField name="remember" required size="lg">
-			<UCheckbox v-model="authModel.acceptTerms">
+			<UCheckbox v-model="isAcceptedTerms">
 				<template #label>
 					<div class="text-neutral-500 cursor-pointer">
 						Dengan mendaftar di Garudaku, berarti saya telah menyetujui

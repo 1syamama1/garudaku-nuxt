@@ -4,12 +4,4 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 	if (!user.isAuthenticated) {
 		return navigateTo("/auth");
 	}
-
-	if (!user.id) {
-		await user.fetchUser();
-	}
-
-	if (!user.id) {
-		return navigateTo("/auth");
-	}
 });

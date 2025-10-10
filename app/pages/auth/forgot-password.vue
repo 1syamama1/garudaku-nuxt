@@ -25,24 +25,6 @@ const phoneCodeList = [
 		code: "+62",
 		description: "Indonesia",
 	},
-	{
-		name: "+1",
-		avatar: {
-			src: "https://github.com/benjamincanac.png",
-			alt: "benjamincanac",
-		},
-		code: "+1",
-		description: "United States",
-	},
-	{
-		name: "+44",
-		avatar: {
-			src: "https://github.com/benjamincanac.png",
-			alt: "benjamincanac",
-		},
-		code: "+44",
-		description: "United Kingdom",
-	},
 ];
 
 const handleForgotPassword = async () => {
@@ -110,7 +92,7 @@ const handleForgotPassword = async () => {
 					Kami akan mengirimkan kode OTP ke nomor WhatsApp kamu.<br />Pastikan nomor kamu telah terdaftar di WhatsApp.
 				</div>
 
-				<UButton loading-auto label="Kirim Kode OTP" type="submit" variant="solid" block size="xl" />
+				<UButton :disabled="!form.phoneNumber" loading-auto label="Kirim Kode OTP" type="submit" variant="solid" block size="xl" />
 			</UForm>
 		</div>
 	</div>

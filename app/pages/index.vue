@@ -4,6 +4,8 @@ import AppFooter from "~/components/AppFooter.vue";
 import HomeCategory from "~/components/HomeCategory.vue";
 import UserInformation from "~/components/UserInformation.vue";
 
+const userStore = useUserStore();
+
 const activeCategory = ref("Semua");
 
 // Use composables for data fetching
@@ -22,6 +24,8 @@ useHead({
 	],
 	link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
 });
+
+await callOnce(userStore.fetchUser);
 </script>
 
 <template>

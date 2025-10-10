@@ -1,31 +1,44 @@
 <script setup lang="ts">
 const authStore = useAuthStore();
-const userStore = useUserStore();
+
+const toast = useToast();
 
 const authModel = reactive({
-	username: "test",
-	password: "test",
-	revealPassword: false,
+	username: "",
+	password: "",
 });
+
+const isPasswordRevealed = ref(false);
 
 const isDisabled = computed(() => {
 	return !authModel.username || !authModel.password;
 });
 
 const handleLogin = async () => {
-	const response = await authStore.login({ username: authModel.username, password: authModel.password });
+	try {
+		await authStore.login({ username: authModel.username, password: authModel.password });
 
-	console.log(authStore.accessToken);
-	console.log(authStore.expiresIn);
-	console.log(userStore.isAuthenticated);
+		toast.add({
+			title: "Success",
+			description: "You have successfully logged in",
+			color: "success",
+			icon: "i-lucide-circle-check",
+		});
 
-	reloadNuxtApp({ force: true, path: "/", persistState: true });
-	// await navigateTo("/", { replace: true});
+		reloadNuxtApp({ force: true, path: "/", persistState: true });
+	} catch (error: any) {
+		toast.add({
+			title: "Failed",
+			description: error.data.message || "Unknown error",
+			color: "error",
+			icon: "i-lucide-circle-x",
+		});
+	}
 };
 </script>
 
 <template>
-	<UForm :state="authModel" class="flex flex-col gap-4 px-4">
+	<UForm :state="authModel" @submit.prevent="handleLogin" class="flex flex-col gap-4 px-4">
 		<UFormField label="Username" name="username" required size="lg">
 			<UInput v-model="authModel.username" icon="i-lucide-user" type="text" class="w-full" placeholder="Enter your username" />
 		</UFormField>
@@ -35,7 +48,7 @@ const handleLogin = async () => {
 				icon="i-lucide-lock"
 				class="w-full"
 				placeholder="Enter your password"
-				:type="authModel.revealPassword ? 'text' : 'password'"
+				:type="isPasswordRevealed ? 'text' : 'password'"
 				:ui="{ trailing: 'pe-1' }"
 			>
 				<template #trailing>
@@ -43,11 +56,11 @@ const handleLogin = async () => {
 						color="neutral"
 						variant="link"
 						size="sm"
-						:icon="authModel.revealPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-						:aria-label="authModel.revealPassword ? 'Hide password' : 'Show password'"
-						:aria-pressed="authModel.revealPassword"
+						:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+						:aria-label="isPasswordRevealed ? 'Hide password' : 'Show password'"
+						:aria-pressed="isPasswordRevealed"
 						aria-controls="password"
-						@click="authModel.revealPassword = !authModel.revealPassword"
+						@click="isPasswordRevealed = !isPasswordRevealed"
 					/>
 				</template>
 			</UInput>
@@ -62,16 +75,6 @@ const handleLogin = async () => {
 			class="self-end hover:underline"
 		/>
 
-		<UButton
-			@click="handleLogin"
-			:disabled="isDisabled"
-			loading-auto
-			label="Login"
-			type="submit"
-			variant="solid"
-			block
-			size="xl"
-			class="self-end"
-		/>
+		<UButton :disabled="isDisabled" loading-auto label="Login" type="submit" variant="solid" block size="xl" class="self-end" />
 	</UForm>
 </template>

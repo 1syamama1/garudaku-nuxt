@@ -6,6 +6,7 @@ const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
 });
 
+const toast = useToast();
 const stepper = useTemplateRef("stepper");
 const items = [
 	{
@@ -25,56 +26,27 @@ const items = [
 	},
 ] satisfies StepperItem[];
 
-const maxLength = 20;
-const profile = reactive({
-	avatar: "",
-	name: "",
-	username: "",
-	email: "",
-	phoneCode: "+62",
-	phoneNumber: "",
-	gender: "",
-	dob: "",
-	password: "",
-	province: "",
-	city: "",
-	confirmPassword: "",
-});
-
 const phoneCodeList = [
 	{
 		name: "+62",
-		avatar: {
-			src: "https://github.com/benjamincanac.png",
-			alt: "benjamincanac",
-		},
 		code: "+62",
 		description: "Indonesia",
 	},
-	{
-		name: "+1",
-		avatar: {
-			src: "https://github.com/benjamincanac.png",
-			alt: "benjamincanac",
-		},
-		code: "+1",
-		description: "United States",
-	},
-	{
-		name: "+44",
-		avatar: {
-			src: "https://github.com/benjamincanac.png",
-			alt: "benjamincanac",
-		},
-		code: "+44",
-		description: "United Kingdom",
-	},
 ];
 
+const maxLength = 20;
 const isPasswordRevealed = ref(false);
 const isEmailExists = ref(false);
 const isUsernameAvailable = ref<boolean | null>(null);
 const selectedDate = shallowRef(new CalendarDate(2000, 1, 1));
+
+const authStore = useAuthStore();
+const { isMobile } = useDevice();
+const { form } = useRegisterForm();
+
+watch(selectedDate, () => {
+	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
+});
 
 const fileUploadRef = ref<HTMLInputElement | null>(null);
 
@@ -92,19 +64,44 @@ const handleChange = (event: Event) => {
 		let reader = new FileReader();
 		reader.readAsDataURL(imageFile);
 		reader.onload = event => {
-			profile.avatar = event.target?.result as string;
+			form.value.avatar = event.target?.result as string;
 		};
 	}
 };
 
 const handleSubmit = async () => {
 	try {
-		console.log("Submitting profile...");
+		console.log("Submitting form...");
 
-		await new Promise<void>(res => setTimeout(res, 1000));
-		await navigateTo("/auth/otp");
-	} catch (error) {
-		console.error(error);
+		await authStore.register({
+			username: form.value.username,
+			password: form.value.password,
+			passwordConfirmation: form.value.passwordConfirmation,
+			fullname: form.value.fullname,
+			email: form.value.email,
+			phone: `${form.value.phoneCode}${form.value.phoneNumber}`,
+			birthdate: form.value.birthdate,
+			gender: form.value.gender,
+			province: form.value.province,
+			city: form.value.city,
+			isMobile: isMobile,
+		});
+
+		toast.add({
+			title: "Success",
+			description: "Account successfully registered, please login",
+			color: "success",
+			icon: "i-lucide-circle-check",
+		});
+
+		reloadNuxtApp({ force: true, path: "/", persistState: true });
+	} catch (error: any) {
+		toast.add({
+			title: "Failed",
+			description: error.data.message || "Unknown error",
+			color: "error",
+			icon: "i-lucide-circle-x",
+		});
 	}
 };
 </script>
@@ -112,7 +109,7 @@ const handleSubmit = async () => {
 <template>
 	<UStepper ref="stepper" :items="items" disabled class="w-full h-screen justify-between py-4" :ui="{ content: 'relative' }">
 		<template #basic-info>
-			<UForm :state="profile" class="size-full flex flex-col gap-4 px-4">
+			<UForm :state="form" class="size-full flex flex-col gap-4 px-4">
 				<div class="w-full flex flex-col items-center justify-center gap-2">
 					<!-- Title -->
 					<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Dasar Kamu</div>
@@ -130,12 +127,12 @@ const handleSubmit = async () => {
 					<div
 						class="relative size-[140px] flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
 					>
-						<template v-if="profile.avatar">
-							<NuxtImg :src="profile.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
+						<template v-if="form.avatar">
+							<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
 
 							<UTooltip text="Remove">
 								<UButton
-									@click="profile.avatar = ''"
+									@click="form.avatar = ''"
 									type="button"
 									variant="solid"
 									color="primary"
@@ -179,7 +176,7 @@ const handleSubmit = async () => {
 
 				<UFormField label="Full Name" name="name" required size="lg">
 					<UInput
-						v-model="profile.name"
+						v-model="form.fullname"
 						icon="i-lucide-user"
 						type="text"
 						class="w-full"
@@ -190,14 +187,14 @@ const handleSubmit = async () => {
 					>
 						<template #trailing>
 							<div id="character-count" class="text-xs text-muted tabular-nums" aria-live="polite" role="status">
-								{{ profile.name?.length }}/{{ maxLength }}
+								{{ form.fullname?.length }}/{{ maxLength }}
 							</div>
 						</template>
 					</UInput>
 				</UFormField>
 				<UFormField label="Username/Nickname" name="username" required size="lg">
 					<UInput
-						v-model="profile.username"
+						v-model="form.username"
 						icon="i-lucide-user"
 						type="text"
 						class="w-full"
@@ -208,7 +205,7 @@ const handleSubmit = async () => {
 					>
 						<template #trailing>
 							<div id="character-count" class="text-xs text-muted tabular-nums" aria-live="polite" role="status">
-								{{ profile.username?.length }}/{{ maxLength }}
+								{{ form.username?.length }}/{{ maxLength }}
 							</div>
 						</template>
 					</UInput>
@@ -219,11 +216,11 @@ const handleSubmit = async () => {
 					</template>
 				</UFormField>
 				<UFormField label="Email" name="email" required size="lg">
-					<UInput v-model="profile.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
+					<UInput v-model="form.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
 				</UFormField>
 				<UFormField label="Password" name="password" required size="lg">
 					<UInput
-						v-model="profile.password"
+						v-model="form.password"
 						icon="i-lucide-lock"
 						class="w-full"
 						placeholder="Enter your password"
@@ -244,9 +241,9 @@ const handleSubmit = async () => {
 						</template>
 					</UInput>
 				</UFormField>
-				<UFormField label="Confirm Password" name="confirm" required size="lg">
+				<UFormField label="Confirm Password" name="password_confirmation" required size="lg">
 					<UInput
-						v-model="profile.confirmPassword"
+						v-model="form.passwordConfirmation"
 						icon="i-lucide-lock"
 						class="w-full"
 						placeholder="Confirm your password"
@@ -261,7 +258,7 @@ const handleSubmit = async () => {
 								:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
 								:aria-label="isPasswordRevealed ? 'Hide password' : 'Show password'"
 								:aria-pressed="isPasswordRevealed"
-								aria-controls="confirmPassword"
+								aria-controls="passwordConfirmation"
 								@click="isPasswordRevealed = !isPasswordRevealed"
 							/>
 						</template>
@@ -294,7 +291,7 @@ const handleSubmit = async () => {
 		</template>
 
 		<template #detail-info>
-			<UForm :state="profile" class="size-full flex flex-col gap-4 px-4">
+			<UForm :state="form" class="size-full flex flex-col gap-4 px-4">
 				<div class="w-full flex flex-col items-center justify-center gap-2">
 					<!-- Title -->
 					<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Detail Kamu</div>
@@ -306,7 +303,7 @@ const handleSubmit = async () => {
 				<UFormField label="Phone Number" name="phone_number" required size="lg">
 					<UFieldGroup class="w-full">
 						<USelectMenu
-							v-model="profile.phoneCode"
+							v-model="form.phoneCode"
 							:items="phoneCodeList"
 							label-key="name"
 							value-key="code"
@@ -324,7 +321,7 @@ const handleSubmit = async () => {
 						</USelectMenu>
 
 						<UInput
-							v-model="profile.phoneNumber"
+							v-model="form.phoneNumber"
 							type="tel"
 							class="w-full"
 							placeholder="Enter your phone number"
@@ -336,7 +333,7 @@ const handleSubmit = async () => {
 
 				<UFormField label="Email" name="email" required size="lg">
 					<UInput
-						v-model="profile.email"
+						v-model="form.email"
 						icon="i-lucide-mail"
 						type="email"
 						class="w-full"
@@ -356,7 +353,7 @@ const handleSubmit = async () => {
 				</UFormField>
 
 				<div class="w-full flex items-center justify-center gap-2">
-					<UFormField label="Date of Birth" name="dob" required size="lg" class="flex-1">
+					<UFormField label="Date of Birth" name="birthdate" required size="lg" class="flex-1">
 						<UPopover class="w-full">
 							<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg">
 								{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
@@ -370,7 +367,7 @@ const handleSubmit = async () => {
 
 					<UFormField label="Gender" name="gender" required size="lg" class="flex-1">
 						<USelectMenu
-							v-model="profile.gender"
+							v-model="form.gender"
 							:items="['Male', 'Female']"
 							icon="i-lucide-user"
 							placeholder="Select Gender"
@@ -381,7 +378,7 @@ const handleSubmit = async () => {
 
 				<UFormField label="Province" name="province" required size="lg">
 					<USelectMenu
-						v-model="profile.province"
+						v-model="form.province"
 						:items="['Ontario', 'Quebec', 'Alberta']"
 						icon="i-lucide-map-pin"
 						placeholder="Select Province"
@@ -391,9 +388,9 @@ const handleSubmit = async () => {
 
 				<UFormField label="City" name="city" required size="lg">
 					<USelectMenu
-						v-model="profile.city"
+						v-model="form.city"
 						:items="['Toronto', 'Montreal', 'Edmonton']"
-						:disabled="!profile.province"
+						:disabled="!form.province"
 						icon="i-lucide-map-pin"
 						placeholder="Select City"
 						class="w-full"

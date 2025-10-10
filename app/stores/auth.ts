@@ -1,9 +1,40 @@
 import { defineStore } from "pinia";
 
+interface LoginRequest {
+	username: string;
+	password: string;
+}
+
+interface LoginResponse {
+	token_type: string;
+	access_token: string;
+	expires_in: number;
+}
+
+interface RegisterRequest {
+	fullname: string;
+	email: string;
+	username: string;
+	password: string;
+	passwordConfirmation: string;
+	phone: string;
+	gender: string;
+	birthdate: string;
+	province: string;
+	city: string;
+	isMobile: boolean;
+}
+
+interface RegisterResponse {
+	token_type: string;
+	access_token: string;
+	expires_in: number;
+}
+
 export interface AuthInfo {
+	tokenType: string | null;
 	accessToken: string | null;
 	expiresIn: number | null;
-	user: UserInfo | null;
 }
 
 export const useAuthStore = defineStore(
@@ -11,90 +42,74 @@ export const useAuthStore = defineStore(
 	() => {
 		const user = useUserStore();
 
+		const tokenType = ref<string | null>(null);
 		const accessToken = ref<string | null>(null);
 		const expiresIn = ref<number | null>(null);
 
-		const login = async (credentials: { username: string; password: string }) => {
-			await new Promise(resolve => setTimeout(resolve, 1000));
-
-			accessToken.value = "token";
-			expiresIn.value = 24 * 60 * 60 * 1000;
-
-			user.setUser({
-				id: "1",
-				avatar: "https://example.com/avatar.jpg",
-				name: "John Doe",
-				username: credentials.username,
-				email: "johndoe@gmail.com",
-				phoneCode: "+1",
-				phoneNumber: "1234567890",
-				gender: "male",
-				dob: "1990-01-01",
-				province: "California",
-				city: "Los Angeles",
+		const login = async (credentials: LoginRequest) => {
+			const response = await $fetch<ApiResponse<LoginResponse>>("/api/auth/login", {
+				method: "POST",
+				body: {
+					username: credentials.username,
+					password: credentials.password,
+				},
 			});
 
+			if (!response.success) {
+				throw new Error(response.message);
+			}
+
+			tokenType.value = response.data.token_type;
+			accessToken.value = response.data.access_token;
+			expiresIn.value = response.data.expires_in;
+
+			// Fetch User
+			await user.fetchUser();
+
 			return {
+				tokenType: tokenType.value,
 				accessToken: accessToken.value,
 				expiresIn: expiresIn.value,
-				user: {
-					id: "1",
-					avatar: "https://example.com/avatar.jpg",
-					name: "John Doe",
-					username: credentials.username,
-					email: "johndoe@gmail.com",
-					phoneCode: "+1",
-					phoneNumber: "1234567890",
-					gender: "male",
-					dob: "1990-01-01",
-					province: "California",
-					city: "Los Angeles",
-				},
 			};
 		};
 
-		const register = async (credentials: { username: string; password: string }) => {
-			await new Promise(resolve => setTimeout(resolve, 1000));
-
-			accessToken.value = "token";
-			expiresIn.value = 24 * 60 * 60 * 1000;
-
-			user.setUser({
-				id: "1",
-				avatar: "https://example.com/avatar.jpg",
-				name: "John Doe",
-				username: credentials.username,
-				email: "johndoe@gmail.com",
-				phoneCode: "+1",
-				phoneNumber: "1234567890",
-				gender: "male",
-				dob: "1990-01-01",
-				province: "California",
-				city: "Los Angeles",
+		const register = async (data: RegisterRequest) => {
+			const response = await $fetch<ApiResponse<RegisterResponse>>("/api/auth/register", {
+				method: "POST",
+				body: {
+					fullname: data.fullname,
+					email: data.email,
+					username: data.username,
+					password: data.password,
+					passwordConfirmation: data.passwordConfirmation,
+					phone: data.phone,
+					gender: data.gender,
+					birthdate: data.birthdate,
+					province: data.province,
+					city: data.city,
+					isMobile: data.isMobile,
+				},
 			});
 
-			return {
-				accessToken: accessToken.value,
-				expiresIn: expiresIn.value,
-				user: {
-					id: "1",
-					avatar: "https://example.com/avatar.jpg",
-					name: "John Doe",
-					username: credentials.username,
-					email: "johndoe@gmail.com",
-					phoneCode: "+1",
-					phoneNumber: "1234567890",
-					gender: "male",
-					dob: "1990-01-01",
-					province: "California",
-					city: "Los Angeles",
-				},
-			};
+			if (!response.success) {
+				throw new Error(response.message);
+			}
+
+			return await login({
+				username: data.username,
+				password: data.password,
+			});
 		};
 
 		const logout = async () => {
-			await new Promise(resolve => setTimeout(resolve, 1000));
+			await $fetch<ApiResponse<void>>("/api/auth/logout", {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${accessToken.value}`,
+				},
+			});
 
+			tokenType.value = null;
 			accessToken.value = null;
 			expiresIn.value = null;
 
