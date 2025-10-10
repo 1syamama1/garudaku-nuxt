@@ -46,7 +46,7 @@ const handleLogout = async () => {
 				</div>
 			</div>
 
-			<ULink @click="showNotAvailableAlert" class="flex items-center justify-center py-2.5 text-info">
+			<ULink to="/profile/edit" class="flex items-center justify-center py-2.5 text-info">
 				<div class="text-[12px] text-neutral font-medium">Edit Profile</div>
 				<UIcon name="i-lucide-chevron-right" class="text-[20px] text-neutral" />
 			</ULink>
