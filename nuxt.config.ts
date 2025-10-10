@@ -78,6 +78,12 @@ export default defineNuxtConfig({
 		minify: true,
 	},
 
+	routeRules: {
+		"/api/**": { cors: true },
+		"/img/**": { cache: { maxAge: 31536000, headersOnly: true } },
+		"/_nuxt/**": { cache: { maxAge: 31536000, headersOnly: true } },
+	},
+
 	$meta: {
 		name: "supernova",
 	},
