@@ -3,6 +3,7 @@ import HeaderNav from "~/components/HeaderNav.vue";
 
 definePageMeta({
 	layout: "clean",
+	middleware: ["auth"],
 });
 
 useHead({

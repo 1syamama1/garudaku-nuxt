@@ -10,6 +10,10 @@ const activeCategory = ref("Semua");
 const { tournaments, eventCategories } = useEvents();
 const { news } = useNews();
 
+definePageMeta({
+	middleware: ["auth"],
+});
+
 useHead({
 	title: "Home | Garudaku",
 	meta: [

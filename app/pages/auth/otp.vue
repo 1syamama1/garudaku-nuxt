@@ -1,6 +1,11 @@
 <script setup lang="ts">
 definePageMeta({
 	layout: "clean",
+	middleware: ["guest"],
+});
+
+useHead({
+	title: "OTP | Garudaku",
 });
 
 const toast = useToast();
@@ -76,10 +81,6 @@ const handleSubmitOTP = async () => {
 
 	await navigateTo("/");
 };
-
-useHead({
-	title: "OTP | Garudaku",
-});
 </script>
 
 <template>

@@ -43,6 +43,8 @@ export default defineNuxtConfig({
 		"@nuxtjs/robots",
 		"@nuxt/ui",
 		"@vueuse/nuxt",
+		"@pinia/nuxt",
+		"pinia-plugin-persistedstate/nuxt",
 		"dayjs-nuxt",
 		"nuxt-vitalizer",
 		"nuxt-countdown",

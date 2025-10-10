@@ -1,6 +1,11 @@
 <script setup lang="ts">
 definePageMeta({
 	layout: "clean",
+	middleware: ["guest"],
+});
+
+useHead({
+	title: "Lupa Kata Sandi | Garudaku",
 });
 
 const toast = useToast();
@@ -50,10 +55,6 @@ const handleForgotPassword = async () => {
 		color: "success",
 	});
 };
-
-useHead({
-	title: "Lupa Kata Sandi | Garudaku",
-});
 </script>
 
 <template>

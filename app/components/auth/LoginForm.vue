@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { reactive } from "vue";
+const authStore = useAuthStore();
+const userStore = useUserStore();
 
 const authModel = reactive({
-	username: "",
-	password: "",
+	username: "test",
+	password: "test",
 	revealPassword: false,
 });
 
@@ -12,10 +13,14 @@ const isDisabled = computed(() => {
 });
 
 const handleLogin = async () => {
-	console.log("Login");
+	const response = await authStore.login({ username: authModel.username, password: authModel.password });
 
-	await new Promise<void>(res => setTimeout(res, 1000));
-	await navigateTo("/auth/profile");
+	console.log(authStore.accessToken);
+	console.log(authStore.expiresIn);
+	console.log(userStore.isAuthenticated);
+
+	reloadNuxtApp({ force: true, path: "/", persistState: true });
+	// await navigateTo("/", { replace: true});
 };
 </script>
 

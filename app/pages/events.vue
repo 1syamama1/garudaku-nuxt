@@ -1,7 +1,11 @@
 <script setup lang="ts">
-const activeTab = ref("event");
+const activeTab = ref<"turnamen" | "event">("turnamen");
 
 const { events, tournaments } = useEvents();
+
+definePageMeta({
+	middleware: ["auth"],
+});
 
 useHead({
 	title: "Tournament & Event | Garudaku",

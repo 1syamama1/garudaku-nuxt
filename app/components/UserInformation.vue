@@ -1,3 +1,11 @@
+<script setup lang="ts">
+useHead({
+	title: "Menu | Garudaku",
+});
+
+const userStore = useUserStore();
+</script>
+
 <template>
 	<div
 		class="w-full flex flex-col items-center justify-center bg-white divide-y divide-dashed divide-gray-100 border-t border-x border-gray-100 rounded-lg shadow-lg"
@@ -11,8 +19,8 @@
 				/>
 
 				<div class="flex flex-col items-start justify-center">
-					<div class="text-[14px] text-neutral font-bold">Fullname</div>
-					<div class="text-[12px] text-neutral">username</div>
+					<div class="text-[14px] text-neutral font-bold">{{ userStore.name }}</div>
+					<div class="text-[12px] text-neutral">{{ userStore.username }}</div>
 				</div>
 			</div>
 
@@ -20,7 +28,7 @@
 				<div class="flex flex-col items-end justify-center">
 					<div class="text-[8px] text-neutral font-bold uppercase">GARUDAKU POIN</div>
 					<div class="flex items-center justify-start gap-1">
-						<div class="text-[16px] font-bold">0</div>
+						<div class="text-[16px] font-bold">{{ userStore.balance }}</div>
 						<NuxtImg src="https://assets.garudaku.com/platform/img/garudaku-poin.008359a.svg" class="size-[16px]" />
 					</div>
 				</div>

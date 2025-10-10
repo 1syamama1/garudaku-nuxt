@@ -1,7 +1,18 @@
 <script setup lang="ts">
+import { LazyAlertModal } from "#components";
 import AppBanner from "./AppBanner.vue";
 
 const hasBanner = ref(true);
+
+const overlay = useOverlay();
+const modal = overlay.create(LazyAlertModal);
+
+const showNotAvailableAlert = () => {
+	modal.open({
+		title: "Not Available",
+		description: "This feature is not available yet.",
+	});
+};
 </script>
 
 <template>
@@ -15,10 +26,10 @@ const hasBanner = ref(true);
 		</ULink>
 
 		<div class="w-auto flex items-center justify-center gap-1">
-			<UButton variant="link" color="neutral" size="xl" icon="i-lucide-search" />
-			<UButton variant="link" color="neutral" size="xl" icon="i-lucide-bell" />
-			<UButton variant="link" color="neutral" size="xl" icon="i-lucide-message-square-more" />
-			<UButton variant="link" color="neutral" size="xl" icon="i-lucide-shopping-basket" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-search" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-bell" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-message-square-more" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-shopping-basket" />
 		</div>
 	</div>
 </template>
