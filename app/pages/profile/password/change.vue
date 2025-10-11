@@ -3,8 +3,8 @@ definePageMeta({
 	layout: "clean",
 });
 
+const userStore = useUserStore();
 const toast = useToast();
-const { changePassword } = useUsers();
 
 const form = reactive({
 	oldPassword: "",
@@ -49,7 +49,7 @@ const handleChangePassword = async () => {
 	try {
 		console.log("Submitting password change...");
 
-		const result = await changePassword({
+		const result = await userStore.changePassword({
 			old_password: form.oldPassword,
 			new_password: form.newPassword,
 			confirm_password: form.confirmPassword,
