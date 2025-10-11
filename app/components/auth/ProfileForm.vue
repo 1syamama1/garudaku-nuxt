@@ -456,7 +456,7 @@ const handleSubmit = async () => {
 					</div>
 				</div>
 
-				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
+				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-2 py-3">
 					<UButton
 						v-if="stepper?.hasPrev"
 						@click="stepper?.prev()"
