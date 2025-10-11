@@ -2,6 +2,7 @@
 import type { StepperItem } from "@nuxt/ui";
 import { CalendarDate, DateFormatter, getLocalTimeZone } from "@internationalized/date";
 
+const dayjs = useDayjs();
 const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
 });
@@ -49,8 +50,9 @@ const provinces = shallowRef<Array<{ id: string; name: string }>>([]);
 const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
 const cities = shallowRef<Array<{ id: string; provinceId: string; name: string }>>([]);
 
-watch(selectedDate, () => {
-	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
+watch(selectedDate, (newValue) => {
+	const jsDate = newValue.toDate(getLocalTimeZone());
+	form.value.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
 });
 
 watch(selectedProvince, async newValue => {
@@ -71,7 +73,8 @@ watch(selectedCity, newValue => {
 });
 
 onMounted(async () => {
-	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
+	const jsDate = selectedDate.value.toDate(getLocalTimeZone());
+	form.value.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
 
 	const provincesResponse = await fetchProvinces();
 	if (provincesResponse.success) {

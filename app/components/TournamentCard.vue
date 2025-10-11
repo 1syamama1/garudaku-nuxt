@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { Tournament } from "#shared/types/api";
 
-import dayjs from "dayjs";
-import "dayjs/locale/id";
+const dayjs = useDayjs();
 
 const props = defineProps<{
 	item: Tournament;

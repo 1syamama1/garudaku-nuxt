@@ -5,8 +5,7 @@ import HomeCategory from "~/components/HomeCategory.vue";
 import UserInformation from "~/components/UserInformation.vue";
 
 const userStore = useUserStore();
-import dayjs from "dayjs";
-import "dayjs/locale/id";
+const dayjs = useDayjs();
 
 const activeCategory = ref("Semua");
 

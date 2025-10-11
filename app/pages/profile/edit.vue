@@ -5,8 +5,7 @@ const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
 });
 
-import dayjs from "dayjs";
-import "dayjs/locale/id";
+const dayjs = useDayjs();
 
 definePageMeta({
 	layout: "clean",
@@ -15,7 +14,7 @@ definePageMeta({
 const toast = useToast();
 
 const userStore = useUserStore();
-const { updateProfile }  = useUsers();
+const { updateProfile } = useUsers();
 const { fetchProvinces, fetchCities } = useRegisterForm();
 
 const form = reactive({
@@ -60,15 +59,18 @@ watch(selectedCity, newValue => {
 
 // Tambahkan watch untuk selectedDate
 watch(selectedDate, newValue => {
-    if (newValue) {
-        // Convert CalendarDate to JavaScript Date, then format
-        const jsDate = newValue.toDate(getLocalTimeZone());
-        form.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
-        console.log("Selected date:", form.birthdate);
-    }
+	if (newValue) {
+		// Convert CalendarDate to JavaScript Date, then format
+		const jsDate = newValue.toDate(getLocalTimeZone());
+		form.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
+		console.log("Selected date:", form.birthdate);
+	}
 });
 
 onMounted(async () => {
+	const currentBirthdate = dayjs(form.birthdate);
+	selectedDate.value = new CalendarDate(currentBirthdate.year(), currentBirthdate.month(), currentBirthdate.date());
+
 	const provincesResponse = await fetchProvinces();
 	if (provincesResponse.success) {
 		provinces.value = provincesResponse.data;
@@ -83,23 +85,21 @@ onMounted(async () => {
 });
 
 const handleUpdateProfile = async () => {
-	
 	try {
 		console.log("Submitting form...");
 
 		const result = await updateProfile({
 			fullname: form.fullname || "",
 			birth_date: dayjs(form.birthdate).format("YYYY-MM-DD") || "",
-			gender: (form.gender).toLowerCase(),
+			gender: form.gender.toLowerCase(),
 			telephone: "08123456789", // Default value atau ambil dari form jika ada
 			city: form.city || "",
 			province: form.province || "",
 			address: "Default Address", // Default value atau ambil dari form jika ada
-			enable_notification: 1
+			enable_notification: 1,
 		});
 
 		if (result.success) {
-
 			await userStore.fetchUser();
 			toast.add({
 				title: "Success",
@@ -120,7 +120,7 @@ const handleUpdateProfile = async () => {
 		}
 	} catch (error: any) {
 		console.log("Error updating profile:", error);
-		
+
 		toast.add({
 			title: "Failed",
 			description: error.message || "Network error occurred",
