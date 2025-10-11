@@ -74,8 +74,6 @@ onMounted(async () => {
 	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
 
 	const provincesResponse = await fetchProvinces();
-	console.log(provincesResponse.success);
-	console.log(provincesResponse.data);
 	if (provincesResponse.success) {
 		provinces.value = provincesResponse.data;
 

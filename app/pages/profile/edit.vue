@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import { CalendarDate, DateFormatter, getLocalTimeZone } from "@internationalized/date";
+
+const df = new DateFormatter("en-US", {
+	dateStyle: "medium",
+});
+
 definePageMeta({
 	layout: "clean",
 });
@@ -10,7 +16,7 @@ const form = reactive({
 	fullname: userStore.fullname,
 	email: userStore.email,
 	dob: userStore.birthdate,
-	gender: userStore.gender,
+	gender: userStore.gender || "Male",
 	province: userStore.province,
 	city: userStore.city,
 });
@@ -22,13 +28,15 @@ const privacy = reactive({
 	hideCity: true,
 });
 
-const selectedProvince = ref<{ id: string; name: string }>();
+const selectedDate = shallowRef(new CalendarDate(2000, 1, 1));
+const selectedProvince = shallowRef<{ id: string; name: string }>();
 const provinces = shallowRef<Array<{ id: string; name: string }>>([]);
-const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
+const selectedCity = shallowRef<{ id: string; provinceId: string; name: string }>();
 const cities = shallowRef<Array<{ id: string; provinceId: string; name: string }>>([]);
 
 watch(selectedProvince, async newValue => {
 	if (newValue) {
+		form.province = newValue.name;
 		const citiesResponse = await fetchCities(newValue.id);
 		if (citiesResponse.success) {
 			cities.value = citiesResponse.data;
@@ -39,14 +47,12 @@ watch(selectedProvince, async newValue => {
 
 watch(selectedCity, newValue => {
 	if (newValue) {
-		form.value.city = newValue.name;
+		form.city = newValue.name;
 	}
 });
 
 onMounted(async () => {
 	const provincesResponse = await fetchProvinces();
-	console.log(provincesResponse.success);
-	console.log(provincesResponse.data);
 	if (provincesResponse.success) {
 		provinces.value = provincesResponse.data;
 
@@ -88,12 +94,26 @@ onMounted(async () => {
 			</UFormField>
 
 			<div class="grid grid-cols-2 gap-3">
-				<UFormField label="Tanggal Lahir" name="dob" class="w-full">
-					<UInput v-model="form.dob" type="date" icon="i-heroicons-calendar" class="w-full" size="xl" />
+				<UFormField label="Date of Birth" name="birthdate" required size="lg" class="flex-1">
+					<UPopover class="w-full">
+						<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg">
+							{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
+						</UButton>
+
+						<template #content>
+							<UCalendar v-model="selectedDate" class="p-2" />
+						</template>
+					</UPopover>
 				</UFormField>
 
-				<UFormField label="Jenis Kelamin" name="gender" class="w-full">
-					<USelect v-model="form.gender" :options="['Laki-laki', 'Perempuan']" class="w-full" size="xl" />
+				<UFormField label="Gender" name="gender" required size="lg" class="flex-1">
+					<USelectMenu
+						v-model="form.gender"
+						:items="['Male', 'Female']"
+						icon="i-lucide-user"
+						placeholder="Select Gender"
+						class="w-full"
+					/>
 				</UFormField>
 			</div>
 
