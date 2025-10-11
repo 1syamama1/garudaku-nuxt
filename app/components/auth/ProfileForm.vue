@@ -147,15 +147,15 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-	<UStepper ref="stepper" :items="items" disabled class="relative w-full h-full justify-between py-4" :ui="{ content: 'relative' }">
+	<UStepper ref="stepper" :items="items" disabled class="size-full relative flex-1 py-4" :ui="{ content: 'relative flex-1' }">
 		<!-- ===================== STEP 1 ===================== -->
 		<template #basic-info>
-			<div class="flex flex-col min-h-screen justify-between">
-				<UForm :state="form" class="flex flex-col gap-4 px-4 pb-28">
+			<div class="size-full flex flex-1 flex-col justify-between">
+				<UForm :state="form" class="size-auto flex flex-col gap-4 px-4">
 					<div class="w-full flex flex-col items-center justify-center gap-2">
-						<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Dasar Kamu</div>
+						<div class="text-[22px] text-primary text-center text-balance font-bold">Lengkapi Informasi Dasar Kamu</div>
 						<div class="w-[70px] h-[3px] bg-primary"></div>
-						<div class="text-[14px] text-center font-normal">
+						<div class="text-[14px] text-center text-balance font-normal">
 							Lengkapi profil kamu untuk dapat mengakses semua fitur dan memudahkan kami untuk mengatur halaman depan kamu
 							agar lebih sesuai.
 						</div>
@@ -202,7 +202,7 @@ const handleSubmit = async () => {
 								src="data:image/webp;base64,UklGRoIBAABXRUJQVlA4WAoAAAAQAAAAEQAAEQAAQUxQSGYAAAABf0AgCJligSaIiIj1t84BjmrbVpsbpmFmDApioBpSR5XSSKiDSCgJYaZbeM9DRP8nAABiyDMm0pUToSU31l9PMvo7kuz+XiTnAMb8d4G1UAB3YYqWstUr0UnpnspA/aEMa2WERgZWUDgg9gAAALAFAJ0BKhIAEgA+bTKVR6QioiEoCACADYlsAQYBNmRohWIAXZmOUgN9iJm/+VWsZGjfBuA0IAD90Pjyo7dpmitrn7Vd20jykmjnkN4Xi/kwx9aGDzQZ+IOJXU+m3aII8B1q+uU79pnHoXX00a8KW/nyn/WVmL5l1/L+OQrdqfK/vlF0ENj6fLFZH8ya48iqYf9w3CkMT2zjy0DmSgetDaH49/ejEjJV/BUeU1BN++/YX/NEN//yT//vzqzX5mDBMgJqg2N/9cQ7ujs6tj1h/QjpdAgjwMTBQC5H+B8+/HtseBnE0xWnrp5h3/JzVYnBgrVSxgAAAA=="
 								class="size-8 shrink-0"
 							/>
-							<div class="text-[12px]">
+							<div class="text-[12px] text-balance">
 								Untuk mendukung kompetisi esports yang bersih di mohon untuk tidak menggunakan foto yang mengandung SARA,
 								tidak senonoh dan politik.
 							</div>
@@ -293,41 +293,15 @@ const handleSubmit = async () => {
 						</UInput>
 					</UFormField>
 				</UForm>
-
-				<!-- Tombol bawah -->
-				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-					<UButton
-						v-if="stepper?.hasNext"
-						@click="stepper?.next()"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-				</div>
 			</div>
 		</template>
 
 		<!-- ===================== STEP 2 ===================== -->
 		<template #detail-info>
-			<div class="flex flex-col min-h-screen justify-between">
-				<UForm :state="form" class="flex flex-col gap-4 px-4 pb-28">
+			<div class="size-full flex flex-1 flex-col justify-between">
+				<UForm :state="form" class="flex flex-col gap-4 px-4">
 					<div class="w-full flex flex-col items-center justify-center gap-2">
-						<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Detail Kamu</div>
+						<div class="text-[22px] text-primary text-center text-balance font-bold">Lengkapi Informasi Detail Kamu</div>
 						<div class="w-[70px] h-[3px] bg-primary"></div>
 					</div>
 
@@ -417,69 +391,56 @@ const handleSubmit = async () => {
 						/>
 					</UFormField>
 				</UForm>
-
-				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-					<UButton
-						v-if="stepper?.hasNext"
-						@click="stepper?.next()"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-				</div>
 			</div>
 		</template>
 
 		<!-- ===================== STEP 3 ===================== -->
 		<template #verification>
-			<div class="flex flex-col min-h-screen justify-between px-2">
-				<div class="w-[80%] mx-auto flex flex-col items-center justify-center gap-2 text-center">
-					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[50%]" />
-					<div class="text-[28px] text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
-					<div class="text-[16px] text-muted font-normal">
+			<div class="size-full min-h-[50vh] flex flex-1 flex-col items-center justify-center px-2">
+				<div class="w-[80%] h-full mx-auto flex flex-col items-center justify-center gap-2 text-center">
+					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[40%] sm:w-[50%]" />
+					<div class="text-[20px] sm:text-[28px] text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
+					<div class="text-[14px] sm:text-[16px] text-muted font-normal">
 						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
 					</div>
-				</div>
-
-				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-2 py-3">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-					<UButton
-						@click="handleSubmit"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						class="flex-1"
-						size="xl"
-						block
-					/>
 				</div>
 			</div>
 		</template>
 	</UStepper>
+
+	<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
+		<UButton
+			v-if="stepper?.hasPrev"
+			@click="stepper?.prev()"
+			loading-auto
+			label="Back"
+			type="button"
+			variant="outline"
+			class="flex-1"
+			size="xl"
+			block
+		/>
+		<UButton
+			v-if="stepper?.hasNext"
+			@click="stepper?.next()"
+			loading-auto
+			label="Continue"
+			type="button"
+			variant="solid"
+			class="flex-1"
+			size="xl"
+			block
+		/>
+		<UButton
+		v-else
+			@click="handleSubmit"
+			loading-auto
+			label="Continue"
+			type="button"
+			variant="solid"
+			class="flex-1"
+			size="xl"
+			block
+		/>
+	</div>
 </template>
