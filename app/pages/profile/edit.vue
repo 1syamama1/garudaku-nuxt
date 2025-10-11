@@ -97,7 +97,7 @@ onMounted(async () => {
 				</UFormField>
 			</div>
 
-			<UFormField label="Provinsi" name="province" class="w-full">
+			<UFormField label="Provinsi" name="province" required size="xl">
 				<USelectMenu
 					v-model="selectedProvince"
 					:items="provinces"
@@ -105,11 +105,10 @@ onMounted(async () => {
 					icon="i-lucide-map-pin"
 					placeholder="Select Province"
 					class="w-full"
-					size="xl"
 				/>
 			</UFormField>
 
-			<UFormField label="Kota" name="city" class="w-full">
+			<UFormField label="Kota" name="city" required size="xl">
 				<USelectMenu
 					v-model="selectedCity"
 					:items="cities"
@@ -118,7 +117,6 @@ onMounted(async () => {
 					icon="i-lucide-map-pin"
 					placeholder="Select City"
 					class="w-full"
-					size="xl"
 				/>
 			</UFormField>
 		</div>
