@@ -147,186 +147,192 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-	<UStepper ref="stepper" :items="items" disabled class="w-full h-full justify-between py-4" :ui="{ content: 'relative' }">
-		<!-- ===================== STEP 1 ===================== -->
-		<template #basic-info>
-			<div class="flex flex-col min-h-screen justify-between">
-				<UForm :state="form" class="flex flex-col gap-4 px-4">
-					<div class="w-full flex flex-col items-center justify-center gap-2">
-						<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Dasar Kamu</div>
-						<div class="w-[70px] h-[3px] bg-primary"></div>
-						<div class="text-[14px] text-center font-normal">
-							Lengkapi profil kamu untuk dapat mengakses semua fitur dan memudahkan kami untuk mengatur halaman depan kamu
-							agar lebih sesuai.
-						</div>
-
-						<!-- Upload Avatar -->
-						<div
-							class="relative size-[140px] flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
-						>
-							<template v-if="form.avatar">
-								<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
-								<UTooltip text="Remove">
-									<UButton
-										@click="form.avatar = ''"
-										type="button"
-										variant="solid"
-										color="primary"
-										size="xl"
-										icon="i-lucide-x"
-										class="absolute bottom-0 right-0 rounded-full"
-									/>
-								</UTooltip>
-							</template>
-							<template v-else>
-								<input ref="fileUploadRef" @change="handleFileChange" id="fileUpload" type="file" accept="image/*" hidden />
-								<UIcon name="i-lucide-user" size="90" class="text-dimmed" />
-								<UTooltip text="Upload">
-									<UButton
-										@click="handleFileUpload"
-										type="button"
-										variant="solid"
-										color="primary"
-										size="xl"
-										icon="i-lucide-camera"
-										class="absolute bottom-0 right-0 rounded-full"
-									/>
-								</UTooltip>
-							</template>
-						</div>
-
-						<div class="text-[10px]">Ukuran Foto Max. 2MB</div>
-
-						<div class="w-full flex items-center justify-center gap-4 bg-[#f1f1f1] rounded-lg p-4">
-							<LazyNuxtImg
-								src="data:image/webp;base64,UklGRoIBAABXRUJQVlA4WAoAAAAQAAAAEQAAEQAAQUxQSGYAAAABf0AgCJligSaIiIj1t84BjmrbVpsbpmFmDApioBpSR5XSSKiDSCgJYaZbeM9DRP8nAABiyDMm0pUToSU31l9PMvo7kuz+XiTnAMb8d4G1UAB3YYqWstUr0UnpnspA/aEMa2WERgZWUDgg9gAAALAFAJ0BKhIAEgA+bTKVR6QioiEoCACADYlsAQYBNmRohWIAXZmOUgN9iJm/+VWsZGjfBuA0IAD90Pjyo7dpmitrn7Vd20jykmjnkN4Xi/kwx9aGDzQZ+IOJXU+m3aII8B1q+uU79pnHoXX00a8KW/nyn/WVmL5l1/L+OQrdqfK/vlF0ENj6fLFZH8ya48iqYf9w3CkMT2zjy0DmSgetDaH49/ejEjJV/BUeU1BN++/YX/NEN//yT//vzqzX5mDBMgJqg2N/9cQ7ujs6tj1h/QjpdAgjwMTBQC5H+B8+/HtseBnE0xWnrp5h3/JzVYnBgrVSxgAAAA=="
-								class="size-8 shrink-0"
-							/>
-							<div class="text-[12px]">
-								Untuk mendukung kompetisi esports yang bersih di mohon untuk tidak menggunakan foto yang mengandung SARA,
-								tidak senonoh dan politik.
-							</div>
-						</div>
+	<UStepper
+	ref="stepper"
+	:items="items"
+	disabled
+	class="relative w-full h-full justify-between py-4"
+	:ui="{ content: 'relative' }"
+>
+	<!-- ===================== STEP 1 ===================== -->
+	<template #basic-info>
+		<div class="flex flex-col min-h-screen justify-between">
+			<UForm :state="form" class="flex flex-col gap-4 px-4 pb-28">
+				<div class="w-full flex flex-col items-center justify-center gap-2">
+					<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Dasar Kamu</div>
+					<div class="w-[70px] h-[3px] bg-primary"></div>
+					<div class="text-[14px] text-center font-normal">
+						Lengkapi profil kamu untuk dapat mengakses semua fitur dan memudahkan kami untuk mengatur halaman depan kamu
+						agar lebih sesuai.
 					</div>
 
-					<UFormField label="Full Name" name="name" required size="lg">
-						<UInput
-							v-model="form.fullname"
-							icon="i-lucide-user"
-							type="text"
-							class="w-full"
-							placeholder="Enter your name"
-							:maxlength="maxLength"
-							aria-describedby="character-count"
-							:ui="{ trailing: 'pointer-events-none' }"
-						>
-							<template #trailing>
-								<div id="character-count" class="text-xs text-muted tabular-nums" aria-live="polite" role="status">
-									{{ form.fullname?.length }}/{{ maxLength }}
-								</div>
-							</template>
-						</UInput>
-					</UFormField>
-
-					<UFormField label="Username/Nickname" name="username" required size="lg">
-						<UInput
-							v-model="form.username"
-							icon="i-lucide-user"
-							type="text"
-							class="w-full"
-							placeholder="Enter your username"
-							:maxlength="maxLength"
-							aria-describedby="character-count"
-							:ui="{ trailing: 'pointer-events-none' }"
-						>
-							<template #trailing>
-								<div id="character-count" class="text-xs text-muted tabular-nums" aria-live="polite" role="status">
-									{{ form.username?.length }}/{{ maxLength }}
-								</div>
-							</template>
-						</UInput>
-					</UFormField>
-
-					<UFormField label="Email" name="email" required size="lg">
-						<UInput v-model="form.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
-					</UFormField>
-
-					<UFormField label="Password" name="password" required size="lg">
-						<UInput
-							v-model="form.password"
-							icon="i-lucide-lock"
-							class="w-full"
-							placeholder="Enter your password"
-							:type="isPasswordRevealed ? 'text' : 'password'"
-							:ui="{ trailing: 'pe-1' }"
-						>
-							<template #trailing>
+					<!-- Upload Avatar -->
+					<div
+						class="relative size-[140px] flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
+					>
+						<template v-if="form.avatar">
+							<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
+							<UTooltip text="Remove">
 								<UButton
-									color="neutral"
-									variant="link"
-									size="sm"
-									:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-									@click="isPasswordRevealed = !isPasswordRevealed"
+									@click="form.avatar = ''"
+									type="button"
+									variant="solid"
+									color="primary"
+									size="xl"
+									icon="i-lucide-x"
+									class="absolute bottom-0 right-0 rounded-full"
 								/>
-							</template>
-						</UInput>
-					</UFormField>
-
-					<UFormField label="Confirm Password" name="password_confirmation" required size="lg">
-						<UInput
-							v-model="form.passwordConfirmation"
-							icon="i-lucide-lock"
-							class="w-full"
-							placeholder="Confirm your password"
-							:type="isPasswordRevealed ? 'text' : 'password'"
-							:ui="{ trailing: 'pe-1' }"
-						>
-							<template #trailing>
+							</UTooltip>
+						</template>
+						<template v-else>
+							<input ref="fileUploadRef" @change="handleFileChange" id="fileUpload" type="file" accept="image/*" hidden />
+							<UIcon name="i-lucide-user" size="90" class="text-dimmed" />
+							<UTooltip text="Upload">
 								<UButton
-									color="neutral"
-									variant="link"
-									size="sm"
-									:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-									@click="isPasswordRevealed = !isPasswordRevealed"
+									@click="handleFileUpload"
+									type="button"
+									variant="solid"
+									color="primary"
+									size="xl"
+									icon="i-lucide-camera"
+									class="absolute bottom-0 right-0 rounded-full"
 								/>
-							</template>
-						</UInput>
-					</UFormField>
-				</UForm>
+							</UTooltip>
+						</template>
+					</div>
 
-				<!-- Tombol bawah -->
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-					<UButton
-						v-if="stepper?.hasNext"
-						@click="stepper?.next()"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						class="flex-1"
-						size="xl"
-						block
-					/>
+					<div class="text-[10px]">Ukuran Foto Max. 2MB</div>
+
+					<div class="w-full flex items-center justify-center gap-4 bg-[#f1f1f1] rounded-lg p-4">
+						<LazyNuxtImg
+							src="data:image/webp;base64,UklGRoIBAABXRUJQVlA4WAoAAAAQAAAAEQAAEQAAQUxQSGYAAAABf0AgCJligSaIiIj1t84BjmrbVpsbpmFmDApioBpSR5XSSKiDSCgJYaZbeM9DRP8nAABiyDMm0pUToSU31l9PMvo7kuz+XiTnAMb8d4G1UAB3YYqWstUr0UnpnspA/aEMa2WERgZWUDgg9gAAALAFAJ0BKhIAEgA+bTKVR6QioiEoCACADYlsAQYBNmRohWIAXZmOUgN9iJm/+VWsZGjfBuA0IAD90Pjyo7dpmitrn7Vd20jykmjnkN4Xi/kwx9aGDzQZ+IOJXU+m3aII8B1q+uU79pnHoXX00a8KW/nyn/WVmL5l1/L+OQrdqfK/vlF0ENj6fLFZH8ya48iqYf9w3CkMT2zjy0DmSgetDaH49/ejEjJV/BUeU1BN++/YX/NEN//yT//vzqzX5mDBMgJqg2N/9cQ7ujs6tj1h/QjpdAgjwMTBQC5H+B8+/HtseBnE0xWnrp5h3/JzVYnBgrVSxgAAAA=="
+							class="size-8 shrink-0"
+						/>
+						<div class="text-[12px]">
+							Untuk mendukung kompetisi esports yang bersih di mohon untuk tidak menggunakan foto yang mengandung SARA,
+							tidak senonoh dan politik.
+						</div>
+					</div>
 				</div>
-			</div>
-		</template>
 
-		<!-- ===================== STEP 2 ===================== -->
-		<template #detail-info>
-			<div class="flex flex-col min-h-screen justify-between">
-				<UForm :state="form" class="flex flex-col gap-4 px-4">
-					<div class="w-full flex flex-col items-center justify-center gap-2">
+				<UFormField label="Full Name" name="name" required size="lg">
+					<UInput
+						v-model="form.fullname"
+						icon="i-lucide-user"
+						type="text"
+						class="w-full"
+						placeholder="Enter your name"
+						:maxlength="maxLength"
+						aria-describedby="character-count"
+						:ui="{ trailing: 'pointer-events-none' }"
+					>
+						<template #trailing>
+							<div id="character-count" class="text-xs text-muted tabular-nums" aria-live="polite" role="status">
+								{{ form.fullname?.length }}/{{ maxLength }}
+							</div>
+						</template>
+					</UInput>
+				</UFormField>
+
+				<UFormField label="Username/Nickname" name="username" required size="lg">
+					<UInput
+						v-model="form.username"
+						icon="i-lucide-user"
+						type="text"
+						class="w-full"
+						placeholder="Enter your username"
+						:maxlength="maxLength"
+						aria-describedby="character-count"
+						:ui="{ trailing: 'pointer-events-none' }"
+					>
+						<template #trailing>
+							<div id="character-count" class="text-xs text-muted tabular-nums" aria-live="polite" role="status">
+								{{ form.username?.length }}/{{ maxLength }}
+							</div>
+						</template>
+					</UInput>
+				</UFormField>
+
+				<UFormField label="Email" name="email" required size="lg">
+					<UInput v-model="form.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
+				</UFormField>
+
+				<UFormField label="Password" name="password" required size="lg">
+					<UInput
+						v-model="form.password"
+						icon="i-lucide-lock"
+						class="w-full"
+						placeholder="Enter your password"
+						:type="isPasswordRevealed ? 'text' : 'password'"
+						:ui="{ trailing: 'pe-1' }"
+					>
+						<template #trailing>
+							<UButton
+								color="neutral"
+								variant="link"
+								size="sm"
+								:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+								@click="isPasswordRevealed = !isPasswordRevealed"
+							/>
+						</template>
+					</UInput>
+				</UFormField>
+
+				<UFormField label="Confirm Password" name="password_confirmation" required size="lg">
+					<UInput
+						v-model="form.passwordConfirmation"
+						icon="i-lucide-lock"
+						class="w-full"
+						placeholder="Confirm your password"
+						:type="isPasswordRevealed ? 'text' : 'password'"
+						:ui="{ trailing: 'pe-1' }"
+					>
+						<template #trailing>
+							<UButton
+								color="neutral"
+								variant="link"
+								size="sm"
+								:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+								@click="isPasswordRevealed = !isPasswordRevealed"
+							/>
+						</template>
+					</UInput>
+				</UFormField>
+			</UForm>
+
+			<!-- Tombol bawah -->
+			<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
+				<UButton
+					v-if="stepper?.hasPrev"
+					@click="stepper?.prev()"
+					loading-auto
+					label="Back"
+					type="button"
+					variant="outline"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+				<UButton
+					v-if="stepper?.hasNext"
+					@click="stepper?.next()"
+					loading-auto
+					label="Continue"
+					type="button"
+					variant="solid"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+			</div>
+		</div>
+	</template>
+
+	<!-- ===================== STEP 2 ===================== -->
+	<template #detail-info>
+		<div class="flex flex-col min-h-screen justify-between">
+			<UForm :state="form" class="flex flex-col gap-4 px-4 pb-28">
+				<div class="w-full flex flex-col items-center justify-center gap-2">
 						<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Detail Kamu</div>
 						<div class="w-[70px] h-[3px] bg-primary"></div>
 					</div>
@@ -416,71 +422,70 @@ const handleSubmit = async () => {
 							class="w-full"
 						/>
 					</UFormField>
-				</UForm>
+			</UForm>
 
-				<!-- Tombol bawah -->
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-					<UButton
-						v-if="stepper?.hasNext"
-						@click="stepper?.next()"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						class="flex-1"
-						size="xl"
-						block
-					/>
+			<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
+				<UButton
+					v-if="stepper?.hasPrev"
+					@click="stepper?.prev()"
+					loading-auto
+					label="Back"
+					type="button"
+					variant="outline"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+				<UButton
+					v-if="stepper?.hasNext"
+					@click="stepper?.next()"
+					loading-auto
+					label="Continue"
+					type="button"
+					variant="solid"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+			</div>
+		</div>
+	</template>
+
+	<!-- ===================== STEP 3 ===================== -->
+	<template #verification>
+		<div class="flex flex-col min-h-screen justify-between px-2">
+			<div class="w-[80%] mx-auto flex flex-col items-center justify-center gap-2 text-center">
+				<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[50%]" />
+				<div class="text-[28px] text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
+				<div class="text-[16px] text-muted font-normal">
+					Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
 				</div>
 			</div>
-		</template>
 
-		<!-- ===================== STEP 3 ===================== -->
-		<template #verification>
-			<div class="flex flex-col min-h-screen justify-between px-2">
-				<div class="w-[80%] mx-auto flex flex-col items-center justify-center gap-2 text-center">
-					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[50%]" />
-					<div class="text-[28px] text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
-					<div class="text-[16px] text-muted font-normal">
-						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
-					</div>
-				</div>
-
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-2 py-3 mt-auto">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-					<UButton
-						@click="handleSubmit"
-						loading-auto
-						label="Continue"
-						type="button"
-						variant="solid"
-						class="flex-1"
-						size="xl"
-						block
-					/>
-				</div>
+			<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
+				<UButton
+					v-if="stepper?.hasPrev"
+					@click="stepper?.prev()"
+					loading-auto
+					label="Back"
+					type="button"
+					variant="outline"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+				<UButton
+					@click="handleSubmit"
+					loading-auto
+					label="Continue"
+					type="button"
+					variant="solid"
+					class="flex-1"
+					size="xl"
+					block
+				/>
 			</div>
-		</template>
-	</UStepper>
+		</div>
+	</template>
+</UStepper>
 </template>
