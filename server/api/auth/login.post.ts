@@ -19,7 +19,7 @@ export default defineEventHandler(async event => {
 		};
 	}
 
-	const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/oauth/token`, {
+	const response = await $fetch<FrontApiResponse & { error?: string; error_description?: string }>(`${config.api.baseURL}/oauth/token`, {
 		ignoreResponseError: true,
 		method: "POST",
 		body: JSON.stringify({
@@ -39,7 +39,7 @@ export default defineEventHandler(async event => {
 
 		return {
 			success: false,
-			message: response.message,
+			message: response.error_description || response.error || response.message,
 		};
 	}
 

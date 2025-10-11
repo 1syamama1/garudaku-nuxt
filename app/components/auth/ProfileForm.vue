@@ -42,14 +42,45 @@ const selectedDate = shallowRef(new CalendarDate(2000, 1, 1));
 
 const authStore = useAuthStore();
 const { isMobile } = useDevice();
-const { form } = useRegisterForm();
+const { form, fetchProvinces, fetchCities } = useRegisterForm();
+
+const selectedProvince = ref<{ id: string; name: string }>();
+const provinces = ref<{ id: string; name: string }[]>([]);
+const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
+const cities = ref<{ id: string; provinceId: string; name: string }[]>([]);
 
 watch(selectedDate, () => {
 	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
 });
 
-onMounted(() => {
+watch(selectedProvince, newValue => {
+	if (newValue) {
+		form.value.province = newValue.name;
+	}
+});
+
+watch(selectedCity, newValue => {
+	if (newValue) {
+		form.value.city = newValue.name;
+	}
+});
+
+onMounted(async () => {
 	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
+
+	const provincesResponse = await fetchProvinces();
+	console.log(provincesResponse.success);
+	console.log(provincesResponse.data);
+	if (provincesResponse.success) {
+		provinces.value = provincesResponse.data;
+
+		if (provinces.value[0]) {
+			const citiesResponse = await fetchCities(provinces.value[0].id);
+			if (citiesResponse.success) {
+				cities.value = citiesResponse.data;
+			}
+		}
+	}
 });
 
 const fileUploadRef = ref<HTMLInputElement | null>(null);
@@ -60,7 +91,7 @@ const handleFileUpload = () => {
 	}
 };
 
-const handleChange = (event: Event) => {
+const handleFileChange = (event: Event) => {
 	const input = event.target as HTMLInputElement;
 	if (input.files) {
 		const imageFile = input.files[0] as File;
@@ -70,6 +101,16 @@ const handleChange = (event: Event) => {
 		reader.onload = event => {
 			form.value.avatar = event.target?.result as string;
 		};
+	}
+};
+
+const handleProvinceChanged = async (event: Event) => {
+	if (selectedProvince.value) {
+		const citiesResponse = await fetchCities(selectedProvince.value.id);
+		if (citiesResponse.success) {
+			cities.value = citiesResponse.data;
+			selectedCity.value = cities.value[0];
+		}
 	}
 };
 
@@ -97,6 +138,8 @@ const handleSubmit = async () => {
 			color: "success",
 			icon: "i-lucide-circle-check",
 		});
+
+		await new Promise(resolve => setTimeout(resolve, 3000));
 
 		reloadNuxtApp({ force: true, path: "/", persistState: true });
 	} catch (error: any) {
@@ -147,7 +190,7 @@ const handleSubmit = async () => {
 							</UTooltip>
 						</template>
 						<template v-else>
-							<input ref="fileUploadRef" @change="handleChange" id="fileUpload" type="file" accept="image/*" hidden />
+							<input ref="fileUploadRef" @change="handleFileChange" id="fileUpload" type="file" accept="image/*" hidden />
 							<UIcon name="i-lucide-user" size="90" class="text-dimmed" />
 
 							<UTooltip text="Upload">
@@ -382,19 +425,22 @@ const handleSubmit = async () => {
 
 				<UFormField label="Province" name="province" required size="lg">
 					<USelectMenu
-						v-model="form.province"
-						:items="['Ontario', 'Quebec', 'Alberta']"
+						v-model="selectedProvince"
+						:items="provinces"
+						label-key="name"
 						icon="i-lucide-map-pin"
 						placeholder="Select Province"
 						class="w-full"
+						@change="handleProvinceChanged"
 					/>
 				</UFormField>
 
 				<UFormField label="City" name="city" required size="lg">
 					<USelectMenu
-						v-model="form.city"
-						:items="['Toronto', 'Montreal', 'Edmonton']"
-						:disabled="!form.province"
+						v-model="selectedCity"
+						:items="cities"
+						:disabled="!selectedProvince"
+						label-key="name"
 						icon="i-lucide-map-pin"
 						placeholder="Select City"
 						class="w-full"
