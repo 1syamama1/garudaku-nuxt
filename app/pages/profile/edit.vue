@@ -98,7 +98,7 @@ onMounted(async () => {
 			</div>
 
 			<UFormField label="Provinsi" name="province" class="w-full">
-				<USelect
+				<USelectMenu
 					v-model="selectedProvince"
 					:items="provinces"
 					label-key="name"
@@ -110,7 +110,7 @@ onMounted(async () => {
 			</UFormField>
 
 			<UFormField label="Kota" name="city" class="w-full">
-				<USelect
+				<USelectMenu
 					v-model="selectedCity"
 					:items="cities"
 					:disabled="!selectedProvince"
