@@ -50,7 +50,7 @@ const provinces = shallowRef<Array<{ id: string; name: string }>>([]);
 const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
 const cities = shallowRef<Array<{ id: string; provinceId: string; name: string }>>([]);
 
-watch(selectedDate, (newValue) => {
+watch(selectedDate, newValue => {
 	const jsDate = newValue.toDate(getLocalTimeZone());
 	form.value.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
 });
