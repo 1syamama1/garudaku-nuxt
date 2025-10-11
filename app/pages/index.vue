@@ -67,7 +67,7 @@ await callOnce(userStore.fetchUser);
 					:items="tournaments"
 					:ui="{ viewport: 'px-4', item: 'basis-[70%] md:basis-[30%]' }"
 				>
-					<NuxtLink :to="`/tournaments/${item.link}`" class="block">
+					<NuxtLink :to="`/tournaments/${item.Id}`" class="block">
 						<NuxtImg
 							:src="item.banner ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
 							class="rounded-lg w-full h-48 object-cover"

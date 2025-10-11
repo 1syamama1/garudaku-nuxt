@@ -7,16 +7,6 @@ export default defineEventHandler(async event => {
 		// Untuk POST request, ambil dari body
 		const body = await readBody(event);
 
-		// Extract profile data from request body
-		const fullname = body.fullname;
-		const birthDate = body.birth_date;
-		const gender = body.gender;
-		const telephone = body.telephone;
-		const province = body.province;
-		const city = body.city;
-		const address = body.address;
-		const enableNotification = body.enable_notification;
-
 		const authHeader = getRequestHeader(event, "Authorization");
 		if (!authHeader) {
 			setResponseStatus(event, 401);
@@ -36,16 +26,7 @@ export default defineEventHandler(async event => {
 				Authorization: authHeader,
 				Secret: "anothersupersecret",
 			},
-			body: {
-				fullname: fullname,
-				birth_date: birthDate,
-				gender: gender,
-				telephone: telephone,
-				province: province,
-				city: city,
-				address: address,
-				enable_notification: enableNotification,
-			},
+			body: body,
 		});
 
 		if (!response.success) {

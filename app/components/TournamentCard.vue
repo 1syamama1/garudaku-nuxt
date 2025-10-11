@@ -53,7 +53,7 @@ const getGameType = (status: string) => {
 
 <template>
 	<div
-		:to="`${item.link}`"
+		:to="`/tournaments/${item.Id}`"
 		target="_blank"
 		@click="handleCardClick"
 		class="w-full flex flex-col items-center justify-center gap-2 bg-white shadow-lg border-t-6 border-t-primary"

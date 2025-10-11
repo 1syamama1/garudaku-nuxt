@@ -14,24 +14,24 @@ definePageMeta({
 const toast = useToast();
 
 const userStore = useUserStore();
-const { updateProfile } = useUsers();
 const { fetchProvinces, fetchCities } = useRegisterForm();
 
 const form = reactive({
 	fullname: userStore.fullname,
 	email: userStore.email,
-	telephone: userStore.phoneNumber,
+	phoneCode: userStore.phoneCode,
+	phoneNumber: userStore.phoneNumber,
 	birthdate: userStore.birthdate,
-	gender: userStore.gender || "Male",
+	gender: userStore.gender,
 	province: userStore.province,
 	city: userStore.city,
 });
 
 const privacy = reactive({
-	hideAge: true,
-	hideDob: false,
-	hideProvince: false,
-	hideCity: true,
+	hideAge: userStore.hideAge,
+	hideBirthdate: userStore.hideBirthdate,
+	hideProvince: userStore.hideProvince,
+	hideCity: userStore.hideCity,
 });
 
 const selectedDate = shallowRef(new CalendarDate(2000, 1, 1));
@@ -71,13 +71,6 @@ onMounted(async () => {
 	const provincesResponse = await fetchProvinces();
 	if (provincesResponse.success) {
 		provinces.value = provincesResponse.data;
-
-		if (provinces.value[0]) {
-			const citiesResponse = await fetchCities(provinces.value[0].id);
-			if (citiesResponse.success) {
-				cities.value = citiesResponse.data;
-			}
-		}
 	}
 
 	const currentBirthdate = dayjs(form.birthdate);
@@ -88,19 +81,22 @@ onMounted(async () => {
 
 const handleUpdateProfile = async () => {
 	try {
-		const result = await updateProfile({
-			fullname: form.fullname || "",
-			birth_date: dayjs(form.birthdate).format("YYYY-MM-DD") || "",
+		const result = await userStore.updateProfile({
+			fullname: form.fullname,
+			birth_date: dayjs(form.birthdate).format("YYYY-MM-DD"),
 			gender: form.gender.toLowerCase(),
-			telephone: "08123456789", // Default value atau ambil dari form jika ada
-			city: form.city || "",
-			province: form.province || "",
-			address: "Default Address", // Default value atau ambil dari form jika ada
-			enable_notification: 1,
+			telephone: `${form.phoneCode}${form.phoneNumber}`,
+			province: form.province,
+			city: form.city,
+			address: `${form.province}, ${form.city}`,
+			hide_age: privacy.hideAge,
+			hide_birth_date: privacy.hideDob,
+			hide_province: privacy.hideProvince,
+			hide_city: privacy.hideCity,
+			enable_notification: true,
 		});
 
 		if (result.success) {
-			await userStore.fetchUser();
 			toast.add({
 				title: "Success",
 				description: "Profile successfully updated!",
@@ -109,6 +105,7 @@ const handleUpdateProfile = async () => {
 			});
 
 			await new Promise(resolve => setTimeout(resolve, 3000));
+
 			reloadNuxtApp({ force: true, path: "/profile", persistState: true });
 		} else {
 			toast.add({
@@ -208,7 +205,7 @@ const handleUpdateProfile = async () => {
 
 		<div class="pt-6">
 			<h3 class="font-semibold text-red-700">Pengaturan Keamanan</h3>
-			<ULink to="/profile/password/change" class="flex items-center justify-between w-full py-3 border-b border-gray-400">
+			<ULink to="/profile/password/change" class="flex items-center justify-between w-full py-3 border-b border-gray-200">
 				<span>Ganti Password</span>
 				<Icon name="i-heroicons-chevron-right" />
 			</ULink>
@@ -217,7 +214,7 @@ const handleUpdateProfile = async () => {
 		<div class="pt-4">
 			<h3 class="font-semibold text-red-700 mb-2">Pengaturan Privasi</h3>
 			<div class="space-y-4">
-				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+				<div class="flex items-center justify-between border-b border-gray-200 pb-3">
 					<div>
 						<div class="font-medium">Sembunyikan Usia</div>
 						<div class="text-sm text-gray-500">Sembunyikan/tampilkan usia kamu pada halaman profile</div>
@@ -225,34 +222,34 @@ const handleUpdateProfile = async () => {
 					<USwitch v-model="privacy.hideAge" />
 				</div>
 
-				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+				<div class="flex items-center justify-between border-b border-gray-200 pb-3">
 					<div>
 						<div class="font-medium">Sembunyikan Tanggal Lahir</div>
 						<div class="text-sm text-gray-500">Sembunyikan/tampilkan tanggal lahir kamu pada halaman profile</div>
 					</div>
-					<USwitch v-model="privacy.hideDob" />
+					<USwitch v-model="privacy.hideBirthdate" />
 				</div>
 
-				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+				<div class="flex items-center justify-between border-b border-gray-200 pb-3">
 					<div>
 						<div class="font-medium">Sembunyikan Provinsi</div>
 						<div class="text-sm text-gray-500">Sembunyikan/tampilkan provinsi kamu pada halaman profile</div>
 					</div>
-					<USwitch v-model="privacy.hideDob" />
+					<USwitch v-model="privacy.hideProvince" />
 				</div>
 
-				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+				<div class="flex items-center justify-between border-b border-gray-200 pb-3">
 					<div>
 						<div class="font-medium">Sembunyikan Kota</div>
 						<div class="text-sm text-gray-500">Sembunyikan/tampilkan kota kamu pada halaman profile</div>
 					</div>
-					<USwitch v-model="privacy.hideDob" />
+					<USwitch v-model="privacy.hideCity" />
 				</div>
 			</div>
 		</div>
 
 		<div class="pt-4">
-			<UButton @click="handleUpdateProfile" variant="solid" block class="w-full" size="xl"> Simpan </UButton>
+			<UButton @click="handleUpdateProfile" variant="solid" block class="w-full" size="xl">Simpan</UButton>
 		</div>
 	</div>
 </template>

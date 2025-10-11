@@ -1,17 +1,43 @@
 import { defineStore } from "pinia";
 
 export interface UserInfo {
-	id: string | null;
-	avatar: string | null;
-	fullname: string | null;
-	username: string | null;
-	email: string | null;
-	phoneCode: string | null;
-	phoneNumber: string | null;
-	gender: string | null;
-	birthdate: string | null;
-	province: string | null;
-	city: string | null;
+	id: number;
+	avatar: string;
+	fullname: string;
+	username: string;
+	email: string;
+	phoneCode: string;
+	phoneNumber: string;
+	gender: string;
+	birthdate: string;
+	province: string;
+	city: string;
+	address: string;
+	hideAge: boolean;
+	hideBirthdate: boolean;
+	hideProvince: boolean;
+	hideCity: boolean;
+}
+
+interface UpdateProfileRequest {
+	fullname: string;
+	birth_date: string;
+	gender: string;
+	telephone: string;
+	province: string;
+	city: string;
+	address: string;
+	hide_age: boolean;
+	hide_birth_date: boolean;
+	hide_province: boolean;
+	hide_city: boolean;
+	enable_notification: boolean;
+}
+
+interface ChangePasswordRequest {
+	old_password: string;
+	new_password: string;
+	confirm_password: string;
 }
 
 export const useUserStore = defineStore(
@@ -19,18 +45,24 @@ export const useUserStore = defineStore(
 	() => {
 		const auth = useAuthStore();
 
-		const id = ref<string | null>(null);
-		const avatar = ref<string | null>(null);
-		const fullname = ref<string | null>(null);
-		const username = ref<string | null>(null);
-		const email = ref<string | null>(null);
-		const phoneCode = ref<string | null>(null);
-		const phoneNumber = ref<string | null>(null);
-		const gender = ref<string | null>(null);
-		const birthdate = ref<string | null>(null);
-		const province = ref<string | null>(null);
-		const city = ref<string | null>(null);
-		const balance = ref<number | null>(null);
+		const id = ref<number>(0);
+		const avatar = ref<string>("");
+		const fullname = ref<string>("");
+		const username = ref<string>("");
+		const email = ref<string>("");
+		const phoneCode = ref<string>("");
+		const phoneNumber = ref<string>("");
+		const gender = ref<string>("");
+		const birthdate = ref<string>("");
+		const province = ref<string>("");
+		const city = ref<string>("");
+		const address = ref<string>("");
+		const balance = ref<number>(0);
+		const hideAge = ref<boolean>(false);
+		const hideBirthdate = ref<boolean>(false);
+		const hideProvince = ref<boolean>(false);
+		const hideCity = ref<boolean>(false);
+		const enableNotification = ref<boolean>(false);
 
 		const isAuthenticated = computed(() => {
 			if (!auth.accessToken) return false;
@@ -41,50 +73,132 @@ export const useUserStore = defineStore(
 
 		const fetchUser = async () => {
 			try {
-				const response = await $fetch<ApiResponse<UserInfo>>("/api/user/me", {
+				const response = await $fetch<ApiResponse<any>>("/api/user/me", {
 					headers: {
 						Authorization: `Bearer ${auth.accessToken}`,
 					},
 				});
 
-				setUser(response.data);
+				console.log(response.data);
+
+				setUser({
+					id: response.data.id,
+					avatar: response.data.user_pic,
+					fullname: response.data.fullname,
+					username: response.data.username,
+					email: response.data.email,
+					phoneCode: "+62",
+					phoneNumber: response.data.phone.replace("+62", ""),
+					gender: response.data.gender,
+					birthdate: response.data.birthdate,
+					province: response.data.province,
+					city: response.data.city,
+					address: response.data.user_address,
+					hideAge: !!response.data.user_hide_age,
+					hideBirthdate: !!response.data.user_hide_birth_date,
+					hideProvince: !!response.data.user_hide_province,
+					hideCity: !!response.data.user_hide_city,
+				});
 				setBalance(0);
 			} catch (error) {
 				console.error("Failed to fetch user:", error);
 			}
 		};
 
+		const updateProfile = async (data: UpdateProfileRequest) => {
+			try {
+				const response = await $fetch<ApiResponse<UserInfo>>("/api/user/profile/update", {
+					method: "POST",
+					headers: {
+						Authorization: `Bearer ${auth.accessToken}`,
+					},
+					body: data,
+				});
+
+				if (response.success) {
+					await fetchUser();
+				}
+
+				return response;
+			} catch (error) {
+				console.error("Failed to update user profile:", error);
+
+				return {
+					success: false,
+					message: "Failed to update user profile",
+					data: error,
+				};
+			}
+		};
+
+		const changePassword = async (data: ChangePasswordRequest) => {
+			try {
+				const response = await $fetch<ApiResponse<UserInfo>>("/api/user/password/change", {
+					method: "POST",
+					headers: {
+						Authorization: `Bearer ${auth.accessToken}`,
+					},
+					body: data,
+				});
+
+				return response;
+			} catch (error) {
+				console.error("Failed to update user password:", error);
+
+				return {
+					success: false,
+					message: "Failed to update user password",
+					data: error,
+				};
+			}
+		};
+
 		const setUser = (userData: UserInfo) => {
-			id.value = userData.id ?? null;
-			avatar.value = userData.avatar ?? null;
+			id.value = userData.id;
+			avatar.value = userData.avatar;
 			fullname.value = userData.fullname ?? userData.username;
-			username.value = userData.username ?? null;
-			email.value = userData.email ?? null;
-			phoneCode.value = userData.phoneCode ?? null;
-			phoneNumber.value = userData.phoneNumber ?? null;
-			gender.value = userData.gender ?? null;
-			birthdate.value = userData.birthdate ?? null;
-			province.value = userData.province ?? null;
-			city.value = userData.city ?? null;
+			username.value = userData.username;
+			email.value = userData.email;
+			phoneCode.value = userData.phoneCode;
+			phoneNumber.value = userData.phoneNumber;
+			gender.value = userData.gender;
+			birthdate.value = userData.birthdate;
+			province.value = userData.province;
+			city.value = userData.city;
+			address.value = userData.address;
+			hideAge.value = userData.hideAge;
+			hideBirthdate.value = userData.hideBirthdate;
+			hideProvince.value = userData.hideProvince;
+			hideCity.value = userData.hideCity;
 		};
 
 		const setBalance = (amount: number) => {
 			balance.value = amount;
 		};
 
+		const toggleNotification = () => {
+			enableNotification.value = !enableNotification.value;
+		};
+
 		const clearUser = () => {
-			id.value = null;
-			avatar.value = null;
-			fullname.value = null;
-			username.value = null;
-			email.value = null;
-			phoneCode.value = null;
-			phoneNumber.value = null;
-			gender.value = null;
-			birthdate.value = null;
-			province.value = null;
-			city.value = null;
-			balance.value = null;
+			id.value = 0;
+			avatar.value = "";
+			fullname.value = "";
+			username.value = "";
+			email.value = "";
+			phoneCode.value = "";
+			phoneNumber.value = "";
+			gender.value = "";
+			birthdate.value = "";
+			province.value = "";
+			city.value = "";
+			address.value = "";
+			balance.value = 0;
+			hideAge.value = false;
+			hideBirthdate.value = false;
+			hideProvince.value = false;
+			hideCity.value = false;
+			enableNotification.value = false;
 		};
 
 		return {
@@ -101,14 +215,23 @@ export const useUserStore = defineStore(
 			province,
 			city,
 			balance,
-
+			address,
+			hideAge,
+			hideBirthdate,
+			hideProvince,
+			hideCity,
 			isAuthenticated,
 
-			// Actions
+			// API
 			fetchUser,
+			updateProfile,
+			changePassword,
+
+			// Actions
 			clearUser,
 			setUser,
 			setBalance,
+			toggleNotification,
 		};
 	},
 	{
