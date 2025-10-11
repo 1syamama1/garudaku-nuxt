@@ -5,17 +5,24 @@ const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
 });
 
+import dayjs from "dayjs";
+import "dayjs/locale/id";
+
 definePageMeta({
 	layout: "clean",
 });
 
+const toast = useToast();
+
 const userStore = useUserStore();
+const { updateProfile }  = useUsers();
 const { fetchProvinces, fetchCities } = useRegisterForm();
 
 const form = reactive({
 	fullname: userStore.fullname,
 	email: userStore.email,
-	dob: userStore.birthdate,
+	telephone: userStore.phoneNumber,
+	birthdate: userStore.birthdate,
 	gender: userStore.gender || "Male",
 	province: userStore.province,
 	city: userStore.city,
@@ -51,6 +58,16 @@ watch(selectedCity, newValue => {
 	}
 });
 
+// Tambahkan watch untuk selectedDate
+watch(selectedDate, newValue => {
+    if (newValue) {
+        // Convert CalendarDate to JavaScript Date, then format
+        const jsDate = newValue.toDate(getLocalTimeZone());
+        form.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
+        console.log("Selected date:", form.birthdate);
+    }
+});
+
 onMounted(async () => {
 	const provincesResponse = await fetchProvinces();
 	if (provincesResponse.success) {
@@ -64,6 +81,54 @@ onMounted(async () => {
 		}
 	}
 });
+
+const handleUpdateProfile = async () => {
+	
+	try {
+		console.log("Submitting form...");
+
+		const result = await updateProfile({
+			fullname: form.fullname || "",
+			birth_date: dayjs(form.birthdate).format("YYYY-MM-DD") || "",
+			gender: (form.gender).toLowerCase(),
+			telephone: "08123456789", // Default value atau ambil dari form jika ada
+			city: form.city || "",
+			province: form.province || "",
+			address: "Default Address", // Default value atau ambil dari form jika ada
+			enable_notification: 1
+		});
+
+		if (result.success) {
+
+			await userStore.fetchUser();
+			toast.add({
+				title: "Success",
+				description: "Profile successfully updated!",
+				color: "success",
+				icon: "i-lucide-circle-check",
+			});
+
+			await new Promise(resolve => setTimeout(resolve, 3000));
+			reloadNuxtApp({ force: true, path: "/profile", persistState: true });
+		} else {
+			toast.add({
+				title: "Failed",
+				description: result.message || "Unknown error",
+				color: "error",
+				icon: "i-lucide-circle-x",
+			});
+		}
+	} catch (error: any) {
+		console.log("Error updating profile:", error);
+		
+		toast.add({
+			title: "Failed",
+			description: error.message || "Network error occurred",
+			color: "error",
+			icon: "i-lucide-circle-x",
+		});
+	}
+};
 </script>
 <template>
 	<div class="w-full p-6 space-y-6">
@@ -187,7 +252,7 @@ onMounted(async () => {
 		</div>
 
 		<div class="pt-4">
-			<UButton variant="solid" block class="w-full" size="xl"> Simpan </UButton>
+			<UButton @click="handleUpdateProfile" variant="solid" block class="w-full" size="xl"> Simpan </UButton>
 		</div>
 	</div>
 </template>
