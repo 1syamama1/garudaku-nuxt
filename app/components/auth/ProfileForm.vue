@@ -114,6 +114,9 @@ const handleSubmit = async () => {
 	try {
 		console.log("Submitting form...");
 
+		const jsDate = selectedDate.value.toDate(getLocalTimeZone());
+		form.value.birthdate = dayjs(jsDate).format("YYYY-MM-DD");
+
 		await authStore.register({
 			username: form.value.username,
 			password: form.value.password,
@@ -121,7 +124,7 @@ const handleSubmit = async () => {
 			fullname: form.value.fullname,
 			email: form.value.email,
 			phone: `${form.value.phoneCode}${form.value.phoneNumber}`,
-			birthdate: `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`,
+			birthdate: form.value.birthdate,
 			gender: form.value.gender.toLowerCase(),
 			province: form.value.province,
 			city: form.value.city,
@@ -353,7 +356,7 @@ const handleSubmit = async () => {
 					<div class="w-full flex items-center justify-center gap-2">
 						<UFormField label="Date of Birth" name="birthdate" required size="lg" class="flex-1">
 							<UPopover class="w-full">
-								<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg">
+								<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg" class="font-normal">
 									{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
 								</UButton>
 								<template #content>
