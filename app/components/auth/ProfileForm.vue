@@ -45,17 +45,22 @@ const { isMobile } = useDevice();
 const { form, fetchProvinces, fetchCities } = useRegisterForm();
 
 const selectedProvince = ref<{ id: string; name: string }>();
-const provinces = ref<{ id: string; name: string }[]>([]);
+const provinces = shallowRef<Array<{ id: string; name: string }>>([]);
 const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
-const cities = ref<{ id: string; provinceId: string; name: string }[]>([]);
+const cities = shallowRef<Array<{ id: string; provinceId: string; name: string }>>([]);
 
 watch(selectedDate, () => {
 	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
 });
 
-watch(selectedProvince, newValue => {
+watch(selectedProvince, async newValue => {
 	if (newValue) {
 		form.value.province = newValue.name;
+		const citiesResponse = await fetchCities(newValue.id);
+		if (citiesResponse.success) {
+			cities.value = citiesResponse.data;
+			selectedCity.value = cities.value[0];
+		}
 	}
 });
 
@@ -69,8 +74,6 @@ onMounted(async () => {
 	form.value.birthdate = `${selectedDate.value.year}-${selectedDate.value.month}-${selectedDate.value.day}`;
 
 	const provincesResponse = await fetchProvinces();
-	console.log(provincesResponse.success);
-	console.log(provincesResponse.data);
 	if (provincesResponse.success) {
 		provinces.value = provincesResponse.data;
 
@@ -101,16 +104,6 @@ const handleFileChange = (event: Event) => {
 		reader.onload = event => {
 			form.value.avatar = event.target?.result as string;
 		};
-	}
-};
-
-const handleProvinceChanged = async (event: Event) => {
-	if (selectedProvince.value) {
-		const citiesResponse = await fetchCities(selectedProvince.value.id);
-		if (citiesResponse.success) {
-			cities.value = citiesResponse.data;
-			selectedCity.value = cities.value[0];
-		}
 	}
 };
 
