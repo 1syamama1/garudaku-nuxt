@@ -154,17 +154,14 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-	<UStepper ref="stepper" :items="items" disabled class="w-full h-screen justify-between py-4" :ui="{ content: 'relative' }">
-		<template #basic-info>
-			<UForm :state="form" class="size-full flex flex-col gap-4 px-4">
+	<UStepper ref="stepper" :items="items" disabled class="w-full h-full justify-between py-4" :ui="{ content: 'relative' }">
+	<!-- ===================== STEP 1 ===================== -->
+	<template #basic-info>
+		<div class="flex flex-col min-h-screen justify-between">
+			<UForm :state="form" class="flex flex-col gap-4 px-4">
 				<div class="w-full flex flex-col items-center justify-center gap-2">
-					<!-- Title -->
 					<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Dasar Kamu</div>
-
-					<!-- Separator Line -->
 					<div class="w-[70px] h-[3px] bg-primary"></div>
-
-					<!-- Description -->
 					<div class="text-[14px] text-center font-normal">
 						Lengkapi profil kamu untuk dapat mengakses semua fitur dan memudahkan kami untuk mengatur halaman depan kamu agar
 						lebih sesuai.
@@ -176,7 +173,6 @@ const handleSubmit = async () => {
 					>
 						<template v-if="form.avatar">
 							<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
-
 							<UTooltip text="Remove">
 								<UButton
 									@click="form.avatar = ''"
@@ -192,7 +188,6 @@ const handleSubmit = async () => {
 						<template v-else>
 							<input ref="fileUploadRef" @change="handleFileChange" id="fileUpload" type="file" accept="image/*" hidden />
 							<UIcon name="i-lucide-user" size="90" class="text-dimmed" />
-
 							<UTooltip text="Upload">
 								<UButton
 									@click="handleFileUpload"
@@ -239,6 +234,7 @@ const handleSubmit = async () => {
 						</template>
 					</UInput>
 				</UFormField>
+
 				<UFormField label="Username/Nickname" name="username" required size="lg">
 					<UInput
 						v-model="form.username"
@@ -256,15 +252,12 @@ const handleSubmit = async () => {
 							</div>
 						</template>
 					</UInput>
-
-					<template #help v-if="isUsernameAvailable">
-						<div v-if="isUsernameAvailable" class="text-[12px] text-success-500">Username available</div>
-						<div v-else class="text-[12px] text-error-500">Username already taken</div>
-					</template>
 				</UFormField>
+
 				<UFormField label="Email" name="email" required size="lg">
 					<UInput v-model="form.email" icon="i-lucide-mail" type="email" class="w-full" placeholder="Enter your email" />
 				</UFormField>
+
 				<UFormField label="Password" name="password" required size="lg">
 					<UInput
 						v-model="form.password"
@@ -280,14 +273,12 @@ const handleSubmit = async () => {
 								variant="link"
 								size="sm"
 								:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-								:aria-label="isPasswordRevealed ? 'Hide password' : 'Show password'"
-								:aria-pressed="isPasswordRevealed"
-								aria-controls="password"
 								@click="isPasswordRevealed = !isPasswordRevealed"
 							/>
 						</template>
 					</UInput>
 				</UFormField>
+
 				<UFormField label="Confirm Password" name="password_confirmation" required size="lg">
 					<UInput
 						v-model="form.passwordConfirmation"
@@ -303,9 +294,6 @@ const handleSubmit = async () => {
 								variant="link"
 								size="sm"
 								:icon="isPasswordRevealed ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-								:aria-label="isPasswordRevealed ? 'Hide password' : 'Show password'"
-								:aria-pressed="isPasswordRevealed"
-								aria-controls="passwordConfirmation"
 								@click="isPasswordRevealed = !isPasswordRevealed"
 							/>
 						</template>
@@ -313,7 +301,8 @@ const handleSubmit = async () => {
 				</UFormField>
 			</UForm>
 
-			<div class="w-full flex items-center justify-center gap-2 absolute bottom-0 px-2">
+			<!-- Tombol bawah -->
+			<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
 				<UButton
 					v-if="stepper?.hasPrev"
 					@click="stepper?.prev()"
@@ -321,8 +310,9 @@ const handleSubmit = async () => {
 					label="Back"
 					type="button"
 					variant="outline"
-					block
+					class="flex-1"
 					size="xl"
+					block
 				/>
 				<UButton
 					v-if="stepper?.hasNext"
@@ -331,19 +321,20 @@ const handleSubmit = async () => {
 					label="Continue"
 					type="button"
 					variant="solid"
-					block
+					class="flex-1"
 					size="xl"
+					block
 				/>
 			</div>
-		</template>
+		</div>
+	</template>
 
-		<template #detail-info>
-			<UForm :state="form" class="size-full flex flex-col gap-4 px-4">
+	<!-- ===================== STEP 2 ===================== -->
+	<template #detail-info>
+		<div class="flex flex-col min-h-screen justify-between">
+			<UForm :state="form" class="flex flex-col gap-4 px-4">
 				<div class="w-full flex flex-col items-center justify-center gap-2">
-					<!-- Title -->
 					<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Detail Kamu</div>
-
-					<!-- Separator Line -->
 					<div class="w-[70px] h-[3px] bg-primary"></div>
 				</div>
 
@@ -360,21 +351,15 @@ const handleSubmit = async () => {
 						>
 							<template #item-label="{ item }">
 								{{ item.name }}
-
-								<span class="text-muted">
-									{{ item.description }}
-								</span>
+								<span class="text-muted">{{ item.description }}</span>
 							</template>
 						</USelectMenu>
-
 						<UInput
 							v-model="form.phoneNumber"
 							type="tel"
 							class="w-full"
 							placeholder="Enter your phone number"
-							:ui="{ base: 'pr-14.5' }"
-						>
-						</UInput>
+						/>
 					</UFieldGroup>
 				</UFormField>
 
@@ -393,7 +378,6 @@ const handleSubmit = async () => {
 								size="sm"
 								:color="isEmailExists ? 'error' : 'success'"
 								:icon="isEmailExists ? 'i-lucide-circle-x' : 'i-lucide-circle-check'"
-								:aria-label="isEmailExists ? 'Hide password' : 'Show password'"
 							/>
 						</template>
 					</UInput>
@@ -405,7 +389,6 @@ const handleSubmit = async () => {
 							<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg">
 								{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
 							</UButton>
-
 							<template #content>
 								<UCalendar v-model="selectedDate" class="p-2" />
 							</template>
@@ -448,7 +431,8 @@ const handleSubmit = async () => {
 				</UFormField>
 			</UForm>
 
-			<div class="w-full flex items-center justify-center gap-2 absolute bottom-0 px-2">
+			<!-- Tombol bawah -->
+			<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
 				<UButton
 					v-if="stepper?.hasPrev"
 					@click="stepper?.prev()"
@@ -456,8 +440,9 @@ const handleSubmit = async () => {
 					label="Back"
 					type="button"
 					variant="outline"
-					block
+					class="flex-1"
 					size="xl"
+					block
 				/>
 				<UButton
 					v-if="stepper?.hasNext"
@@ -466,37 +451,49 @@ const handleSubmit = async () => {
 					label="Continue"
 					type="button"
 					variant="solid"
-					block
+					class="flex-1"
 					size="xl"
+					block
 				/>
 			</div>
-		</template>
+		</div>
+	</template>
 
-		<template #verification>
-			<div class="relative size-full flex flex-col items-center justify-center px-2">
-				<div class="w-[80%] flex flex-col items-center justify-center gap-2">
-					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[50%]" />
-
-					<div class="text-[28px] text-center text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
-					<div class="text-[16px] text-center text-muted font-normal text-balance">
-						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
-					</div>
-				</div>
-
-				<div class="w-full flex items-center justify-center gap-2 absolute bottom-0 px-2">
-					<UButton
-						v-if="stepper?.hasPrev"
-						@click="stepper?.prev()"
-						loading-auto
-						label="Back"
-						type="button"
-						variant="outline"
-						block
-						size="xl"
-					/>
-					<UButton @click="handleSubmit" loading-auto label="Continue" type="button" variant="solid" block size="xl" />
+	<!-- ===================== STEP 3 ===================== -->
+	<template #verification>
+		<div class="flex flex-col min-h-screen justify-between px-2">
+			<div class="w-[80%] mx-auto flex flex-col items-center justify-center gap-2 text-center">
+				<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[50%]" />
+				<div class="text-[28px] text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
+				<div class="text-[16px] text-muted font-normal">
+					Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
 				</div>
 			</div>
-		</template>
-	</UStepper>
+
+			<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
+				<UButton
+					v-if="stepper?.hasPrev"
+					@click="stepper?.prev()"
+					loading-auto
+					label="Back"
+					type="button"
+					variant="outline"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+				<UButton
+					@click="handleSubmit"
+					loading-auto
+					label="Continue"
+					type="button"
+					variant="solid"
+					class="flex-1"
+					size="xl"
+					block
+				/>
+			</div>
+		</div>
+	</template>
+</UStepper>
 </template>
