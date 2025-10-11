@@ -147,11 +147,11 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-	<UStepper ref="stepper" :items="items" disabled class="w-full h-full justify-between py-4" :ui="{ content: 'relative' }">
+	<UStepper ref="stepper" :items="items" disabled class="relative w-full h-full justify-between py-4" :ui="{ content: 'relative' }">
 		<!-- ===================== STEP 1 ===================== -->
 		<template #basic-info>
 			<div class="flex flex-col min-h-screen justify-between">
-				<UForm :state="form" class="flex flex-col gap-4 px-4">
+				<UForm :state="form" class="flex flex-col gap-4 px-4 pb-28">
 					<div class="w-full flex flex-col items-center justify-center gap-2">
 						<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Dasar Kamu</div>
 						<div class="w-[70px] h-[3px] bg-primary"></div>
@@ -295,7 +295,7 @@ const handleSubmit = async () => {
 				</UForm>
 
 				<!-- Tombol bawah -->
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
+				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
 					<UButton
 						v-if="stepper?.hasPrev"
 						@click="stepper?.prev()"
@@ -325,7 +325,7 @@ const handleSubmit = async () => {
 		<!-- ===================== STEP 2 ===================== -->
 		<template #detail-info>
 			<div class="flex flex-col min-h-screen justify-between">
-				<UForm :state="form" class="flex flex-col gap-4 px-4">
+				<UForm :state="form" class="flex flex-col gap-4 px-4 pb-28">
 					<div class="w-full flex flex-col items-center justify-center gap-2">
 						<div class="text-[22px] text-primary font-bold">Lengkapi Informasi Detail Kamu</div>
 						<div class="w-[70px] h-[3px] bg-primary"></div>
@@ -418,8 +418,7 @@ const handleSubmit = async () => {
 					</UFormField>
 				</UForm>
 
-				<!-- Tombol bawah -->
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
+				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
 					<UButton
 						v-if="stepper?.hasPrev"
 						@click="stepper?.prev()"
@@ -457,7 +456,7 @@ const handleSubmit = async () => {
 					</div>
 				</div>
 
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-2 py-3 mt-auto">
+				<div class="sticky bottom-0 left-0 w-full flex items-center justify-center gap-2 bg-white px-4 py-3">
 					<UButton
 						v-if="stepper?.hasPrev"
 						@click="stepper?.prev()"
