@@ -68,9 +68,6 @@ watch(selectedDate, newValue => {
 });
 
 onMounted(async () => {
-	const currentBirthdate = dayjs(form.birthdate);
-	selectedDate.value = new CalendarDate(currentBirthdate.year(), currentBirthdate.month(), currentBirthdate.date());
-
 	const provincesResponse = await fetchProvinces();
 	if (provincesResponse.success) {
 		provinces.value = provincesResponse.data;
@@ -82,6 +79,11 @@ onMounted(async () => {
 			}
 		}
 	}
+
+	const currentBirthdate = dayjs(form.birthdate);
+	selectedDate.value = new CalendarDate(currentBirthdate.year(), currentBirthdate.month(), currentBirthdate.date());
+	selectedProvince.value = provinces.value.find(province => province.name === form.province);
+	selectedCity.value = cities.value.find(city => city.name === form.city);
 });
 
 const handleUpdateProfile = async () => {
@@ -159,9 +161,9 @@ const handleUpdateProfile = async () => {
 			</UFormField>
 
 			<div class="grid grid-cols-2 gap-3">
-				<UFormField label="Date of Birth" name="birthdate" required size="lg" class="flex-1">
+				<UFormField label="Date of Birth" name="birthdate" required size="xl" class="flex-1">
 					<UPopover class="w-full">
-						<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="lg">
+						<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="xl font-normal">
 							{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
 						</UButton>
 
@@ -171,13 +173,13 @@ const handleUpdateProfile = async () => {
 					</UPopover>
 				</UFormField>
 
-				<UFormField label="Gender" name="gender" required size="lg" class="flex-1">
+				<UFormField label="Gender" name="gender" required size="xl" class="flex-1">
 					<USelectMenu
 						v-model="form.gender"
 						:items="['Male', 'Female']"
 						icon="i-lucide-user"
 						placeholder="Select Gender"
-						class="w-full"
+						class="w-full capitalize"
 					/>
 				</UFormField>
 			</div>
