@@ -1,282 +1,175 @@
 <script setup lang="ts">
-import type { TabsItem } from "@nuxt/ui";
-
 definePageMeta({
 	layout: "clean",
 });
 
-const items = [
-	{
-		label: "Aktivitas",
-		slot: "activitas" as const,
-	},
-	{
-		label: "Profile",
-		slot: "profile" as const,
-	},
-] satisfies TabsItem[];
+const userStore = useUserStore();
+const { fetchProvinces, fetchCities } = useRegisterForm();
+
+const form = reactive({
+	fullname: userStore.fullname,
+	email: userStore.email,
+	dob: userStore.birthdate,
+	gender: userStore.gender,
+	province: userStore.province,
+	city: userStore.city,
+});
+
+const privacy = reactive({
+	hideAge: true,
+	hideDob: false,
+	hideProvince: false,
+	hideCity: true,
+});
+
+const selectedProvince = ref<{ id: string; name: string }>();
+const provinces = shallowRef<Array<{ id: string; name: string }>>([]);
+const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
+const cities = shallowRef<Array<{ id: string; provinceId: string; name: string }>>([]);
+
+watch(selectedProvince, async newValue => {
+	if (newValue) {
+		const citiesResponse = await fetchCities(newValue.id);
+		if (citiesResponse.success) {
+			cities.value = citiesResponse.data;
+			selectedCity.value = cities.value[0];
+		}
+	}
+});
+
+watch(selectedCity, newValue => {
+	if (newValue) {
+		form.value.city = newValue.name;
+	}
+});
+
+onMounted(async () => {
+	const provincesResponse = await fetchProvinces();
+	console.log(provincesResponse.success);
+	console.log(provincesResponse.data);
+	if (provincesResponse.success) {
+		provinces.value = provincesResponse.data;
+
+		if (provinces.value[0]) {
+			const citiesResponse = await fetchCities(provinces.value[0].id);
+			if (citiesResponse.success) {
+				cities.value = citiesResponse.data;
+			}
+		}
+	}
+});
 </script>
 <template>
-	<div class="w-full">
-		<header class="bg-red-600 text-white rounded-b-2xl pb-6">
-			<div class="px-6 pt-6">
-				<ULink to="/menu" class="absolute left-4 top-4">
-					<Icon name="i-lucide-arrow-big-left" class="w-5 h-5 text-white" />
-				</ULink>
-			</div>
-			<div class="px-6 pt-2 pb-6 flex flex-col items-center">
-				<div class="w-24 h-24 rounded-xl bg-white/10 flex items-center justify-center overflow-hidden">
-					<!-- avatar placeholder -->
-					<div class="w-20 h-20 rounded-xl bg-white flex items-center justify-center text-2xl">👦</div>
+	<div class="w-full p-6 space-y-6">
+		<div>
+			<ULink to="/profile" class="absolute left-4 top-4">
+				<Icon name="i-lucide-chevron-left" class="w-5 h-5 text-black" />
+			</ULink>
+		</div>
+		<div class="flex flex-col items-center">
+			<div class="relative">
+				<div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center">
+					<Icon name="i-heroicons-user" class="w-10 h-10 text-gray-400" />
 				</div>
-				<h1 class="mt-3 text-xl font-semibold">Alpian Febriyansah</h1>
-				<div class="text-sm text-white/80">alpian_</div>
-				<ULink to="/profile/1" class="mt-4 px-6 py-2 border border-white/60 rounded-md text-white">Ubah Profil</ULink>
+				<button class="absolute bottom-0 right-0 bg-red-600 p-2 rounded-full text-white">
+					<Icon name="i-heroicons-camera" class="w-4 h-4" />
+				</button>
 			</div>
-		</header>
+			<div class="mt-3 font-semibold text-gray-800">{{ userStore.username }}</div>
+		</div>
 
-		<div class="px-6 -mt-10">
-			<div
-				class="bg-gradient-to-r from-black to-slate-900 text-white rounded-tl-xl rounded-tr-xl shadow-md p-4 flex items-center justify-between gap-4"
-			>
-				<div>
-					<div class="font-semibold text-[#fbe18e]">Belum Punya KEI?</div>
-					<div class="text-sm text-white/80">
-						Buat dan berlangganan KEI sekarang untuk akses turnamen dan konten eksklusif Garudaku
-					</div>
-				</div>
-				<button class="bg-red-600 px-4 py-2 rounded-md">Daftar</button>
+		<div class="space-y-5">
+			<UFormField label="Nama Lengkap" help="18/20 Karakter" name="fullname" class="w-full">
+				<UInput v-model="form.fullname" icon="i-heroicons-pencil" class="w-full" size="xl" />
+			</UFormField>
+
+			<UFormField label="Email" name="email" class="w-full">
+				<UInput v-model="form.email" icon="i-heroicons-pencil" type="email" class="w-full" size="xl" />
+			</UFormField>
+
+			<div class="grid grid-cols-2 gap-3">
+				<UFormField label="Tanggal Lahir" name="dob" class="w-full">
+					<UInput v-model="form.dob" type="date" icon="i-heroicons-calendar" class="w-full" size="xl" />
+				</UFormField>
+
+				<UFormField label="Jenis Kelamin" name="gender" class="w-full">
+					<USelect v-model="form.gender" :options="['Laki-laki', 'Perempuan']" class="w-full" size="xl" />
+				</UFormField>
 			</div>
-			<div class="bg-white shadow p-2 flex divide-x rounded-bl-xl rounded-br-xl">
-				<div class="flex-1 text-center py-4">
-					<div class="text-2xl font-semibold">0</div>
-					<div class="text-sm text-slate-500">Mengikuti</div>
+
+			<UFormField label="Provinsi" name="province" class="w-full">
+				<USelect
+					v-model="selectedProvince"
+					:items="provinces"
+					label-key="name"
+					icon="i-lucide-map-pin"
+					placeholder="Select Province"
+					class="w-full"
+					size="xl"
+				/>
+			</UFormField>
+
+			<UFormField label="Kota" name="city" class="w-full">
+				<USelect
+					v-model="selectedCity"
+					:items="cities"
+					:disabled="!selectedProvince"
+					label-key="name"
+					icon="i-lucide-map-pin"
+					placeholder="Select City"
+					class="w-full"
+					size="xl"
+				/>
+			</UFormField>
+		</div>
+
+		<div class="pt-6">
+			<h3 class="font-semibold text-red-700">Pengaturan Keamanan</h3>
+			<ULink to="/profile/password/change" class="flex items-center justify-between w-full py-3 border-b border-gray-400">
+				<span>Ganti Password</span>
+				<Icon name="i-heroicons-chevron-right" />
+			</ULink>
+		</div>
+
+		<div class="pt-4">
+			<h3 class="font-semibold text-red-700 mb-2">Pengaturan Privasi</h3>
+			<div class="space-y-4">
+				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+					<div>
+						<div class="font-medium">Sembunyikan Usia</div>
+						<div class="text-sm text-gray-500">Sembunyikan/tampilkan usia kamu pada halaman profile</div>
+					</div>
+					<USwitch v-model="privacy.hideAge" />
 				</div>
-				<div class="flex-1 text-center py-4">
-					<div class="text-2xl font-semibold">0</div>
-					<div class="text-sm text-slate-500">Pengikut</div>
+
+				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+					<div>
+						<div class="font-medium">Sembunyikan Tanggal Lahir</div>
+						<div class="text-sm text-gray-500">Sembunyikan/tampilkan tanggal lahir kamu pada halaman profile</div>
+					</div>
+					<USwitch v-model="privacy.hideDob" />
+				</div>
+
+				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+					<div>
+						<div class="font-medium">Sembunyikan Provinsi</div>
+						<div class="text-sm text-gray-500">Sembunyikan/tampilkan provinsi kamu pada halaman profile</div>
+					</div>
+					<USwitch v-model="privacy.hideDob" />
+				</div>
+
+				<div class="flex items-center justify-between border-b border-gray-400 pb-3">
+					<div>
+						<div class="font-medium">Sembunyikan Kota</div>
+						<div class="text-sm text-gray-500">Sembunyikan/tampilkan kota kamu pada halaman profile</div>
+					</div>
+					<USwitch v-model="privacy.hideDob" />
 				</div>
 			</div>
 		</div>
 
-		<UTabs :items="items" variant="link" :ui="{ trigger: 'grow' }" class="gap-4 w-full" size="xl">
-			<template #activitas="{ item }">
-				<div class="px-6 mt-4 space-y-4 pb-8">
-					<section class="bg-white rounded-xl shadow">
-						<div class="flex items-center justify-between border-b border-gray-400 py-4">
-							<div class="px-4 flex flex-row items-center justify-between w-full">
-								<h3 class="font-semibold">Game Dimainkan</h3>
-								<button class="text-slate-500">✎</button>
-							</div>
-						</div>
-						<div class="pt-6 pb-4 text-center text-slate-400">
-							<div class="flex items-center justify-center">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									class="h-10 w-10"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="1.5"
-										d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-									/>
-								</svg>
-							</div>
-							<div class="mt-4">Kamu dapat mencantumkan game yang dimainkan disini</div>
-							<div class="mt-6">
-								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">Pengaturan Game ID</button>
-							</div>
-						</div>
-					</section>
-
-					<section class="bg-white rounded-xl shadow p-4">
-						<h3 class="font-semibold">Trofi dan Penghargaan</h3>
-						<div class="flex items-center justify-center">
-							<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="1.5"
-									d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-								/>
-							</svg>
-						</div>
-						<div class="pt-6 text-center text-slate-400">Kamu belum memiliki trofi atau penghargaan saat ini</div>
-					</section>
-
-					<section class="bg-white rounded-xl shadow p-4">
-						<h3 class="font-semibold">Team</h3>
-						<div class="pt-6 pb-4 text-center text-slate-400">
-							<div class="flex items-center justify-center">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									class="h-10 w-10"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="1.5"
-										d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-									/>
-								</svg>
-							</div>
-							<div class="mt-4">Kamu dapat membuat tim esports kamu untuk mengikuti kompetisi di Garudaku</div>
-							<div class="mt-6">
-								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Buat Team</button>
-							</div>
-						</div>
-					</section>
-
-					<section class="bg-white rounded-xl shadow p-4">
-						<h3 class="font-semibold">Riwayat Turnamen</h3>
-						<div class="flex items-center justify-center">
-							<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="1.5"
-									d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-								/>
-							</svg>
-						</div>
-						<div class="pt-6 text-center text-slate-400">Kamu belum mengikuti turnamen saat in</div>
-					</section>
-				</div>
-			</template>
-
-			<template #profile="{ item }">
-				<div class="w-full mx-auto p-4">
-					<div class="bg-white rounded-xl shadow p-6">
-						<h2 class="text-lg font-semibold mb-6">Detail Profile</h2>
-
-						<div class="space-y-5">
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Login Username</div>
-								<div class="text-red-600 font-semibold">alpian_</div>
-							</div>
-
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Nama Lengkap</div>
-								<div class="font-semibold text-slate-900">Alpian Febriyansah</div>
-							</div>
-
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Tanggal Lahir</div>
-								<div class="font-semibold text-slate-900">8 Agustus 1995</div>
-							</div>
-
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Usia</div>
-								<div class="font-semibold text-slate-900">30 Tahun</div>
-							</div>
-
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Jenis Kelamin</div>
-								<div class="font-semibold text-slate-900">Pria</div>
-							</div>
-
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Provinsi</div>
-								<div class="font-semibold text-slate-900">Banten</div>
-							</div>
-
-							<div>
-								<div class="text-xs font-semibold text-slate-500 uppercase">Kota</div>
-								<div class="font-semibold text-slate-900">Tangerang</div>
-							</div>
-						</div>
-					</div>
-
-					<div class="mt-4 space-y-4 pb-8">
-						<section class="bg-white rounded-xl shadow p-4">
-							<h3 class="font-semibold">Riwayat Pendidikan</h3>
-							<div class="pt-6 pb-4 text-center text-slate-400">
-								<div class="flex items-center justify-center">
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-10 w-10"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.5"
-											d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-										/>
-									</svg>
-								</div>
-								<div class="mt-4">Kamu dapat mencantumkan informasi pendidikan kamu disini</div>
-								<div class="mt-6">
-									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Tambah Riwayat</button>
-								</div>
-							</div>
-						</section>
-
-						<section class="bg-white rounded-xl shadow p-4">
-							<h3 class="font-semibold">Riwayat Pekerjaan</h3>
-							<div class="pt-6 pb-4 text-center text-slate-400">
-								<div class="flex items-center justify-center">
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-10 w-10"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.5"
-											d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-										/>
-									</svg>
-								</div>
-								<div class="mt-4">Kamu dapat mencantumkan informasi karir kamu disini</div>
-								<div class="mt-6">
-									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Tambah Riwayat</button>
-								</div>
-							</div>
-						</section>
-
-						<section class="bg-white rounded-xl shadow p-4">
-							<h3 class="font-semibold">Pencapaian</h3>
-							<div class="pt-6 pb-4 text-center text-slate-400">
-								<div class="flex items-center justify-center">
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-10 w-10"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.5"
-											d="M9 12h.01M15 12h.01M21 16.5a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 16.5V7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9z"
-										/>
-									</svg>
-								</div>
-								<div class="mt-4">
-									Cantumkan informasi pencapaian Esport kamu lainnya, agar user lain dapat mengenalmu lebih dalam
-								</div>
-								<div class="mt-6">
-									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Tambah Pencapaian</button>
-								</div>
-							</div>
-						</section>
-					</div>
-				</div>
-			</template>
-		</UTabs>
+		<div class="pt-4">
+			<UButton variant="solid" block class="w-full" size="xl"> Simpan </UButton>
+		</div>
 	</div>
 </template>
