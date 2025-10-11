@@ -402,7 +402,6 @@ const handleSubmit = async () => {
 							icon="i-lucide-map-pin"
 							placeholder="Select Province"
 							class="w-full"
-							@change="handleProvinceChanged"
 						/>
 					</UFormField>
 
@@ -458,7 +457,7 @@ const handleSubmit = async () => {
 					</div>
 				</div>
 
-				<div class="w-full flex items-center justify-center gap-2 bg-white px-4 py-3 mt-auto">
+				<div class="w-full flex items-center justify-center gap-2 bg-white px-2 py-3 mt-auto">
 					<UButton
 						v-if="stepper?.hasPrev"
 						@click="stepper?.prev()"
