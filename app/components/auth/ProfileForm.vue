@@ -431,16 +431,6 @@ const handleSubmit = async () => {
 			size="xl"
 			block
 		/>
-		<UButton
-		v-else
-			@click="handleSubmit"
-			loading-auto
-			label="Continue"
-			type="button"
-			variant="solid"
-			class="flex-1"
-			size="xl"
-			block
-		/>
+		<UButton v-else @click="handleSubmit" loading-auto label="Continue" type="button" variant="solid" class="flex-1" size="xl" block />
 	</div>
 </template>
