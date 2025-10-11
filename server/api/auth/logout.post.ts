@@ -22,4 +22,9 @@ export default defineEventHandler(async event => {
 			Authorization: authHeader,
 		},
 	});
+
+	return {
+		success: true,
+		message: "Logout successful",
+	};
 });

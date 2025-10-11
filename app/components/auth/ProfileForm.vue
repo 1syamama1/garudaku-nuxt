@@ -136,6 +136,8 @@ const handleSubmit = async () => {
 
 		reloadNuxtApp({ force: true, path: "/", persistState: true });
 	} catch (error: any) {
+		console.error(error);
+
 		toast.add({
 			title: "Failed",
 			description: error.data.message || "Unknown error",

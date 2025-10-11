@@ -32,8 +32,6 @@ export default defineEventHandler(async event => {
 		}),
 	});
 
-	console.log(response);
-
 	if (response?.error) {
 		setResponseStatus(event, 401);
 
@@ -46,5 +44,6 @@ export default defineEventHandler(async event => {
 	return {
 		success: true,
 		data: response,
+		message: "Login successful",
 	};
 });

@@ -2,7 +2,7 @@
 import { LazyAlertModal } from "#components";
 import AppBanner from "./AppBanner.vue";
 
-const hasBanner = ref(true);
+const hasBanner = ref<boolean>(true);
 
 const overlay = useOverlay();
 const modal = overlay.create(LazyAlertModal);

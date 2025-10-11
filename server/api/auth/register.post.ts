@@ -71,6 +71,7 @@ export default defineEventHandler(async event => {
 
 	return {
 		success: true,
-		data: response?.data.profile,
+		data: response.data.profile,
+		message: "Registration successful",
 	};
 });
