@@ -41,11 +41,7 @@ export const useUsers = () => {
 		};
 	};
 
-	const changePassword = async (passwordData: {
-		old_password: string;
-		new_password: string;
-		confirm_password: string;
-	}) => {
+	const changePassword = async (passwordData: { old_password: string; new_password: string; confirm_password: string }) => {
 		const { data, error } = await useFetch<any>("/api/user/password/change", {
 			method: "POST",
 			headers: {

@@ -14,7 +14,7 @@ const form = reactive({
 
 const handleChangePassword = async () => {
 	console.log("Change password form:", form);
-	
+
 	// Validasi form
 	if (!form.oldPassword || !form.newPassword || !form.confirmPassword) {
 		toast.add({
@@ -25,7 +25,7 @@ const handleChangePassword = async () => {
 		});
 		return;
 	}
-	
+
 	if (form.newPassword !== form.confirmPassword) {
 		toast.add({
 			title: "Failed",
@@ -35,7 +35,7 @@ const handleChangePassword = async () => {
 		});
 		return;
 	}
-	
+
 	if (form.newPassword.length < 6) {
 		toast.add({
 			title: "Failed",
@@ -45,14 +45,14 @@ const handleChangePassword = async () => {
 		});
 		return;
 	}
-	
+
 	try {
 		console.log("Submitting password change...");
 
 		const result = await changePassword({
 			old_password: form.oldPassword,
 			new_password: form.newPassword,
-			confirm_password: form.confirmPassword
+			confirm_password: form.confirmPassword,
 		});
 
 		if (result.success) {
@@ -81,7 +81,7 @@ const handleChangePassword = async () => {
 		}
 	} catch (error: any) {
 		console.log("Error changing password:", error);
-		
+
 		toast.add({
 			title: "Failed",
 			description: error.message || "Network error occurred",

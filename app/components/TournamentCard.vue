@@ -98,7 +98,7 @@ const getGameType = (status: string) => {
 			</div>
 			<div class="flex flex-col items-start justify-center">
 				<div class="text-[12px] text-dimmed uppercase">Cut of Time</div>
-				<div class="text-[12px] text-black font-bold">{{ item.MinReady ?? 0}}</div>
+				<div class="text-[12px] text-black font-bold">{{ item.MinReady ?? 0 }}</div>
 			</div>
 			<div class="flex flex-col items-start justify-center">
 				<div class="text-[12px] text-dimmed uppercase">Date</div>
