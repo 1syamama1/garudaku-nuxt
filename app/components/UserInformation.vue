@@ -9,7 +9,7 @@ const userStore = useUserStore();
 		<!-- User Information -->
 		<div class="w-full flex items-center justify-between px-4 py-2">
 			<div class="flex items-center justify-center gap-2">
-				<div class="size-12 flex flex-col items-center justify-center bg-[#f5f5f5] rounded-lg">
+				<div class="size-12 flex flex-col items-center justify-center bg-[#f5f5f5] rounded-lg shadow-lg border border-gray-100">
 					<NuxtImg v-if="userStore.avatar" :src="userStore.avatar" class="size-full aspect-square object-cover rounded-lg" />
 
 					<UIcon v-else name="i-lucide-user" size="24" class="text-dimmed" />

@@ -70,7 +70,7 @@ const items = [
 
 <template>
 	<div class="w-full grid grid-cols-5 gap-1 px-2 py-4 bg-[#f8f8f8] rounded-lg">
-		<ULink v-for="item in items" :key="item.label" :to="item.link" class="flex flex-col items-center justify-center text-neutral gap-1">
+		<ULink v-for="item in items" :key="item.label" :to="item.link" class="flex flex-col items-center justify-start text-neutral gap-1">
 			<NuxtImg :src="item.image" class="w-[50px] aspect-square object-contain" />
 			<div class="text-[12px] text-neutral text-center text-balance">{{ item.label }}</div>
 		</ULink>
