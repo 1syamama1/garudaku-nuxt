@@ -163,7 +163,7 @@ const handleUpdateProfile = async () => {
 			<div class="grid grid-cols-2 gap-3">
 				<UFormField label="Date of Birth" name="birthdate" required size="xl" class="flex-1">
 					<UPopover class="w-full">
-						<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="xl font-normal">
+						<UButton color="neutral" variant="subtle" icon="i-lucide-calendar" size="xl" class="font-normal">
 							{{ selectedDate ? df.format(selectedDate.toDate(getLocalTimeZone())) : "Select a date" }}
 						</UButton>
 
