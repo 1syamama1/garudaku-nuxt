@@ -41,7 +41,38 @@ export const useUsers = () => {
 		};
 	};
 
+	const changePassword = async (passwordData: {
+		old_password: string;
+		new_password: string;
+		confirm_password: string;
+	}) => {
+		const { data, error } = await useFetch<any>("/api/user/password/change", {
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${authStore.accessToken}`,
+			},
+			body: passwordData,
+		});
+
+		if (error.value) {
+			console.error("Error changing password:", error.value);
+		}
+
+		if (data.value?.success) {
+			console.log("Password changed successfully:", data.value.data);
+		} else {
+			console.error("Failed to change password:", data.value?.message);
+		}
+
+		return {
+			success: data.value?.success || false,
+			data: data.value?.data || null,
+			message: data.value?.message || "Unknown error",
+		};
+	};
+
 	return {
 		updateProfile,
+		changePassword,
 	};
 };

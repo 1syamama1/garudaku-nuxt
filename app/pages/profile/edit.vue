@@ -88,8 +88,6 @@ onMounted(async () => {
 
 const handleUpdateProfile = async () => {
 	try {
-		console.log("Submitting form...");
-
 		const result = await updateProfile({
 			fullname: form.fullname || "",
 			birth_date: dayjs(form.birthdate).format("YYYY-MM-DD") || "",

@@ -26,7 +26,7 @@ const handleCardClick = async (event: Event) => {
 const getStatusLabel = (status: string) => {
 	switch (status) {
 		case "0":
-			return "Daftar";
+			return "Schedule";
 		case "1":
 			return "Berlangsung";
 		case "2":
@@ -68,14 +68,14 @@ const getGameType = (status: string) => {
 					/>
 
 					<span class="w-auto h-auto px-2 py-1 text-[12px] text-white font-bold rounded-full shrink-0 bg-warning-500">
-						{{ getGameType(item.GameType) }}
+						Game Tipe {{ item.GameType }}
 					</span>
 				</div>
 
 				<span
 					class="w-auto h-auto px-2 py-1 text-[12px] text-white font-bold rounded-full shrink-0"
 					:class="{
-						'bg-success-500': item.Status === '0', // 'Daftar'
+						'bg-success-500': item.Status === '0', // 'Schedule'
 						'bg-primary-500': item.Status === '1', // 'Berlangsung'
 						'bg-[#626262]': item.Status === '2', // 'Selesai'
 					}"
@@ -93,12 +93,12 @@ const getGameType = (status: string) => {
 		</div>
 		<div class="w-full flex items-center justify-between gap-2 bg-[#f3f3f3] px-2 py-2">
 			<div class="w-[30%] flex flex-col items-start justify-center shrink-0">
-				<div class="text-[12px] text-dimmed uppercase">Fee</div>
-				<div class="text-[12px] text-black font-bold">{{ item.fee ?? 0 }}</div>
+				<div class="text-[12px] text-dimmed uppercase">Server</div>
+				<div class="text-[12px] text-black font-bold">{{ item.server ?? 0 }}</div>
 			</div>
 			<div class="flex flex-col items-start justify-center">
-				<div class="text-[12px] text-dimmed uppercase">Slots</div>
-				<div class="text-[12px] text-black font-bold">{{ item.slots_current ?? 0 }}/{{ item.MinReady ?? 1 }}</div>
+				<div class="text-[12px] text-dimmed uppercase">Cut of Time</div>
+				<div class="text-[12px] text-black font-bold">{{ item.MinReady ?? 0}}</div>
 			</div>
 			<div class="flex flex-col items-start justify-center">
 				<div class="text-[12px] text-dimmed uppercase">Date</div>
