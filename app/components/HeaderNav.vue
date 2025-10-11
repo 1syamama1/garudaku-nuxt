@@ -18,7 +18,7 @@ defineProps({
 <template>
 	<AppBanner v-if="hasBanner" @closed="hasBanner = false" />
 	<div
-		class="w-full max-w-(--ui-container) h-auto flex items-center justify-between px-2 py-4 bg-primary shadow-lg sticky z-10"
+		class="w-full max-w-(--ui-container) h-auto flex items-center justify-between px-2 py-4 bg-primary shadow-lg sticky z-10 shrink-0"
 		:class="{ 'top-[0]': !hasBanner, 'top-15': hasBanner }"
 	>
 		<div class="relative w-full flex items-center justify-center">

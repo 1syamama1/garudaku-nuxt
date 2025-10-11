@@ -74,6 +74,8 @@ export const useEvents = () => {
 		}
 
 		console.log(data?.value?.data);
+
+		return data?.value?.data.join_url;
 	};
 
 	callOnce(async () => {
