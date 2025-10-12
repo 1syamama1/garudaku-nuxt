@@ -26,7 +26,7 @@ export default defineEventHandler(async event => {
 			grant_type: "password",
 			client_id: config.api.passwordID,
 			client_secret: config.api.passwordSecret,
-			username: body.username,
+			username: body.username.toLowerCase(),
 			password: body.password,
 			scope: "",
 		}),
