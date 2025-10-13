@@ -5,6 +5,7 @@ definePageMeta({
 	layout: "clean",
 });
 
+const toast = useToast();
 const route = useRoute();
 const tournamentID = computed(() => Number(route.params.id));
 
@@ -55,12 +56,28 @@ const items: AccordionItem[] = [
 
 const { joinTournament } = useEvents();
 
-const handleCardClick = async () => {
-	const tournamentURL = await joinTournament(tournamentID.value);
+const handleCardClick = async (event: Event) => {
+	const response = await joinTournament(tournamentID.value);
 
-	if (tournamentURL) {
-		window.open(tournamentURL, "_blank");
+	if (!response.success) {
+		toast.add({
+			title: "Failed",
+			description: response?.message,
+			color: "error",
+		});
+		return;
 	}
+
+	if (!response.data?.join_url) {
+		toast.add({
+			title: "Failed",
+			description: "Failed to retrieve url",
+			color: "error",
+		});
+		return;
+	}
+
+	window.open(response.data?.join_url, "_blank");
 };
 </script>
 

@@ -35,7 +35,7 @@ const { isDesktop } = useDevice();
 		</div>
 
 		<!-- KEI Information -->
-		<div class="w-full flex items-center justify-between px-4 py-2">
+		<div v-if="false" class="w-full flex items-center justify-between px-4 py-2">
 			<div class="flex items-center justify-center gap-2">
 				<div class="flex flex-col items-start justify-center">
 					<div class="text-2xs sm:text-xs text-muted">Status KEI</div>
@@ -53,6 +53,7 @@ const { isDesktop } = useDevice();
 			/>
 		</div>
 		<ULink
+			v-if="false"
 			to="/profile/kei/create"
 			class="w-full flex items-center justify-between px-4 py-2 sm:px-4 sm:py-3 bg-[#e2e2e2] rounded-b-lg hover:bg-[#d9d9d9]"
 		>

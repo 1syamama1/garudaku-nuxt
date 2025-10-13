@@ -128,12 +128,8 @@ const handleUpdateProfile = async () => {
 };
 </script>
 <template>
+	<HeaderNav back-to="/profile" title="Edit Profile" transparent />
 	<div class="w-full p-6 space-y-6">
-		<div>
-			<ULink to="/profile" class="absolute left-4 top-4">
-				<Icon name="i-lucide-chevron-left" class="w-5 h-5 text-black" />
-			</ULink>
-		</div>
 		<div class="flex flex-col items-center">
 			<div class="relative">
 				<div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center">

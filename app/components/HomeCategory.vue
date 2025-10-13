@@ -20,11 +20,11 @@ const items = [
 	// 	image: "https://assets.garudaku.com/contents/dashboard/16614718161715067476.png",
 	// 	link: "/ekskul",
 	// },
-	{
-		label: "KEI",
-		image: "https://assets.garudaku.com/contents/dashboard/12349871121715067496.png",
-		link: "/profile/kei/create",
-	},
+	// {
+	// 	label: "KEI",
+	// 	image: "https://assets.garudaku.com/contents/dashboard/12349871121715067496.png",
+	// 	link: "/profile/kei/create",
+	// },
 	{
 		label: "Lisensi",
 		image: "https://assets.garudaku.com/contents/dashboard/17589093691715067521.png",
