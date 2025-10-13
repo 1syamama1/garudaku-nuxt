@@ -62,30 +62,62 @@
 				<!-- Feature -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Fitur</div>
-					<ULink to="/tournament" class="text-sm text-white">Turnamen</ULink>
-					<ULink to="/academy" class="text-sm text-white">Akademi Orado</ULink>
-					<ULink to="/event" class="text-sm text-white">Event</ULink>
-					<ULink to="/esport" class="text-sm text-white">Esport Masterclass</ULink>
-					<ULink to="/topup" class="text-sm text-white">Top Up Voucher</ULink>
+					<UButton variant="link" to="/events" class="text-sm text-white p-0">Turnamen</UButton>
+					<UButton variant="link" to="/how-to-play" class="text-sm text-white p-0">Cara Bermain</UButton>
+					<UButton variant="link" to="/event" class="text-sm text-white p-0">Event</UButton>
+					<UButton variant="link" to="/academy" class="text-sm text-white p-0">Esports Masterclass</UButton>
 				</div>
 
 				<!-- Legal -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Legal</div>
-					<ULink to="/legal-notice" class="text-sm text-white">Legal Notice</ULink>
-					<ULink to="/privacy-policy" class="text-sm text-white">Privacy Policy</ULink>
-					<ULink to="/terms-and-conditions" class="text-sm text-white">Terms and Conditions</ULink>
-					<ULink to="/faq" class="text-sm text-white">Frequently Asked Questions</ULink>
+					<UButton variant="link" to="/legal" class="text-sm text-white p-0">Legal Notice</UButton>
+					<UButton variant="link" to="/privacy" class="text-sm text-white p-0">Privacy Policy</UButton>
+					<UButton variant="link" to="/terms-and-conditions" class="text-sm text-white p-0">Terms and Conditions</UButton>
+					<UButton variant="link" to="/faq" class="text-sm text-white p-0">Frequently Asked Questions</UButton>
 				</div>
 
 				<!-- Social Media -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Social Media</div>
-					<ULink to="https://www.instagram.com/orado/" target="_blank" class="text-sm text-white">Instagram</ULink>
-					<ULink to="https://www.tiktok.com/@orado" target="_blank" class="text-sm text-white">Tiktok</ULink>
-					<ULink to="https://twitter.com/orado" target="_blank" class="text-sm text-white">X</ULink>
-					<ULink to="https://www.facebook.com/orado" target="_blank" class="text-sm text-white">Facebook</ULink>
-					<ULink to="https://www.youtube.com/@orado" target="_blank" class="text-sm text-white">Youtube</ULink>
+					<UButton
+						variant="link"
+						to="/social/instagram"
+						target="_blank"
+						icon="i-simple-icons-instagram"
+						class="text-sm text-white p-0"
+						>Instagram</UButton
+					>
+					<UButton variant="link" to="/social/tiktok" target="_blank" icon="i-simple-icons-tiktok" class="text-sm text-white p-0"
+						>Tiktok</UButton
+					>
+					<UButton variant="link" to="/social/x" target="_blank" icon="i-simple-icons-x" class="text-sm text-white p-0"
+						>Twitter</UButton
+					>
+					<UButton
+						variant="link"
+						to="/social/facebook"
+						target="_blank"
+						icon="i-simple-icons-facebook"
+						class="text-sm text-white p-0"
+						>Facebook</UButton
+					>
+					<UButton
+						variant="link"
+						to="/social/youtube"
+						target="_blank"
+						icon="i-simple-icons-youtube"
+						class="text-sm text-white p-0"
+						>Youtube</UButton
+					>
+					<UButton
+						variant="link"
+						to="/social/linkedin"
+						target="_blank"
+						icon="i-simple-icons-linkedin"
+						class="text-sm text-white p-0"
+						>LinkedIn</UButton
+					>
 				</div>
 			</div>
 		</div>

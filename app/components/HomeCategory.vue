@@ -30,11 +30,11 @@ const items = [
 		image: "https://assets.garudaku.com/contents/dashboard/17589093691715067521.png",
 		link: "/licensing",
 	},
-	// {
-	// 	label: "Esports Masterclass",
-	// 	image: "https://assets.garudaku.com/contents/dashboard/4528251061715067545.png",
-	// 	link: "/academy",
-	// },
+	{
+		label: "Esports Masterclass",
+		image: "https://assets.garudaku.com/contents/dashboard/4528251061715067545.png",
+		link: "/academy",
+	},
 	{
 		label: "Berita",
 		image: "https://assets.garudaku.com/contents/dashboard/13150231551715067564.png",

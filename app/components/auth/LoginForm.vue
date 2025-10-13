@@ -25,7 +25,7 @@ const handleLogin = async () => {
 			icon: "i-lucide-circle-check",
 		});
 
-		await new Promise(resolve => setTimeout(resolve, 1500));
+		await new Promise(resolve => setTimeout(resolve, 1000));
 
 		reloadNuxtApp({ force: true, path: "/", persistState: true });
 	} catch (error: any) {

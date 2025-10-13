@@ -15,8 +15,17 @@ const handleCardClick = async (event: Event) => {
 
 	if (!response.success) {
 		toast.add({
-			title: "Error",
+			title: "Failed",
 			description: response?.message,
+			color: "error",
+		});
+		return;
+	}
+
+	if (!response.data?.join_url) {
+		toast.add({
+			title: "Failed",
+			description: "Failed to retrieve url",
 			color: "error",
 		});
 		return;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const activeTab = ref<"turnamen" | "event">("turnamen");
 
-const { events, tournaments } = useEvents();
+const { events, tournaments, fetchTournaments } = useEvents();
 
 definePageMeta({
 	middleware: ["auth"],
@@ -9,6 +9,10 @@ definePageMeta({
 
 useHead({
 	title: "Tournament & Event | Orado",
+});
+
+onMounted(async () => {
+	await fetchTournaments();
 });
 </script>
 

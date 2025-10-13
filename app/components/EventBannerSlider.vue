@@ -23,7 +23,7 @@ const { pause, resume, isActive } = useIntervalFn(() => {
 		:items="items"
 		:ui="{
 			container: 'mb-4',
-			dots: '-bottom-1',
+			dots: '-bottom-1.5',
 			viewport: 'px-4',
 			item: 'basis-[70%]',
 		}"
