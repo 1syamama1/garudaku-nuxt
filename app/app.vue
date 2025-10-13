@@ -1,8 +1,8 @@
 <template>
 	<UApp
 		:toaster="{
-			duration: 3000,
 			position: 'top-center',
+			duration: 1500,
 		}"
 	>
 		<UMain class="relative w-full min-h-screen max-w-(--ui-container) mx-auto">
