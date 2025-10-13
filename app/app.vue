@@ -5,7 +5,7 @@
 			position: 'top-center',
 		}"
 	>
-		<UMain>
+		<UMain class="relative w-full min-h-screen max-w-(--ui-container) mx-auto">
 			<NuxtLoadingIndicator />
 			<NuxtLayout>
 				<NuxtPage :keepalive="true" />

@@ -13,7 +13,7 @@ useHead({
 </script>
 
 <template>
-	<div class="w-full h-full flex flex-1 flex-col items-center justify-start pt-4 pb-20 gap-4">
+	<div class="w-full h-full flex flex-1 flex-col items-center justify-start bg-white pt-4 pb-20 gap-4">
 		<LazyEventBannerSlider :items="tournaments.slice(0, 8)" />
 
 		<!-- Category Tab -->
