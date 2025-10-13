@@ -37,8 +37,8 @@
 		<div class="w-full flex flex-col items-center justify-center bg-[#202020] px-6 py-5 gap-8">
 			<!-- Company Description -->
 			<div class="text-sm text-white">
-				Orado adalah platform resmi PBESI untuk mendukung ekosistem esports Indonesia. Kami menyediakan layanan top-up game cepat
-				& aman, serta turnamen bagi komunitas gamer di seluruh Indonesia.
+				Orado adalah platform resmi PBESI untuk mendukung ekosistem esports Indonesia. Kami menyediakan layanan top-up game cepat &
+				aman, serta turnamen bagi komunitas gamer di seluruh Indonesia.
 			</div>
 
 			<!-- Company Address -->

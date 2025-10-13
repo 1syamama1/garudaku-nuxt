@@ -36,12 +36,12 @@
 								text-align: justify;
 							"
 						>
-							<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+							<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 								>PT. Garuda Digital Kreatif (“Kami” atau “Perusahaan” atau “ORADO”) adalah suatu perseroan terbatas yang
 								didirikan berdasarkan hukum Negara Republik Indonesia, yang berdomisili hukum di wilayah negara Republik
-								Indonesia, yang dalam hal ini merupakan pemilik, operator dan penyelenggara platform ORADO yang
-								menyediakan layanan informasi seputar game esports melalui desktop website dan mobile website
-								www.orado.com (“Website ORADO”).</span
+								Indonesia, yang dalam hal ini merupakan pemilik, operator dan penyelenggara platform ORADO yang menyediakan
+								layanan informasi seputar game esports melalui desktop website dan mobile website www.orado.com (“Website
+								ORADO”).</span
 							>
 						</li>
 						<li
@@ -66,16 +66,16 @@
 								text-align: justify;
 							"
 						>
-							<span style="font-size: 16px; font-family: 'Times New Roman', serif"
-								>Akses terhadap Konten pada Website ORADO, Untuk itu, Anda memerlukan jaringan internet dan kuota paket
-								data yang cukup, yang memungkinkan Anda untuk melakukan pembayaran dan dikenakan pemotongan atas pulsa atau
-								kuota paket data yang Anda miliki sehubungan dengan penggunaan atas jaringan internet dan kuota tersebut
-								yang nilainya ditagihkan/dibebankan oleh masing-masing penyedia layanan jasa telekomunikasi yang Anda
-								pergunakan sesuai dengan ketentuan yang ditetapkan oleh masing-masing penyedia layanan jasa telekomunikasi
-								tersebut. Kami tidak bertanggung jawab atas pemotongan pulsa dan/ atau kuota paket data yang Anda miliki
-								sehubungan dengan penggunaan atas jaringan internet dan kuota dalam mengunduh ataupun mengakses Layanan jika
-								Anda tidak memiliki perangkat atau device yang sesuai atau jika Anda telah mengunduh versi yang salah atau
-								tidak kompatibel untuk perangkat atau device Anda.</span
+							<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
+								>Akses terhadap Konten pada Website ORADO, Untuk itu, Anda memerlukan jaringan internet dan kuota paket data
+								yang cukup, yang memungkinkan Anda untuk melakukan pembayaran dan dikenakan pemotongan atas pulsa atau kuota
+								paket data yang Anda miliki sehubungan dengan penggunaan atas jaringan internet dan kuota tersebut yang
+								nilainya ditagihkan/dibebankan oleh masing-masing penyedia layanan jasa telekomunikasi yang Anda pergunakan
+								sesuai dengan ketentuan yang ditetapkan oleh masing-masing penyedia layanan jasa telekomunikasi tersebut.
+								Kami tidak bertanggung jawab atas pemotongan pulsa dan/ atau kuota paket data yang Anda miliki sehubungan
+								dengan penggunaan atas jaringan internet dan kuota dalam mengunduh ataupun mengakses Layanan jika Anda tidak
+								memiliki perangkat atau device yang sesuai atau jika Anda telah mengunduh versi yang salah atau tidak
+								kompatibel untuk perangkat atau device Anda.</span
 							>
 						</li>
 						<li
@@ -194,11 +194,10 @@
 								text-align: justify;
 							"
 						>
-							<span style="font-size: 16px; font-family: 'Times New Roman', serif"
-								>Melalui Platform Layanan, Kami menyediakan layanan (i) Paket Berlangganan ORADO; dan (ii) ORADO
-								Audience Network; (secara sendiri-sendiri maupun bersama-sama disebut “Layanan”). Anda dapat mempelajari
-								ketentuan khusus pada masing-masing Layanan (“Ketentuan Khusus”) setelah bagian akhir Ketentuan Umum
-								ini.</span
+							<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
+								>Melalui Platform Layanan, Kami menyediakan layanan (i) Paket Berlangganan ORADO; dan (ii) ORADO Audience
+								Network; (secara sendiri-sendiri maupun bersama-sama disebut “Layanan”). Anda dapat mempelajari ketentuan
+								khusus pada masing-masing Layanan (“Ketentuan Khusus”) setelah bagian akhir Ketentuan Umum ini.</span
 							>
 						</li>
 						<li
@@ -383,11 +382,11 @@
 								dan ketentuan peraturan perundang-undangan yang berlaku; (d) Melindungi hak-hak Kami sehubungan dengan hak
 								kekayaan intelektual dan hak-hak lainnya yang melekat pada Kami sehubungan dengan Paket Berlangganan; (e)
 								Mematuhi seluruh ketentuan hukum yang berlaku di wilayah Negara Republik Indonesia; dan (f) Sebelum
-								melakukan pendaftaran, Anda sudah memastikan ke ORADO Customer Service bahwa perangkat atau device
-								(mobile phone, tab, dan sejenisnya) yang Anda gunakan kompatibel/ mendukung penggunaan Platform Layanan,
-								dengan melakukan konfirmasi ke ORADO Customer Service melalui layanan pelanggan live chat; dan/ atau
-								direct message ke akun Instagram official ORADO: @orado untuk selanjutnya memastikan bahwa Anda
-								telah mendapatkan konfirmasi tertulis dari Kami terkait hal tersebut.</span
+								melakukan pendaftaran, Anda sudah memastikan ke ORADO Customer Service bahwa perangkat atau device (mobile
+								phone, tab, dan sejenisnya) yang Anda gunakan kompatibel/ mendukung penggunaan Platform Layanan, dengan
+								melakukan konfirmasi ke ORADO Customer Service melalui layanan pelanggan live chat; dan/ atau direct message
+								ke akun Instagram official ORADO: @orado untuk selanjutnya memastikan bahwa Anda telah mendapatkan
+								konfirmasi tertulis dari Kami terkait hal tersebut.</span
 							>
 						</li>
 						<li
@@ -530,9 +529,9 @@
 										text-align: justify;
 									"
 								>
-									<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+									<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 										>Melakukan perbuatan yang tidak pantas, ancaman, atau hinaan terhadap ORADO maupun pihak lainnya
-											yang dapat mempengaruhi reputasi dan nama baik ORADO;</span
+										yang dapat mempengaruhi reputasi dan nama baik ORADO;</span
 									>
 								</li>
 								<li
@@ -557,7 +556,7 @@
 										text-align: justify;
 									"
 								>
-									<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+									<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 										>Adanya gangguan teknis yang mempengaruhi sistem dan tata kelola internal ORADO;</span
 									>
 								</li>
@@ -750,7 +749,7 @@
 										text-align: justify;
 									"
 								>
-									<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+									<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 										>kegiatan yang dapat merugikan ORADO, baik secara material maupun immaterial.</span
 									>
 								</li>
@@ -1454,10 +1453,10 @@
 				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif">&nbsp;</span>
 			</p>
 			<p style="margin: 0px; line-height: normal; font-size: 15px; font-family: Calibri, sans-serif; text-align: justify">
-				<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 					>Paket Berlangganan ORADO Ketentuan khusus paket berlangganan ORADO ini (“Ketentuan Paket Berlangganan”) adalah
-						ketentuan penggunaan Layanan Berlangganan ORADO yang merupakan satu kesatuan tidak terpisahkan dan tunduk pada
-					Ketentuan Umum dan Kebijakan Privasi.</span
+					ketentuan penggunaan Layanan Berlangganan ORADO yang merupakan satu kesatuan tidak terpisahkan dan tunduk pada Ketentuan
+					Umum dan Kebijakan Privasi.</span
 				>
 			</p>
 			<ol start="1" type="i" style="margin-bottom: 0px">
@@ -1482,16 +1481,15 @@
 					text-align: justify;
 				"
 			>
-				<span style="font-size: 16px; font-family: 'Times New Roman', serif"
-					>Paket Berlangganan Orado (“Paket Berlangganan”) merupakan layanan yang disediakan Orado, dimana Anda dapat
-					mengakses berbagai konten yang disediakan di dalam Platform Layanan, termasuk namun tidak terbatas pada pertandingan
-					olah raga dan berbagai jenis film, baik film lepas maupun serial dalam bentuk live dan on-demand. Paket Berlangganan
-					dapat diakses pada Platform Layanan yang ditunjuk oleh Kami yang diinformasikan dari waktu ke waktu, hanya bagi Anda
-					yang telah mendaftar dan melakukan pembelian Paket Berlangganan (“Pelanggan Layanan”). Harap membaca Ketentuan Paket
-					Berlangganan ini dengan seksama. Dengan mengakses dan/ atau menggunakan Paket Berlangganan, Anda setuju untuk mematuhi
-					setiap dan seluruh Ketentuan Paket Berlangganan ini. Jika Anda tidak menyetujui Ketentuan Paket Berlangganan ini baik
-					sebagian maupun seluruhnya, maka Anda tidak diperkenankan untuk menggunakan dan/ atau mengakses Paket
-					Berlangganan.</span
+				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
+					>Paket Berlangganan Orado (“Paket Berlangganan”) merupakan layanan yang disediakan Orado, dimana Anda dapat mengakses
+					berbagai konten yang disediakan di dalam Platform Layanan, termasuk namun tidak terbatas pada pertandingan olah raga dan
+					berbagai jenis film, baik film lepas maupun serial dalam bentuk live dan on-demand. Paket Berlangganan dapat diakses
+					pada Platform Layanan yang ditunjuk oleh Kami yang diinformasikan dari waktu ke waktu, hanya bagi Anda yang telah
+					mendaftar dan melakukan pembelian Paket Berlangganan (“Pelanggan Layanan”). Harap membaca Ketentuan Paket Berlangganan
+					ini dengan seksama. Dengan mengakses dan/ atau menggunakan Paket Berlangganan, Anda setuju untuk mematuhi setiap dan
+					seluruh Ketentuan Paket Berlangganan ini. Jika Anda tidak menyetujui Ketentuan Paket Berlangganan ini baik sebagian
+					maupun seluruhnya, maka Anda tidak diperkenankan untuk menggunakan dan/ atau mengakses Paket Berlangganan.</span
 				>
 			</p>
 			<ol start="2" type="i" style="margin-bottom: 0px">
@@ -1518,13 +1516,12 @@
 			>
 				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 					>Paket Berlangganan mengharuskan Anda untuk melakukan pendaftaran dengan memasukkan data pribadi Anda, sesuai dengan
-					ketentuan dalam Ketentuan Umum. Dengan melakukan pembelian Paket Berlangganan, Anda menyatakan telah memastikan ke
-					Orado Customer Service bahwa perangkat atau device (mobile phone, tab, dan sejenisnya) yang Anda gunakan kompatibel
-					atau mendukung penggunaan Paket Berlangganan, dengan melakukan konfirmasi ke Orado Customer Service melalui layanan
-					pelanggan live chat; dan/ atau direct message ke akun Instagram official Orado: @orado.esi untuk selanjutnya
-					memastikan bahwa Anda telah mendapatkan konfirmasi tertulis dari Orado Customer Service terkait hal tersebut. Setelah
-					melakukan pendaftaran, Anda dapat melakukan login/ mengakses menggunakan akun email yang Anda gunakan pada saat
-					pendaftaran.</span
+					ketentuan dalam Ketentuan Umum. Dengan melakukan pembelian Paket Berlangganan, Anda menyatakan telah memastikan ke Orado
+					Customer Service bahwa perangkat atau device (mobile phone, tab, dan sejenisnya) yang Anda gunakan kompatibel atau
+					mendukung penggunaan Paket Berlangganan, dengan melakukan konfirmasi ke Orado Customer Service melalui layanan pelanggan
+					live chat; dan/ atau direct message ke akun Instagram official Orado: @orado.esi untuk selanjutnya memastikan bahwa Anda
+					telah mendapatkan konfirmasi tertulis dari Orado Customer Service terkait hal tersebut. Setelah melakukan pendaftaran,
+					Anda dapat melakukan login/ mengakses menggunakan akun email yang Anda gunakan pada saat pendaftaran.</span
 				>
 			</p>
 			<ol start="3" type="i" style="margin-bottom: 0px">
@@ -1561,9 +1558,9 @@
 					jawab Kami dari resiko dan kerugian yang timbul dan mungkin timbul karenanya. Anda dengan ini menyadari bahwa pembayaran
 					yang telah Anda lakukan mungkin memerlukan waktu lebih lama untuk proses konfirmasi, rekonsiliasi atau sejenisnya dengan
 					Penyedia Jasa Pembayaran, sehingga membuat Anda tidak dapat segera memperoleh layanan dalam Paket Berlangganan. Dalam
-					hal Anda mengalami kendala tersebut, Anda dipersilahkan untuk menghubungi Orado Customer Service sebagaimana
-					disebutkan dalam Butir 2) Ketentuan ini. Seluruh pembelian yang telah Anda lakukan tidak dapat dibatalkan dan
-					dikembalikan, kecuali secara tegas ditentukan sebaliknya dalam Ketentuan Paket Berlangganan ini.</span
+					hal Anda mengalami kendala tersebut, Anda dipersilahkan untuk menghubungi Orado Customer Service sebagaimana disebutkan
+					dalam Butir 2) Ketentuan ini. Seluruh pembelian yang telah Anda lakukan tidak dapat dibatalkan dan dikembalikan, kecuali
+					secara tegas ditentukan sebaliknya dalam Ketentuan Paket Berlangganan ini.</span
 				>
 			</p>
 			<ol start="4" type="i" style="margin-bottom: 0px">
