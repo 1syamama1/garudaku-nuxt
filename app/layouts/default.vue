@@ -5,6 +5,6 @@ import AppNavbar from "~/components/AppNavbar.vue";
 
 <template>
 	<AppHeader />
-		<slot />
+	<slot />
 	<AppNavbar />
 </template>
