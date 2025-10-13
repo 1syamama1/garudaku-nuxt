@@ -68,7 +68,7 @@ const handleCardClick = async () => {
 	<div class="w-full flex flex-1 flex-col items-center justify-center relative">
 		<HeaderNav back-to="/events" title="Informasi Tournamen" />
 
-		<div class="w-full flex flex-1 flex-col items-center justify-start py-2 gap-2">
+		<div class="w-full flex flex-1 flex-col items-center justify-start py-2 gap-2 pb-16">
 			<div class="w-full flex items-center justify-between px-2">
 				<!-- Rating -->
 				<div class="flex items-center justify-center">
