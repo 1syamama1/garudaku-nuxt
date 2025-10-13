@@ -61,12 +61,7 @@ await callOnce(userStore.fetchUser);
 
 			<!-- Tournament Carousel -->
 			<div v-if="tournaments?.length > 0" class="w-full">
-				<UCarousel
-					v-slot="{ item }"
-					align="start"
-					:items="tournaments"
-					:ui="{ viewport: 'px-4', item: 'basis-[70%] md:basis-[30%]' }"
-				>
+				<UCarousel v-slot="{ item }" align="start" :items="tournaments" :ui="{ viewport: 'px-4', item: 'basis-[70%]' }">
 					<NuxtLink :to="`/tournaments/${item.Id}`" class="block">
 						<NuxtImg
 							:src="item.banner ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
