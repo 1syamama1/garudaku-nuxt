@@ -1,44 +1,44 @@
 <script setup lang="ts">
 const items = [
-	{
-		label: "Liga Esports Nasional",
-		image: "https://assets.garudaku.com/contents/dashboard/10150440951752466464.webp",
-		link: "/len2025",
-	},
-	{
-		label: "LEN Pelajar",
-		image: "https://assets.garudaku.com/contents/lenp2025/13418066661755244566.webp",
-		link: "/lenp2025",
-	},
-	{
-		label: "Liga UKM",
-		image: "https://assets.garudaku.com/contents/liga-ukm-2025/12276933891755591270.webp",
-		link: "/liga-ukm-2025",
-	},
-	{
-		label: "Ekskul",
-		image: "https://assets.garudaku.com/contents/dashboard/16614718161715067476.png",
-		link: "/ekskul",
-	},
+	// {
+	// 	label: "Liga Esports Nasional",
+	// 	image: "https://assets.garudaku.com/contents/dashboard/10150440951752466464.webp",
+	// 	link: "/len2025",
+	// },
+	// {
+	// 	label: "LEN Pelajar",
+	// 	image: "https://assets.garudaku.com/contents/lenp2025/13418066661755244566.webp",
+	// 	link: "/lenp2025",
+	// },
+	// {
+	// 	label: "Liga UKM",
+	// 	image: "https://assets.garudaku.com/contents/liga-ukm-2025/12276933891755591270.webp",
+	// 	link: "/liga-ukm-2025",
+	// },
+	// {
+	// 	label: "Ekskul",
+	// 	image: "https://assets.garudaku.com/contents/dashboard/16614718161715067476.png",
+	// 	link: "/ekskul",
+	// },
 	{
 		label: "KEI",
 		image: "https://assets.garudaku.com/contents/dashboard/12349871121715067496.png",
-		link: "/profile/kei",
+		link: "/profile/kei/create",
 	},
 	{
 		label: "Lisensi",
 		image: "https://assets.garudaku.com/contents/dashboard/17589093691715067521.png",
 		link: "/licensing",
 	},
-	{
-		label: "Esports Masterclass",
-		image: "https://assets.garudaku.com/contents/dashboard/4528251061715067545.png",
-		link: "/academy",
-	},
+	// {
+	// 	label: "Esports Masterclass",
+	// 	image: "https://assets.garudaku.com/contents/dashboard/4528251061715067545.png",
+	// 	link: "/academy",
+	// },
 	{
 		label: "Berita",
 		image: "https://assets.garudaku.com/contents/dashboard/13150231551715067564.png",
-		link: "https://garudaku.com/berita",
+		link: "/berita",
 	},
 	{
 		label: "Kalender",
@@ -48,7 +48,7 @@ const items = [
 	{
 		label: "Top Up",
 		image: "https://assets.garudaku.com/contents/dashboard/13751503671715067602.png",
-		link: "https://garudaku.com/top-up",
+		link: "/top-up",
 	},
 	{
 		label: "Tiket",

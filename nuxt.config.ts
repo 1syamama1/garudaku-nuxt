@@ -10,6 +10,19 @@ export default defineNuxtConfig({
 		lazyHydration: true,
 	},
 
+	app: {
+		head: {
+			title: "Orado",
+			meta: [
+				{ charset: "utf-8" },
+				{ name: "viewport", content: "width=device-width, initial-scale=1" },
+				{ name: "description", content: "Orado is a platform for managing tournaments." },
+				{ name: "format-detection", content: "telephone=no" },
+			],
+			link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+		},
+	},
+
 	runtimeConfig: {
 		// Redis Config
 		redisHost: "127.0.0.1",

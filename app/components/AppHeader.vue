@@ -18,14 +18,14 @@ const showNotAvailableAlert = () => {
 <template>
 	<AppBanner v-if="hasBanner" @closed="hasBanner = false" />
 	<div
-		class="w-full max-w-(--ui-container) h-auto flex items-center justify-between px-2 py-3 bg-white shadow-lg sticky z-10"
+		class="w-full max-w-(--ui-container) h-16 flex items-center justify-between px-2 py-3 bg-white shadow-lg sticky z-10"
 		:class="{ 'top-[0]': !hasBanner, 'top-15': hasBanner }"
 	>
 		<ULink to="/">
 			<LazyNuxtImg src="https://assets.garudaku.com/platform/img/garudaku-color.50e3df9.svg" class="h-8 object-contain" />
 		</ULink>
 
-		<div class="w-auto flex items-center justify-center gap-1">
+		<div v-if="true" class="w-auto flex items-center justify-center gap-1">
 			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-search" />
 			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-bell" />
 			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-message-square-more" />

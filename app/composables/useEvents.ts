@@ -6,7 +6,6 @@ export const useEvents = () => {
 	const events = useState<Event[]>("events");
 	const eventCategories = useState<EventCategory[]>("eventCategories");
 	const tournaments = useState<Tournament[]>("tournaments");
-	const tournamentsUrl = useState<string>("tournamentsUrl");
 
 	const fetchEvents = async () => {
 		const { data, error } = await useFetch<ApiResponse<Event[]>>("/api/events");
@@ -89,7 +88,6 @@ export const useEvents = () => {
 		events,
 		eventCategories,
 		tournaments,
-		tournamentsUrl,
 		joinTournament,
 
 		fetchEvents,

@@ -69,7 +69,7 @@ const handleLogout = async () => {
 		</div>
 
 		<!-- Menu List -->
-		<div class="w-full flex flex-col items-center justify-center divide-y divide-gray-100 bg-white rounded-lg px-3.5 py-1">
+		<div v-if="false" class="w-full flex flex-col items-center justify-center divide-y divide-gray-100 bg-white rounded-lg px-3.5 py-1">
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
 					<UIcon name="i-lucide-credit-card" class="text-lg sm:text-xl text-neutral" />
