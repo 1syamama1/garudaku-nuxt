@@ -25,16 +25,12 @@ const { pause, resume, isActive } = useIntervalFn(() => {
 			container: 'mb-4',
 			dots: '-bottom-1',
 			viewport: 'px-4',
-			item: 'basis-[70%] transition-all [&:not(.is-snapped)]:opacity-30 [&:not(.is-snapped)]:scale-80',
+			item: 'basis-[70%]',
 		}"
 	>
 		<UTooltip :text="item.room_name">
 			<NuxtLink :to="`/tournaments/${item.id}`">
-				<NuxtImg
-					:src="item.game_icon ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
-					class="rounded-lg"
-					loading="lazy"
-				/>
+				<NuxtImg :src="item.game_icon ?? `https://placehold.co/600x300?text=${item.room_name}`" class="rounded-lg" loading="lazy" />
 			</NuxtLink>
 		</UTooltip>
 	</UCarousel>

@@ -19,7 +19,6 @@ const handleCardClick = async (event: Event) => {
 			description: response?.message,
 			color: "error",
 		});
-
 		return;
 	}
 
@@ -30,12 +29,13 @@ const handleCardClick = async (event: Event) => {
 const getStatusLabel = (status: string) => {
 	switch (status) {
 		case "0":
-			return "Open";
+			return "Scheduled";
 		case "1":
 			return "Started";
 		case "2":
 			return "Finished";
 		case "3":
+			return "Closed";
 		case "4":
 			return "Cancelled";
 		default:
@@ -70,18 +70,42 @@ const getGameTypeColor = (status: string) => {
 	}
 };
 
-// Countdown
-const countdown = shallowRef(dayjs(props.item.start_time).diff(dayjs(), "seconds"));
-const { start, reset } = useCountdown(countdown, {
-	onComplete: () => {
-		// Countdown Completed
-		props.item.status = "1";
-	},
-});
+// interval for updating tournament status
+const { pause, resume, isActive } = useIntervalFn(() => {
+	const now = dayjs();
+	const openTime = dayjs(props.item.open_register);
+	const closeTime = dayjs(props.item.close_register);
+	const startTime = dayjs(props.item.start_time);
 
-onMounted(() => {
-	start();
-});
+	// Don't update if tournament is cancelled
+	if (props.item.status === "4") {
+		return;
+	}
+
+	// Before open registration time
+	if (now.isBefore(openTime)) {
+		props.item.status = "0"; // Scheduled
+		return;
+	}
+
+	// Between open and close registration time
+	if (now.isBetween(openTime, closeTime)) {
+		props.item.status = "1"; // Open
+		return;
+	}
+
+	// After close registration but before start time
+	if (now.isBetween(closeTime, startTime)) {
+		props.item.status = "2"; // Closed
+		return;
+	}
+
+	// After start time
+	if (now.isAfter(startTime)) {
+		props.item.status = "3"; // Started
+		return;
+	}
+}, 5000);
 </script>
 
 <template>
@@ -95,7 +119,7 @@ onMounted(() => {
 			<div class="w-full flex items-center justify-between gap-2">
 				<div class="w-full flex items-center justify-start gap-2">
 					<NuxtImg
-						v-if="item.status === '0'"
+						v-if="item.game_type === '2'"
 						src="https://assets.garudaku.com/platform/img/featured-icon.2ce1cfc.svg"
 						class="size-6"
 					/>
@@ -111,10 +135,11 @@ onMounted(() => {
 				<span
 					class="w-auto h-auto px-2 py-1 text-xs text-white font-bold rounded-full shrink-0"
 					:class="{
-						'bg-success-500': item.status === '0', // 'Open'
-						'bg-warning-500': item.status === '1', // 'Started'
-						'bg-[#626262]': item.status === '2', // 'Finished'
-						'bg-[#FF0000]': item.status === '3' || item.status === '4', // 'Cancelled'
+						'bg-neutral-500': item.status === '0', // 'Scheduled'
+						'bg-warning-500': item.status === '1', // 'Open'
+						'bg-error-500': item.status === '2', // 'Closed'
+						'bg-primary-500': item.status === '3', // 'Started'
+						'bg-error-800': item.status === '4', // 'Cancelled'
 					}"
 				>
 					{{ getStatusLabel(item.status) }}
@@ -125,7 +150,7 @@ onMounted(() => {
 
 				<div class="flex flex-col items-start justify-center">
 					<div class="text-sm text-black font-bold">{{ item.room_name }}</div>
-					<div class="text-xs text-dimmed">{{ dayjs(item.start_time).format("DD MMM YYYY") }}</div>
+					<div class="text-xs text-dimmed">Server {{ item.server }}</div>
 				</div>
 			</div>
 		</div>

@@ -20,7 +20,7 @@ export const useEvents = () => {
 		}
 	};
 
-	const fetchCategories = async () => {
+	const fetchEventCategories = async () => {
 		const { data, error } = await useFetch<ApiResponse<EventCategory[]>>("/api/events/categories");
 
 		if (error.value) {
@@ -33,7 +33,7 @@ export const useEvents = () => {
 	};
 
 	const fetchTournaments = async () => {
-		const { data, error } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists", {
+		const { data, error, refresh } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists", {
 			headers: {
 				Authorization: `Bearer ${authStore.accessToken}`,
 			},
@@ -51,9 +51,8 @@ export const useEvents = () => {
 	};
 
 	const joinTournament = async (tournamentId: number) => {
-		console.log(tournamentId);
-
-		const { data: response, error } = await useFetch<ApiResponse<any>>("/api/tournaments/join", {
+		const response = await $fetch<ApiResponse<any>>("/api/tournaments/join", {
+			ignoreResponseError: true,
 			method: "POST",
 			headers: {
 				Authorization: `Bearer ${authStore.accessToken}`,
@@ -63,27 +62,27 @@ export const useEvents = () => {
 			},
 		});
 
-		if (error.value) {
+		if (!response.success) {
 			return {
 				success: false,
 				data: null,
-				message: error.value?.data.message,
+				message: response.message,
 			};
 		}
 
-		if (!response.value) {
+		if (!response.data) {
 			return {
 				success: false,
-				data: null,
+				data: response.data,
 				message: "Failed to join tournament",
 			};
 		}
 
-		return response.value;
+		return response;
 	};
 
 	callOnce(async () => {
-		await Promise.all([fetchEvents(), fetchCategories(), fetchTournaments()]);
+		await Promise.all([fetchEvents(), fetchEventCategories(), fetchTournaments()]);
 	});
 
 	return {
@@ -92,5 +91,9 @@ export const useEvents = () => {
 		tournaments,
 		tournamentsUrl,
 		joinTournament,
+
+		fetchEvents,
+		fetchEventCategories,
+		fetchTournaments,
 	};
 };

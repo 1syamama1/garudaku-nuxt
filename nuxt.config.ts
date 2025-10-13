@@ -91,7 +91,7 @@ export default defineNuxtConfig({
 	dayjs: {
 		locales: ["en", "id"],
 		defaultLocale: "en",
-		plugins: ["duration", "relativeTime", "utc", "timezone", "isToday"],
+		plugins: ["duration", "relativeTime", "utc", "timezone", "isToday", "isBetween"],
 	},
 
 	vitalizer: {
