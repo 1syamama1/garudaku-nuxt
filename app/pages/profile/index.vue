@@ -175,17 +175,17 @@ const userStore = useUserStore();
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Tanggal Lahir</div>
-								<div class="font-semibold text-slate-900">{{ $dayjs(userStore.birthdate).format('DD MMMM YYYY') }}</div>
+								<div class="font-semibold text-slate-900">{{ $dayjs(userStore.birthdate).format("DD MMMM YYYY") }}</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Usia</div>
-								<div class="font-semibold text-slate-900">{{ $dayjs().diff(userStore.birthdate, 'years') }} Tahun</div>
+								<div class="font-semibold text-slate-900">{{ $dayjs().diff(userStore.birthdate, "years") }} Tahun</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Jenis Kelamin</div>
-								<div class="font-semibold text-slate-900">{{ userStore.gender == 'male' ? 'Laki-laki' : 'Perempuan' }}</div>
+								<div class="font-semibold text-slate-900">{{ userStore.gender == "male" ? "Laki-laki" : "Perempuan" }}</div>
 							</div>
 
 							<div>
