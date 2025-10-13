@@ -16,7 +16,7 @@ export default defineEventHandler(async event => {
 				message: "Unauthorized",
 			};
 		}
-		console.log(body);
+		// console.log(body);
 
 		// Make request to external API
 		const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/profile/update`, {

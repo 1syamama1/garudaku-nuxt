@@ -79,7 +79,7 @@ export const useUserStore = defineStore(
 					},
 				});
 
-				console.log(response.data);
+				// console.log(response.data);
 
 				setUser({
 					id: response.data.id,

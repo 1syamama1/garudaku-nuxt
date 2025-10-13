@@ -50,7 +50,7 @@ export const useAuthStore = defineStore(
 		const expiresIn = ref<number | null>(null);
 
 		const login = async (credentials: LoginRequest) => {
-			const response = await $fetch<ApiResponse<LoginResponse | ApiResponse<any>>>("/api/auth/login", {
+			const response = await $fetch<ApiResponse<LoginResponse>>("/api/auth/login", {
 				method: "POST",
 				body: {
 					username: credentials.username,
@@ -82,26 +82,14 @@ export const useAuthStore = defineStore(
 		const register = async (data: RegisterRequest) => {
 			const response = await $fetch<ApiResponse<RegisterResponse>>("/api/auth/register", {
 				method: "POST",
-				body: {
-					fullname: data.fullname,
-					email: data.email,
-					username: data.username,
-					password: data.password,
-					passwordConfirmation: data.passwordConfirmation,
-					phone: data.phone,
-					gender: data.gender,
-					birthdate: data.birthdate,
-					province: data.province,
-					city: data.city,
-					isMobile: data.isMobile,
-				},
+				body: data,
 			});
 
 			if (!response.success) {
 				throw new Error(response.message);
 			}
 
-			return await login({
+			return login({
 				username: data.username,
 				password: data.password,
 			});

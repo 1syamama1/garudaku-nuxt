@@ -32,7 +32,7 @@ export default defineEventHandler(async event => {
 				ip: getRequestIP(event) || "127.0.0.1",
 			},
 		});
-		console.log(response);
+		// console.log(response);
 
 		if (!response.success) {
 			setResponseStatus(event, 400);
