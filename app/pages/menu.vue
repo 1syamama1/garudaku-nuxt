@@ -41,30 +41,30 @@ const handleLogout = async () => {
 				</div>
 
 				<div class="flex flex-col items-start justify-center">
-					<div class="text-[14px] text-neutral font-bold">{{ userStore.fullname }}</div>
-					<div class="text-[12px] text-neutral">{{ userStore.username }}</div>
+					<div class="text-sm text-neutral font-bold">{{ userStore.fullname }}</div>
+					<div class="text-xs text-neutral">{{ userStore.username }}</div>
 				</div>
 			</div>
 
 			<ULink to="/profile" class="flex items-center justify-center py-2.5 text-info">
-				<div class="text-[12px] text-neutral font-medium">Edit Profile</div>
-				<UIcon name="i-lucide-chevron-right" class="text-[20px] text-neutral" />
+				<div class="text-xs text-neutral font-medium">Edit Profile</div>
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-xl text-neutral" />
 			</ULink>
 		</div>
 
 		<!-- MyPoints -->
 		<div class="w-full flex items-center justify-between bg-white rounded-lg px-4 py-2">
 			<div class="flex flex-col items-start justify-center">
-				<div class="text-[12px] text-muted">Poin Saya</div>
+				<div class="text-xs text-muted">Poin Saya</div>
 				<div class="flex items-center justify-start gap-1">
-					<div class="text-[16px] font-bold">{{ userStore.balance }}</div>
-					<NuxtImg src="https://assets.garudaku.com/platform/img/garudaku-poin.008359a.svg" class="size-[16px]" />
+					<div class="text-sm sm:text-base font-bold">{{ userStore.balance }}</div>
+					<NuxtImg src="https://assets.garudaku.com/platform/img/garudaku-poin.008359a.svg" class="size-4" />
 				</div>
 			</div>
 
 			<ULink @click="showNotAvailableAlert" class="flex flex-col items-center justify-center border-l border-l-gray-100 pl-3">
-				<UIcon name="i-lucide-history" class="text-[18px] text-muted" />
-				<div class="text-[12px] text-muted">Riwayat</div>
+				<UIcon name="i-lucide-history" class="text-base sm:text-lg text-muted" />
+				<div class="text-xs text-muted">Riwayat</div>
 			</ULink>
 		</div>
 
@@ -72,43 +72,43 @@ const handleLogout = async () => {
 		<div class="w-full flex flex-col items-center justify-center divide-y divide-gray-100 bg-white rounded-lg px-3.5 py-1">
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-credit-card" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Kartu Esports Indonesia</div>
+					<UIcon name="i-lucide-credit-card" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Kartu Esports Indonesia</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-gift" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Penukaran Kode</div>
+					<UIcon name="i-lucide-gift" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Penukaran Kode</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-store" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Store</div>
+					<UIcon name="i-lucide-store" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Store</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-qr-code" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Scan QR Code</div>
+					<UIcon name="i-lucide-qr-code" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Scan QR Code</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-package" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Status Pesanan</div>
+					<UIcon name="i-lucide-package" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Status Pesanan</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 		</div>
 
@@ -116,19 +116,19 @@ const handleLogout = async () => {
 		<div class="w-full flex flex-col items-center justify-center divide-y divide-gray-100 bg-white rounded-lg px-3.5 py-1">
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-settings" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Pengaturan</div>
+					<UIcon name="i-lucide-settings" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Pengaturan</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 			<ULink @click="showNotAvailableAlert" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-help-circle" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Bantuan</div>
+					<UIcon name="i-lucide-help-circle" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Bantuan</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 		</div>
 
@@ -136,11 +136,11 @@ const handleLogout = async () => {
 		<div class="w-full flex flex-col items-center justify-center divide-y divide-gray-100 bg-white rounded-lg px-3.5 py-1">
 			<ULink @click="handleLogout" class="w-full flex items-center justify-between py-2.5 text-neutral">
 				<div class="flex items-center justify-start gap-2">
-					<UIcon name="i-lucide-log-out" class="text-[20px] text-neutral" />
-					<div class="text-[16px] text-neutral">Keluar</div>
+					<UIcon name="i-lucide-log-out" class="text-lg sm:text-xl text-neutral" />
+					<div class="text-sm sm:text-base text-neutral">Keluar</div>
 				</div>
 
-				<UIcon name="i-lucide-chevron-right" class="text-[24px] text-neutral" />
+				<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />
 			</ULink>
 		</div>
 	</div>

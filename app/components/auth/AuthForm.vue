@@ -3,6 +3,7 @@ import type { TabsItem } from "@nuxt/ui";
 import LoginForm from "./LoginForm.vue";
 import RegisterForm from "./RegisterForm.vue";
 
+const { isDesktop } = useDevice();
 const items = [
 	{
 		label: "Login",
@@ -16,7 +17,7 @@ const items = [
 </script>
 
 <template>
-	<UTabs :items="items" variant="link" size="lg" :ui="{ trigger: 'grow' }" class="gap-4 w-full">
+	<UTabs :items="items" variant="link" :size="isDesktop ? 'lg' : 'sm'" :ui="{ trigger: 'grow' }" class="gap-4 w-full">
 		<template #account>
 			<LoginForm />
 		</template>

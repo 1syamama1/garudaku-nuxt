@@ -23,10 +23,10 @@ defineProps({
 	>
 		<div class="relative w-full flex items-center justify-center">
 			<UButton variant="link" square :to="backTo" class="absolute left-2">
-				<UIcon name="lucide-chevron-left" class="text-[24px] sm:text-[32px] text-white" />
+				<UIcon name="lucide-chevron-left" class="text-2xl sm:text-3xl text-white" />
 			</UButton>
 
-			<div class="text-[14px] sm:text-[18px] text-white font-medium">{{ title }}</div>
+			<div class="text-sm sm:text-lg text-white font-medium">{{ title }}</div>
 
 			<div class="absolute right-2 flex items-center justify-end">
 				<slot name="actions" />

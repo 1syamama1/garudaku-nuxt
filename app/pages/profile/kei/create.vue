@@ -38,8 +38,8 @@ const items = ref<StepperItem[]>([
 			<div class="h-screen flex flex-col">
 				<!-- Header Judul -->
 				<div class="flex flex-col gap-2 items-center justify-center flex-none py-2">
-					<h1 class="text-[20px] text-[#D11117] font-bold">{{ item.label }}</h1>
-					<div class="w-[50px] h-[2px] bg-[#D11117] rounded-full"></div>
+					<h1 class="text-xl text-[#D11117] font-bold">{{ item.label }}</h1>
+					<div class="w-12 h-0.5 bg-[#D11117] rounded-full"></div>
 				</div>
 
 				<!-- Konten Scrollable -->

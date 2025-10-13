@@ -53,7 +53,7 @@ export const useEvents = () => {
 	const joinTournament = async (tournamentId: number) => {
 		console.log(tournamentId);
 
-		const { data, error } = await useFetch<any>("/api/tournaments/join", {
+		const { data: response, error } = await useFetch<ApiResponse<any>>("/api/tournaments/join", {
 			method: "POST",
 			headers: {
 				Authorization: `Bearer ${authStore.accessToken}`,
@@ -64,18 +64,22 @@ export const useEvents = () => {
 		});
 
 		if (error.value) {
-			console.error("Error joining tournaments:", error.value);
+			return {
+				success: false,
+				data: null,
+				message: error.value?.data.message,
+			};
 		}
 
-		if (data.value?.success) {
-			tournamentsUrl.value = data?.value?.data.join_url;
-		} else {
-			tournamentsUrl.value = "";
+		if (!response.value) {
+			return {
+				success: false,
+				data: null,
+				message: "Failed to join tournament",
+			};
 		}
 
-		console.log(data?.value?.data);
-
-		return data?.value?.data.join_url;
+		return response.value;
 	};
 
 	callOnce(async () => {

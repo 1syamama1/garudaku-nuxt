@@ -76,17 +76,17 @@ const handleCardClick = async () => {
 						v-for="index in 5"
 						:key="index"
 						name="i-heroicons-star-solid"
-						class="text-[18px]"
+						class="text-lg"
 						:class="index <= 0 ? 'text-yellow-500' : 'text-gray-300'"
 					/>
 				</div>
 
-				<span class="w-auto h-auto px-2 py-1 text-[12px] text-white font-bold rounded-full shrink-0 bg-warning-500">
+				<span class="w-auto h-auto px-2 py-1 text-xs text-white font-bold rounded-full shrink-0 bg-warning-500">
 					{{ "Umum" }}
 				</span>
 			</div>
 
-			<div class="w-full text-[20px] text-black text-left font-bold leading-none px-2">TURNAMEN MLBB BY DISCORD GSTORE!</div>
+			<div class="w-full text-lg sm:text-xl text-black text-left font-bold leading-none px-2">TURNAMEN MLBB BY DISCORD GSTORE!</div>
 
 			<!-- Tabs Button -->
 			<!-- <div class="w-full flex flex-1 items-center justify-center gap-1 py-2">
@@ -97,9 +97,9 @@ const handleCardClick = async () => {
 			>
 				<div class="flex items-center justify-center bg-[#f5f5f5] border border-gray-200 rounded-full p-1.5"
 					:class="{'bg-primary border-primary': activeTab === item.value}">
-					<UIcon :name="item.icon" class="text-[18px] text-primary group-hover:text-primary" :class="{'text-white group-hover:text-white': activeTab === item.value}" />
+					<UIcon :name="item.icon" class="text-lg text-primary group-hover:text-primary" :class="{'text-white group-hover:text-white': activeTab === item.value}" />
 				</div>
-				<div class="text-[12px] text-dimmed font-medium group-hover:text-primary" :class="{'text-primary': activeTab === item.value}">{{ item.label }}</div>
+				<div class="text-xs text-dimmed font-medium group-hover:text-primary" :class="{'text-primary': activeTab === item.value}">{{ item.label }}</div>
 			</div>
 		</div> -->
 
@@ -108,29 +108,26 @@ const handleCardClick = async () => {
 					<div class="w-full flex flex-col items-center justify-center">
 						<NuxtImg src="https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png" class="w-full object-cover" />
 						<div class="w-full flex items-center justify-start gap-4 px-4 py-4 bg-warning-500/50">
-							<NuxtImg
-								src="https://assets.garudaku.com/platform/img/warning-red.665f55b.svg"
-								class="size-[24px] object-contain"
-							/>
-							<div class="text-[14px] text-black font-medium">Turnamen Sedang Berlangsung</div>
+							<NuxtImg src="https://assets.garudaku.com/platform/img/warning-red.665f55b.svg" class="size-6 object-contain" />
+							<div class="text-sm text-black font-medium">Turnamen Sedang Berlangsung</div>
 						</div>
 					</div>
 
 					<div class="w-full flex flex-col items-start justify-center gap-1 px-4">
-						<div class="text-[12px] text-dimmed">Pendaftaran Dibuka</div>
-						<div class="text-[18px] text-black font-bold leading-none">
+						<div class="text-xs text-dimmed">Pendaftaran Dibuka</div>
+						<div class="text-sm sm:text-lg text-black font-bold leading-none">
 							Dari Rabu, 08 Okt 2025 20:00 WIB <br />
 							Hingga Jumat, 10 Okt 2025 15:00 WIB
 						</div>
 					</div>
 					<div class="w-full flex flex-col items-start justify-center gap-1 px-4">
-						<div class="text-[12px] text-dimmed">Turnamen Dimulai</div>
-						<div class="text-[18px] text-black font-bold leading-none">Sabtu, 11 Okt 2025 14:00 WIB</div>
+						<div class="text-xs text-dimmed">Turnamen Dimulai</div>
+						<div class="text-sm sm:text-lg text-black font-bold leading-none">Sabtu, 11 Okt 2025 14:00 WIB</div>
 					</div>
 					<div class="w-full flex items-end justify-between px-4">
 						<div class="w-full flex flex-col items-start justify-center gap-1">
-							<div class="text-[12px] text-dimmed">Tim yang Terdaftar</div>
-							<div class="text-[18px] text-black font-bold leading-none">32/32</div>
+							<div class="text-xs text-dimmed">Tim yang Terdaftar</div>
+							<div class="text-sm sm:text-lg text-black font-bold leading-none">32/32</div>
 						</div>
 
 						<UButton
@@ -139,32 +136,32 @@ const handleCardClick = async () => {
 							size="xs"
 							label="Semua Peserta"
 							trailing-icon="i-heroicons-arrow-right"
-							class="text-[12px] rounded-full"
+							class="text-xs rounded-full"
 						/>
 					</div>
 					<div class="w-full flex flex-col items-start justify-center gap-1 px-4">
-						<div class="text-[12px] text-dimmed">Total Hadiah</div>
-						<div class="text-[32px] text-black font-bold leading-none">Rp 1.000.000,-</div>
+						<div class="text-xs text-dimmed">Total Hadiah</div>
+						<div class="text-xl sm:text-3xl text-black font-bold leading-none">Rp 1.000.000,-</div>
 					</div>
 
 					<UAccordion v-model="activeAccordion" :items="items" :collapsible="false" class="px-4" :ui="{ content: 'pb-4' }">
 						<template #detail>
-							<!-- <div class="w-full text-[12px] text-dimmed text-center">Detail will be announced soon</div> -->
+							<!-- <div class="w-full text-xs text-dimmed text-center">Detail will be announced soon</div> -->
 							<div class="w-full flex items-center justify-between">
-								<div class="text-[14px] text-dimmed">Permainan</div>
-								<div class="text-[14px] text-black font-medium">Mobile Legends</div>
+								<div class="text-sm text-dimmed">Permainan</div>
+								<div class="text-sm text-black font-medium">Mobile Legends</div>
 							</div>
 							<div class="w-full flex items-center justify-between">
-								<div class="text-[14px] text-dimmed">Mode Permainan</div>
-								<div class="text-[14px] text-black font-medium">1 vs 1</div>
+								<div class="text-sm text-dimmed">Mode Permainan</div>
+								<div class="text-sm text-black font-medium">1 vs 1</div>
 							</div>
 							<div class="w-full flex items-center justify-between">
-								<div class="text-[14px] text-dimmed">Mode Turnamen</div>
-								<div class="text-[14px] text-black font-medium">Single Elimination</div>
+								<div class="text-sm text-dimmed">Mode Turnamen</div>
+								<div class="text-sm text-black font-medium">Single Elimination</div>
 							</div>
 						</template>
 						<template #description>
-							<div class="w-full text-[14px] text-balance">
+							<div class="w-full text-sm text-balance">
 								<p>TURNAMEN MLBB BY GSTORE</p>
 								<p>Buktikan kalau kamu dan tim adalah penguasa Land of Dawn!</p>
 								<p>Ikuti Turnamen Mobile Legends by GStore dan menangkan hadiahnya.</p>
@@ -213,7 +210,7 @@ const handleCardClick = async () => {
 							</div>
 						</template>
 						<template #winners>
-							<div class="w-full text-[12px] text-dimmed text-center">Winners will be announced soon</div>
+							<div class="w-full text-xs text-dimmed text-center">Winners will be announced soon</div>
 						</template>
 					</UAccordion>
 				</div>
@@ -221,7 +218,7 @@ const handleCardClick = async () => {
 
 			<template v-else>
 				<div class="size-full flex items-center justify-center p-4">
-					<div class="text-[16px] text-dimmed">Not Available Yet</div>
+					<div class="text-base text-dimmed">Not Available Yet</div>
 				</div>
 			</template>
 		</div>

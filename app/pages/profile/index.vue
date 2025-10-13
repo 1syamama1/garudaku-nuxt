@@ -31,8 +31,8 @@ const userStore = useUserStore();
 					<!-- avatar placeholder -->
 					<div class="w-20 h-20 rounded-xl bg-white flex items-center justify-center text-2xl">👦</div>
 				</div>
-				<h1 class="mt-3 text-xl font-semibold">{{ userStore.fullname }}</h1>
-				<div class="text-sm text-white/80">{{ userStore.username }}</div>
+				<h1 class="mt-3 text-lg sm:text-xl font-semibold">{{ userStore.fullname }}</h1>
+				<div class="text-xs sm:text-sm text-white/80">{{ userStore.username }}</div>
 				<ULink to="/profile/edit" class="mt-4 px-6 py-2 border border-white/60 rounded-md text-white">Ubah Profil</ULink>
 			</div>
 		</header>
@@ -42,21 +42,21 @@ const userStore = useUserStore();
 				class="bg-gradient-to-r from-black to-slate-900 text-white rounded-tl-xl rounded-tr-xl shadow-md p-4 flex items-center justify-between gap-4"
 			>
 				<div>
-					<div class="font-semibold text-[#fbe18e]">Belum Punya KEI?</div>
-					<div class="text-sm text-white/80">
+					<div class="text-sm sm:text-base font-semibold text-[#fbe18e]">Belum Punya KEI?</div>
+					<div class="text-xs sm:text-sm text-white/80">
 						Buat dan berlangganan KEI sekarang untuk akses turnamen dan konten eksklusif Garudaku
 					</div>
 				</div>
-				<button class="bg-red-600 px-4 py-2 rounded-md">Daftar</button>
+				<button class="bg-red-600 px-3 sm:px-4 py-2 rounded-md text-sm sm:text-base">Daftar</button>
 			</div>
 			<div class="bg-white shadow p-2 flex divide-x rounded-bl-xl rounded-br-xl">
 				<div class="flex-1 text-center py-4">
-					<div class="text-2xl font-semibold">0</div>
-					<div class="text-sm text-slate-500">Mengikuti</div>
+					<div class="text-xl sm:text-2xl font-semibold">0</div>
+					<div class="text-xs sm:text-sm text-slate-500">Mengikuti</div>
 				</div>
 				<div class="flex-1 text-center py-4">
-					<div class="text-2xl font-semibold">0</div>
-					<div class="text-sm text-slate-500">Pengikut</div>
+					<div class="text-xl sm:text-2xl font-semibold">0</div>
+					<div class="text-xs sm:text-sm text-slate-500">Pengikut</div>
 				</div>
 			</div>
 		</div>
@@ -90,7 +90,9 @@ const userStore = useUserStore();
 							</div>
 							<div class="mt-4">Kamu dapat mencantumkan game yang dimainkan disini</div>
 							<div class="mt-6">
-								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">Pengaturan Game ID</button>
+								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-full max-w-xs text-sm sm:text-base">
+									Pengaturan Game ID
+								</button>
 							</div>
 						</div>
 					</section>
@@ -131,7 +133,9 @@ const userStore = useUserStore();
 							</div>
 							<div class="mt-4">Kamu dapat membuat tim esports kamu untuk mengikuti kompetisi di Garudaku</div>
 							<div class="mt-6">
-								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Buat Team</button>
+								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-full max-w-xs text-sm sm:text-base">
+									+ Buat Team
+								</button>
 							</div>
 						</div>
 					</section>
@@ -218,7 +222,9 @@ const userStore = useUserStore();
 								</div>
 								<div class="mt-4">Kamu dapat mencantumkan informasi pendidikan kamu disini</div>
 								<div class="mt-6">
-									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Tambah Riwayat</button>
+									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-full max-w-xs text-sm sm:text-base">
+										+ Tambah Riwayat
+									</button>
 								</div>
 							</div>
 						</section>
@@ -244,7 +250,9 @@ const userStore = useUserStore();
 								</div>
 								<div class="mt-4">Kamu dapat mencantumkan informasi karir kamu disini</div>
 								<div class="mt-6">
-									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Tambah Riwayat</button>
+									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-full max-w-xs text-sm sm:text-base">
+										+ Tambah Riwayat
+									</button>
 								</div>
 							</div>
 						</section>
@@ -272,7 +280,9 @@ const userStore = useUserStore();
 									Cantumkan informasi pencapaian Esport kamu lainnya, agar user lain dapat mengenalmu lebih dalam
 								</div>
 								<div class="mt-6">
-									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-[302px]">+ Tambah Pencapaian</button>
+									<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-full max-w-xs text-sm sm:text-base">
+										+ Tambah Pencapaian
+									</button>
 								</div>
 							</div>
 						</section>

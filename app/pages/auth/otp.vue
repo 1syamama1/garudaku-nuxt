@@ -89,19 +89,19 @@ const handleSubmitOTP = async () => {
 			<div class="w-full h-full flex flex-col items-center justify-start gap-8 px-4">
 				<!-- Back Button -->
 				<ULink to="/auth/register" class="w-full flex items-center justify-start gap-1">
-					<UIcon name="i-lucide-arrow-left" class="text-[16px] text-primary" />
-					<div class="text-[14px] font-normal text-primary">Kembali</div>
+					<UIcon name="i-lucide-arrow-left" class="text-base text-primary" />
+					<div class="text-sm font-normal text-primary">Kembali</div>
 				</ULink>
 
 				<div class="w-full flex flex-col items-center justify-center gap-2">
 					<!-- Title -->
-					<div class="text-[22px] text-primary font-bold">Pilih Metode Verifikasi</div>
+					<div class="text-xl text-primary font-bold">Pilih Metode Verifikasi</div>
 
 					<!-- Separator Line -->
-					<div class="w-[70px] h-[3px] bg-primary"></div>
+					<div class="w-16 h-1 bg-primary"></div>
 
 					<!-- Description -->
-					<div class="text-[14px] text-center font-normal">Pilih salah satu metode verifikasi akun yang tersedia.</div>
+					<div class="text-sm text-center font-normal">Pilih salah satu metode verifikasi akun yang tersedia.</div>
 				</div>
 
 				<UButton
@@ -114,16 +114,16 @@ const handleSubmitOTP = async () => {
 				>
 					<NuxtImg
 						src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI3IDBIM0MxLjM1IDAgMC4wMTUgMS4zNSAwLjAxNSAzTDAgMzBMNiAyNEgyN0MyOC42NSAyNCAzMCAyMi42NSAzMCAyMVYzQzMwIDEuMzUgMjguNjUgMCAyNyAwWk0xMC41IDEzLjVINy41VjEwLjVIMTAuNVYxMy41Wk0xNi41IDEzLjVIMTMuNVYxMC41SDE2LjVWMTMuNVpNMjIuNSAxMy41SDE5LjVWMTAuNUgyMi41VjEzLjVaIiBmaWxsPSIjRkY5OTAwIi8+Cjwvc3ZnPgo="
-						class="size-[30px]"
+						class="size-8"
 					/>
-					<div class="text-[14px] font-normal text-left">
+					<div class="text-sm font-normal text-left">
 						Kirim verifikasi SMS ke nomor: <br />
 						<span class="font-bold">{{ otpModel.phone }}</span>
 					</div>
 				</UButton>
 			</div>
 
-			<div class="text-[14px] text-center font-normal">
+			<div class="text-sm text-center font-normal">
 				Nomor tidak aktif? <ULink to="/auth/register" class="font-bold underline text-primary">Ubah nomor telepon</ULink>
 			</div>
 		</div>
@@ -133,30 +133,30 @@ const handleSubmitOTP = async () => {
 			<div class="w-full h-full flex flex-col items-center justify-start gap-8 px-4">
 				<!-- Back Button -->
 				<ULink to="/auth/register" class="w-full flex items-center justify-start gap-1">
-					<UIcon name="i-lucide-arrow-left" class="text-[16px] text-primary" />
-					<div class="text-[14px] font-normal text-primary">Kembali</div>
+					<UIcon name="i-lucide-arrow-left" class="text-base text-primary" />
+					<div class="text-sm font-normal text-primary">Kembali</div>
 				</ULink>
 
 				<div class="w-full flex flex-col items-center justify-center gap-2">
 					<!-- Title -->
-					<div class="text-[22px] text-primary font-bold">Masukan Kode Verifikasi</div>
+					<div class="text-xl text-primary font-bold">Masukan Kode Verifikasi</div>
 
 					<!-- Separator Line -->
-					<div class="w-[70px] h-[3px] bg-primary"></div>
+					<div class="w-16 h-1 bg-primary"></div>
 
 					<!-- Description -->
-					<div class="text-[14px] text-center font-normal">Kode verifikasi OTP telah dikirim melalui SMS ke:</div>
+					<div class="text-sm text-center font-normal">Kode verifikasi OTP telah dikirim melalui SMS ke:</div>
 				</div>
 
-				<div class="text-[24px] text-neutral text-center font-bold">{{ otpModel.phone }}</div>
+				<div class="text-2xl text-neutral text-center font-bold">{{ otpModel.phone }}</div>
 
 				<UPinInput v-model="otpModel.code" type="number" otp length="6" size="xl" />
 
 				<Countdown v-if="otpModel.timer > 0" :time="otpModel.timer * 1000" @end="otpModel.timer = 0" v-slot="{ totalSeconds }">
-					<div class="text-[14px] text-center font-normal">Kamu bisa kirim ulang kode OTP dalam {{ totalSeconds }} detik.</div>
+					<div class="text-sm text-center font-normal">Kamu bisa kirim ulang kode OTP dalam {{ totalSeconds }} detik.</div>
 				</Countdown>
 
-				<div v-else class="text-[14px] text-center font-normal">
+				<div v-else class="text-sm text-center font-normal">
 					Belum menerima kode OTP ?
 					<span @click="handleResendOTP" class="font-bold underline text-primary cursor-pointer">Kirim ulang kode OTP</span>
 				</div>

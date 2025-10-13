@@ -20,6 +20,7 @@ export default defineEventHandler(async event => {
 
 		// Make request to external API
 		const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/tournament/join`, {
+			ignoreResponseError: true,
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",

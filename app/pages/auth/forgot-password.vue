@@ -44,16 +44,16 @@ const handleForgotPassword = async () => {
 		<div class="w-full h-full flex flex-col items-center justify-start gap-8 px-4">
 			<!-- Back Button -->
 			<ULink to="/auth" class="w-full flex items-center justify-start gap-1">
-				<UIcon name="i-lucide-arrow-left" class="text-[16px] text-primary" />
-				<div class="text-[14px] font-normal text-primary">Kembali</div>
+				<UIcon name="i-lucide-arrow-left" class="text-base text-primary" />
+				<div class="text-sm font-normal text-primary">Kembali</div>
 			</ULink>
 
 			<div class="w-full flex flex-col items-center justify-center gap-2">
 				<!-- Title -->
-				<div class="text-[22px] text-neutral font-bold">Lupa kata sandi</div>
+				<div class="text-xl text-neutral font-bold">Lupa kata sandi</div>
 
 				<!-- Separator Line -->
-				<div class="w-[70px] h-[3px] bg-black"></div>
+				<div class="w-16 h-1 bg-black"></div>
 			</div>
 
 			<UForm :state="form" @submit.prevent="handleForgotPassword" class="size-full flex flex-col gap-4 px-4">
@@ -88,7 +88,7 @@ const handleForgotPassword = async () => {
 					</UFieldGroup>
 				</UFormField>
 
-				<div class="text-[14px] text-balance text-center">
+				<div class="text-sm text-balance text-center">
 					Kami akan mengirimkan kode OTP ke nomor WhatsApp kamu.<br />Pastikan nomor kamu telah terdaftar di WhatsApp.
 				</div>
 

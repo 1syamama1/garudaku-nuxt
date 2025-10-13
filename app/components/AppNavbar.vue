@@ -40,8 +40,8 @@ const navbarItems = [
 			:to="item.link"
 			class="flex flex-1 flex-col items-center justify-center gap-1 group"
 		>
-			<UIcon :name="item.icon" class="text-[14px] sm:text-[18px] text-neutral/70 group-hover:text-primary" />
-			<div class="text-[12px] sm:text-[14px] text-neutral/70 font-medium group-hover:text-primary">{{ item.label }}</div>
+			<UIcon :name="item.icon" class="text-sm sm:text-lg text-neutral/70 group-hover:text-primary" />
+			<div class="text-xs sm:text-sm text-neutral/70 font-medium group-hover:text-primary">{{ item.label }}</div>
 		</ULink>
 	</div>
 </template>

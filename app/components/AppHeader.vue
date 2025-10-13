@@ -22,7 +22,7 @@ const showNotAvailableAlert = () => {
 		:class="{ 'top-[0]': !hasBanner, 'top-15': hasBanner }"
 	>
 		<ULink to="/">
-			<LazyNuxtImg src="https://assets.garudaku.com/platform/img/garudaku-color.50e3df9.svg" class="h-[30px] object-contain" />
+			<LazyNuxtImg src="https://assets.garudaku.com/platform/img/garudaku-color.50e3df9.svg" class="h-8 object-contain" />
 		</ULink>
 
 		<div class="w-auto flex items-center justify-center gap-1">

@@ -22,7 +22,7 @@ useHead({
 				@click="activeTab = 'turnamen'"
 				variant="link"
 				block
-				class="text-center text-[16px] text-muted rounded-none"
+				class="text-center text-sm sm:text-base text-muted rounded-none"
 				:class="{ 'text-primary font-bold': activeTab === 'turnamen' }"
 			>
 				Turnamen
@@ -31,7 +31,7 @@ useHead({
 				@click="activeTab = 'event'"
 				variant="link"
 				block
-				class="text-center text-[16px] text-muted rounded-none"
+				class="text-center text-sm sm:text-base text-muted rounded-none"
 				:class="{ 'text-primary font-bold': activeTab === 'event' }"
 			>
 				Event

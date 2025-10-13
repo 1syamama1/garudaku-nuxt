@@ -142,11 +142,14 @@ const handleSubmit = async () => {
 
 		reloadNuxtApp({ force: true, path: "/", persistState: true });
 	} catch (error: any) {
-		console.error(error);
+		const response = error.data;
+		const errors = Object.keys(response.data).reduce((acc: string[], key: string) => {
+			return [...acc, ...response.data[key]];
+		}, []);
 
 		toast.add({
 			title: "Failed",
-			description: error.data.message || "Unknown error",
+			description: errors[0],
 			color: "error",
 			icon: "i-lucide-circle-x",
 		});
@@ -161,16 +164,16 @@ const handleSubmit = async () => {
 			<div class="size-full flex flex-1 flex-col justify-between">
 				<UForm :state="form" class="size-auto flex flex-col gap-4 px-4">
 					<div class="w-full flex flex-col items-center justify-center gap-2">
-						<div class="text-[22px] text-primary text-center text-balance font-bold">Lengkapi Informasi Dasar Kamu</div>
-						<div class="w-[70px] h-[3px] bg-primary"></div>
-						<div class="text-[14px] text-center text-balance font-normal">
+						<div class="text-xl text-primary text-center text-balance font-bold">Lengkapi Informasi Dasar Kamu</div>
+						<div class="w-16 h-1 bg-primary"></div>
+						<div class="text-sm text-center text-balance font-normal">
 							Lengkapi profil kamu untuk dapat mengakses semua fitur dan memudahkan kami untuk mengatur halaman depan kamu
 							agar lebih sesuai.
 						</div>
 
 						<!-- Upload Avatar -->
 						<div
-							class="relative size-[140px] flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
+							class="relative size-36 flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
 						>
 							<template v-if="form.avatar">
 								<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
@@ -203,14 +206,14 @@ const handleSubmit = async () => {
 							</template>
 						</div>
 
-						<div class="text-[10px]">Ukuran Foto Max. 2MB</div>
+						<div class="text-2xs">Ukuran Foto Max. 2MB</div>
 
 						<div class="w-full flex items-center justify-center gap-4 bg-[#f1f1f1] rounded-lg p-4">
 							<LazyNuxtImg
 								src="data:image/webp;base64,UklGRoIBAABXRUJQVlA4WAoAAAAQAAAAEQAAEQAAQUxQSGYAAAABf0AgCJligSaIiIj1t84BjmrbVpsbpmFmDApioBpSR5XSSKiDSCgJYaZbeM9DRP8nAABiyDMm0pUToSU31l9PMvo7kuz+XiTnAMb8d4G1UAB3YYqWstUr0UnpnspA/aEMa2WERgZWUDgg9gAAALAFAJ0BKhIAEgA+bTKVR6QioiEoCACADYlsAQYBNmRohWIAXZmOUgN9iJm/+VWsZGjfBuA0IAD90Pjyo7dpmitrn7Vd20jykmjnkN4Xi/kwx9aGDzQZ+IOJXU+m3aII8B1q+uU79pnHoXX00a8KW/nyn/WVmL5l1/L+OQrdqfK/vlF0ENj6fLFZH8ya48iqYf9w3CkMT2zjy0DmSgetDaH49/ejEjJV/BUeU1BN++/YX/NEN//yT//vzqzX5mDBMgJqg2N/9cQ7ujs6tj1h/QjpdAgjwMTBQC5H+B8+/HtseBnE0xWnrp5h3/JzVYnBgrVSxgAAAA=="
 								class="size-8 shrink-0"
 							/>
-							<div class="text-[12px] text-balance">
+							<div class="text-xs text-balance">
 								Untuk mendukung kompetisi esports yang bersih di mohon untuk tidak menggunakan foto yang mengandung SARA,
 								tidak senonoh dan politik.
 							</div>
@@ -309,8 +312,8 @@ const handleSubmit = async () => {
 			<div class="size-full flex flex-1 flex-col justify-between">
 				<UForm :state="form" class="flex flex-col gap-4 px-4">
 					<div class="w-full flex flex-col items-center justify-center gap-2">
-						<div class="text-[22px] text-primary text-center text-balance font-bold">Lengkapi Informasi Detail Kamu</div>
-						<div class="w-[70px] h-[3px] bg-primary"></div>
+						<div class="text-xl text-primary text-center text-balance font-bold">Lengkapi Informasi Detail Kamu</div>
+						<div class="w-16 h-1 bg-primary"></div>
 					</div>
 
 					<UFormField label="Phone Number" name="phone_number" required size="lg">
@@ -407,8 +410,8 @@ const handleSubmit = async () => {
 			<div class="size-full min-h-[50vh] flex flex-1 flex-col items-center justify-center px-2">
 				<div class="w-[80%] h-full mx-auto flex flex-col items-center justify-center gap-2 text-center">
 					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[40%] sm:w-[50%]" />
-					<div class="text-[20px] sm:text-[28px] text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
-					<div class="text-[14px] sm:text-[16px] text-muted font-normal">
+					<div class="text-xl sm:text-3xl text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
+					<div class="text-sm sm:text-base text-muted font-normal">
 						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
 					</div>
 				</div>
