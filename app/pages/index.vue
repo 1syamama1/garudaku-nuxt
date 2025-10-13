@@ -62,14 +62,14 @@ await callOnce(userStore.fetchUser);
 			<!-- Tournament Carousel -->
 			<div v-if="tournaments?.length > 0" class="w-full">
 				<UCarousel v-slot="{ item }" align="start" :items="tournaments" :ui="{ viewport: 'px-4', item: 'basis-[70%]' }">
-					<NuxtLink :to="`/tournaments/${item.Id}`" class="block">
+					<NuxtLink :to="`/tournaments/${item.id}`" class="block">
 						<NuxtImg
-							:src="item.banner ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
+							:src="item.game_icon ?? 'https://assets.garudaku.com/tournaments/68e5e0c4e4b23_default.png'"
 							class="rounded-lg w-full h-32 sm:h-48 object-cover"
 							loading="lazy"
 						/>
-						<div class="mt-2 text-xs sm:text-sm font-semibold text-gray-700">{{ item.RoomName }}</div>
-						<div class="text-xs text-gray-500">{{ dayjs(item.StartTime).format("DD MMMM YYYY, HH:mm") }}</div>
+						<div class="mt-2 text-xs sm:text-sm font-semibold text-gray-700">{{ item.room_name }}</div>
+						<div class="text-xs text-gray-500">{{ dayjs(item.start_time).format("DD MMMM YYYY, HH:mm") }}</div>
 					</NuxtLink>
 				</UCarousel>
 			</div>

@@ -14,7 +14,7 @@ useHead({
 
 <template>
 	<div class="w-full h-full flex flex-1 flex-col items-center justify-start pt-4 pb-20 gap-4">
-		<LazyEventBannerSlider :items="tournaments.slice(10)" />
+		<LazyEventBannerSlider :items="tournaments.slice(0, 8)" />
 
 		<!-- Category Tab -->
 		<div class="w-full flex items-center justify-center px-2 py-2 bg-[#f1f1f1] divide-x-2 divide-gray-300">
@@ -40,7 +40,7 @@ useHead({
 
 		<template v-if="activeTab === 'turnamen'">
 			<div class="w-full h-full flex flex-col items-center justify-start gap-4">
-				<LazyTournamentCard v-for="item in tournaments" :key="item.link" :item="item" />
+				<LazyTournamentCard v-for="item in tournaments" :key="item.id" :item="item" />
 			</div>
 		</template>
 

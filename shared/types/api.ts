@@ -40,19 +40,29 @@ export interface NewsItem {
 
 // Tournament types
 export interface Tournament {
-	title: string;
-	link: string;
+	id: number;
+	room_id?: number;
+	room_name: string;
+	user_id?: number;
 	status: string;
-	category: string;
-	banner: string;
-	game_icon: string;
-	prizepool: string;
-	slots: string;
-	slots_current: number;
-	slots_total: number;
-	is_featured: boolean;
-	date: string;
-	time: string;
+	game_type: string;
+	game_icon?: string;
+	min_bet: string;
+	onlinex_sum: string;
+	onlinex_active: string;
+	fee?: number;
+	template: string;
+	server: string;
+	timer?: string;
+	curr?: string;
+	network?: string;
+	max_bet: string;
+	start_time: string;
+	open_register: string;
+	close_register: string;
+	min_ready: string;
+	created_at: string;
+	updated_at: string;
 }
 
 // Event categories

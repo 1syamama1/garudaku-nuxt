@@ -8,12 +8,10 @@ const props = defineProps<{
 	item: Tournament;
 }>();
 
-// console.log(item);
-
-const { joinTournament, tournamentsUrl } = useEvents();
+const { joinTournament } = useEvents();
 
 const handleCardClick = async (event: Event) => {
-	const response = await joinTournament(props.item.Id);
+	const response = await joinTournament(props.item.id);
 
 	if (!response.success) {
 		toast.add({
@@ -32,11 +30,14 @@ const handleCardClick = async (event: Event) => {
 const getStatusLabel = (status: string) => {
 	switch (status) {
 		case "0":
-			return "Schedule";
+			return "Open";
 		case "1":
-			return "Berlangsung";
+			return "Started";
 		case "2":
-			return "Selesai";
+			return "Finished";
+		case "3":
+		case "4":
+			return "Cancelled";
 		default:
 			return status;
 	}
@@ -52,64 +53,98 @@ const getGameType = (status: string) => {
 		case "2":
 			return "Tier 1";
 		default:
-			return status;
+			return "Unknown";
 	}
 };
+
+const getGameTypeColor = (status: string) => {
+	switch (status) {
+		case "0":
+			return "bg-primary-500";
+		case "1":
+			return "bg-warning-500";
+		case "2":
+			return "bg-success-500";
+		default:
+			return "bg-neutral-500";
+	}
+};
+
+// Countdown
+const countdown = shallowRef(dayjs(props.item.start_time).diff(dayjs(), "seconds"));
+const { start, reset } = useCountdown(countdown, {
+	onComplete: () => {
+		// Countdown Completed
+		props.item.status = "1";
+	},
+});
+
+onMounted(() => {
+	start();
+});
 </script>
 
 <template>
 	<div
-		:to="`/tournaments/${item.Id}`"
+		:to="`/tournaments/${item.id}`"
 		target="_blank"
 		@click.prevent="handleCardClick"
-		class="w-full flex flex-col items-center justify-center gap-2 bg-white shadow-lg border-t-6 border-t-primary"
+		class="w-full flex flex-col items-center justify-center gap-2 bg-white shadow-lg border-t-6 border-t-primary cursor-pointer"
 	>
 		<div class="w-full flex flex-col items-center justify-center gap-2 bg-white px-2 py-2">
 			<div class="w-full flex items-center justify-between gap-2">
 				<div class="w-full flex items-center justify-start gap-2">
 					<NuxtImg
-						v-if="item.Status === '0'"
+						v-if="item.status === '0'"
 						src="https://assets.garudaku.com/platform/img/featured-icon.2ce1cfc.svg"
 						class="size-6"
 					/>
 
-					<span class="w-auto h-auto px-2 py-1 text-xs text-white font-bold rounded-full shrink-0 bg-warning-500">
-						Game Tipe {{ item.GameType }}
+					<span
+						class="w-auto h-auto px-2 py-1 text-xs text-white font-bold rounded-full shrink-0"
+						:class="getGameTypeColor(item.game_type)"
+					>
+						{{ getGameType(item.game_type) }}
 					</span>
 				</div>
 
 				<span
 					class="w-auto h-auto px-2 py-1 text-xs text-white font-bold rounded-full shrink-0"
 					:class="{
-						'bg-success-500': item.Status === '0', // 'Schedule'
-						'bg-primary-500': item.Status === '1', // 'Berlangsung'
-						'bg-[#626262]': item.Status === '2', // 'Selesai'
+						'bg-success-500': item.status === '0', // 'Open'
+						'bg-warning-500': item.status === '1', // 'Started'
+						'bg-[#626262]': item.status === '2', // 'Finished'
+						'bg-[#FF0000]': item.status === '3' || item.status === '4', // 'Cancelled'
 					}"
 				>
-					{{ getStatusLabel(item.Status) }}
+					{{ getStatusLabel(item.status) }}
 				</span>
 			</div>
 			<div class="w-full flex items-center justify-start gap-2">
 				<NuxtImg :src="item.game_icon ?? 'https://assets.garudaku.com/game/66c44df00e30d_default.png'" class="size-8 rounded-lg" />
-				<div class="text-sm text-black font-bold">{{ item.RoomName }}</div>
+
+				<div class="flex flex-col items-start justify-center">
+					<div class="text-sm text-black font-bold">{{ item.room_name }}</div>
+					<div class="text-xs text-dimmed">{{ dayjs(item.start_time).format("DD MMM YYYY") }}</div>
+				</div>
 			</div>
 		</div>
 		<div class="w-full flex items-center justify-between gap-2 bg-[#f3f3f3] px-2 py-2">
-			<div class="w-[30%] flex flex-col items-start justify-center shrink-0">
-				<div class="text-xs text-dimmed uppercase">Server</div>
-				<div class="text-xs text-black font-bold">{{ item.server ?? 0 }}</div>
+			<div class="flex flex-col items-start justify-center shrink-0">
+				<div class="text-xs text-dimmed uppercase">Start Date</div>
+				<div class="text-xs text-black font-bold">{{ dayjs(item.start_time).format("DD MMM YYYY") }}</div>
+			</div>
+			<div class="flex flex-col items-start justify-center shrink-0">
+				<div class="text-xs text-dimmed uppercase">Start Time</div>
+				<div class="text-xs text-black font-bold">{{ dayjs(item.start_time).format("HH:mm") }}</div>
 			</div>
 			<div class="flex flex-col items-start justify-center">
-				<div class="text-xs text-dimmed uppercase">Cut of Time</div>
-				<div class="text-xs text-black font-bold">{{ item.MinReady ?? 0 }}</div>
+				<div class="text-xs text-dimmed uppercase">Open Register</div>
+				<div class="text-xs text-black font-bold">{{ dayjs(item.open_register).format("HH:mm") }}</div>
 			</div>
 			<div class="flex flex-col items-start justify-center">
-				<div class="text-xs text-dimmed uppercase">Date</div>
-				<div class="text-xs text-black font-bold">{{ dayjs(item.StartTime).format("DD MMMM YYYY") }}</div>
-			</div>
-			<div class="w-[10%] flex flex-col items-start justify-center">
-				<div class="text-xs text-dimmed uppercase">Time</div>
-				<div class="text-xs text-black font-bold">{{ dayjs(item.StartTime).format("HH:mm") }}</div>
+				<div class="text-xs text-dimmed uppercase">Close Register</div>
+				<div class="text-xs text-black font-bold">{{ dayjs(item.close_register).format("HH:mm") }}</div>
 			</div>
 		</div>
 	</div>
