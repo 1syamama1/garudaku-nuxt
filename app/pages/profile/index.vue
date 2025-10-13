@@ -152,7 +152,7 @@ const userStore = useUserStore();
 								/>
 							</svg>
 						</div>
-						<div class="pt-6 text-center text-slate-400">Kamu belum mengikuti turnamen saat in</div>
+						<div class="pt-6 text-center text-slate-400">Kamu belum mengikuti turnamen saat ini</div>
 					</section>
 				</div>
 			</template>
@@ -165,37 +165,37 @@ const userStore = useUserStore();
 						<div class="space-y-5">
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Login Username</div>
-								<div class="text-red-600 font-semibold">alpian_</div>
+								<div class="text-red-600 font-semibold">{{ userStore.username }}</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Nama Lengkap</div>
-								<div class="font-semibold text-slate-900">Alpian Febriyansah</div>
+								<div class="font-semibold text-slate-900">{{ userStore.fullname }}</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Tanggal Lahir</div>
-								<div class="font-semibold text-slate-900">8 Agustus 1995</div>
+								<div class="font-semibold text-slate-900">{{ $dayjs(userStore.birthdate).format('DD MMMM YYYY') }}</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Usia</div>
-								<div class="font-semibold text-slate-900">30 Tahun</div>
+								<div class="font-semibold text-slate-900">{{ $dayjs().diff(userStore.birthdate, 'years') }} Tahun</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Jenis Kelamin</div>
-								<div class="font-semibold text-slate-900">Pria</div>
+								<div class="font-semibold text-slate-900">{{ userStore.gender == 'male' ? 'Laki-laki' : 'Perempuan' }}</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Provinsi</div>
-								<div class="font-semibold text-slate-900">Banten</div>
+								<div class="font-semibold text-slate-900">{{ userStore.province }}</div>
 							</div>
 
 							<div>
 								<div class="text-xs font-semibold text-slate-500 uppercase">Kota</div>
-								<div class="font-semibold text-slate-900">Tangerang</div>
+								<div class="font-semibold text-slate-900">{{ userStore.city }}</div>
 							</div>
 						</div>
 					</div>
