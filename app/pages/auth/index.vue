@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import AuthForm from "~/components/auth/AuthForm.vue";
-
 definePageMeta({
 	layout: "clean",
 	middleware: ["guest"],
@@ -21,5 +19,5 @@ useHead({
 		</div>
 	</div>
 
-	<AuthForm />
+	<LazyAuthForm />
 </template>

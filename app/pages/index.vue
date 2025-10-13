@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { useEvents, useNews } from "#imports";
-import AppFooter from "~/components/AppFooter.vue";
-import HomeCategory from "~/components/HomeCategory.vue";
-import UserInformation from "~/components/UserInformation.vue";
 
 const userStore = useUserStore();
 const dayjs = useDayjs();
@@ -32,9 +29,9 @@ await callOnce(userStore.fetchUser);
 <template>
 	<div class="w-full h-full flex flex-1 flex-col items-center justify-start gap-8 bg-white pt-4 pb-20">
 		<div class="w-full flex flex-col items-center justify-center gap-8 px-4">
-			<UserInformation />
+			<LazyUserInformation />
 
-			<HomeCategory />
+			<LazyHomeCategory />
 
 			<!-- Banner -->
 			<NuxtImg src="https://assets.garudaku.com/contents/len2025/7667325651757670645.webp" class="w-full object-cover rounded-lg" />
@@ -112,6 +109,6 @@ await callOnce(userStore.fetchUser);
 			</UCarousel>
 		</div>
 
-		<AppFooter />
+		<LazyAppFooter />
 	</div>
 </template>

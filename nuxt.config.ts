@@ -23,6 +23,15 @@ export default defineNuxtConfig({
 		},
 	},
 
+	components: {
+		dirs: [
+			{
+				path: "~/components",
+				pathPrefix: false,
+			},
+		],
+	},
+
 	runtimeConfig: {
 		// Redis Config
 		redisHost: "127.0.0.1",

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { LazyAlertModal } from "#components";
-import AppBanner from "./AppBanner.vue";
 
 const hasBanner = ref<boolean>(false);
 
@@ -16,7 +15,7 @@ const showNotAvailableAlert = () => {
 </script>
 
 <template>
-	<AppBanner v-if="hasBanner" @closed="hasBanner = false" />
+	<LazyAppBanner v-if="hasBanner" @closed="hasBanner = false" />
 	<div
 		class="w-full max-w-(--ui-container) h-16 flex items-center justify-between px-2 py-3 bg-white shadow-lg sticky z-10"
 		:class="{ 'top-[0]': !hasBanner, 'top-15': hasBanner }"

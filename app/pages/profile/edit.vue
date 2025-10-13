@@ -128,7 +128,7 @@ const handleUpdateProfile = async () => {
 };
 </script>
 <template>
-	<HeaderNav back-to="/profile" title="Edit Profile" transparent />
+	<LazyHeaderNav back-to="/profile" title="Edit Profile" transparent />
 	<div class="w-full p-6 space-y-6">
 		<div class="flex flex-col items-center">
 			<div class="relative">

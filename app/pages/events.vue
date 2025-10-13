@@ -54,6 +54,6 @@ onMounted(async () => {
 			</div>
 		</template>
 
-		<AppFooter />
+		<LazyAppFooter />
 	</div>
 </template>

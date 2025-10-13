@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { TabsItem } from "@nuxt/ui";
-import HeaderNav from "~/components/HeaderNav.vue";
 
 definePageMeta({
 	layout: "clean",
@@ -21,7 +20,7 @@ const userStore = useUserStore();
 </script>
 <template>
 	<div class="w-full flex flex-1 flex-col items-center justify-center relative">
-		<HeaderNav back-to="/menu" title="Profile" />
+		<LazyHeaderNav back-to="/menu" title="Profile" />
 
 		<div class="w-full flex flex-1 flex-col items-center justify-start gap-4">
 			<div class="w-full flex flex-col items-center gap-4 bg-primary rounded-b-2xl pb-6">

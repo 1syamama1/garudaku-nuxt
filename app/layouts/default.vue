@@ -1,10 +1,7 @@
-<script setup lang="ts">
-import AppHeader from "~/components/AppHeader.vue";
-import AppNavbar from "~/components/AppNavbar.vue";
-</script>
+<script setup lang="ts"></script>
 
 <template>
-	<AppHeader />
+	<LazyAppHeader />
 	<slot />
-	<AppNavbar />
+	<LazyAppNavbar />
 </template>
