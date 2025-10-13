@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AppBanner from "./AppBanner.vue";
 
-const hasBanner = ref(true);
+const hasBanner = ref<boolean>(false);
 
 defineProps({
 	title: {
