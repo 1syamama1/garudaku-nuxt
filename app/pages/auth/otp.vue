@@ -5,7 +5,7 @@ definePageMeta({
 });
 
 useHead({
-	title: "OTP | Garudaku",
+	title: "OTP | Orado",
 });
 
 const toast = useToast();

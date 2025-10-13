@@ -7,7 +7,7 @@ definePageMeta({
 });
 
 useHead({
-	title: "Login | Garudaku",
+	title: "Login | Orado",
 });
 </script>
 

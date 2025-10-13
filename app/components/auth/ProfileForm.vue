@@ -412,7 +412,7 @@ const handleSubmit = async () => {
 					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[40%] sm:w-[50%]" />
 					<div class="text-xl sm:text-3xl text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
 					<div class="text-sm sm:text-base text-muted font-normal">
-						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Garudaku
+						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Orado
 					</div>
 				</div>
 			</div>

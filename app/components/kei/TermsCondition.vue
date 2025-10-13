@@ -36,12 +36,12 @@
 								text-align: justify;
 							"
 						>
-							<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-								>PT. Garuda Digital Kreatif (“Kami” atau “Perusahaan” atau “GARUDAKU”) adalah suatu perseroan terbatas yang
+							<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+								>PT. Garuda Digital Kreatif (“Kami” atau “Perusahaan” atau “ORADO”) adalah suatu perseroan terbatas yang
 								didirikan berdasarkan hukum Negara Republik Indonesia, yang berdomisili hukum di wilayah negara Republik
-								Indonesia, yang dalam hal ini merupakan pemilik, operator dan penyelenggara platform GARUDAKU yang
+								Indonesia, yang dalam hal ini merupakan pemilik, operator dan penyelenggara platform ORADO yang
 								menyediakan layanan informasi seputar game esports melalui desktop website dan mobile website
-								www.garudaku.com (“Website GARUDAKU”).</span
+								www.orado.com (“Website ORADO”).</span
 							>
 						</li>
 						<li
@@ -66,8 +66,8 @@
 								text-align: justify;
 							"
 						>
-							<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-								>Akses terhadap Konten pada Website GARUDAKU, Untuk itu, Anda memerlukan jaringan internet dan kuota paket
+							<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+								>Akses terhadap Konten pada Website ORADO, Untuk itu, Anda memerlukan jaringan internet dan kuota paket
 								data yang cukup, yang memungkinkan Anda untuk melakukan pembayaran dan dikenakan pemotongan atas pulsa atau
 								kuota paket data yang Anda miliki sehubungan dengan penggunaan atas jaringan internet dan kuota tersebut
 								yang nilainya ditagihkan/dibebankan oleh masing-masing penyedia layanan jasa telekomunikasi yang Anda
@@ -194,8 +194,8 @@
 								text-align: justify;
 							"
 						>
-							<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-								>Melalui Platform Layanan, Kami menyediakan layanan (i) Paket Berlangganan GARUDAKU; dan (ii) GARUDAKU
+							<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+								>Melalui Platform Layanan, Kami menyediakan layanan (i) Paket Berlangganan ORADO; dan (ii) ORADO
 								Audience Network; (secara sendiri-sendiri maupun bersama-sama disebut “Layanan”). Anda dapat mempelajari
 								ketentuan khusus pada masing-masing Layanan (“Ketentuan Khusus”) setelah bagian akhir Ketentuan Umum
 								ini.</span
@@ -383,10 +383,10 @@
 								dan ketentuan peraturan perundang-undangan yang berlaku; (d) Melindungi hak-hak Kami sehubungan dengan hak
 								kekayaan intelektual dan hak-hak lainnya yang melekat pada Kami sehubungan dengan Paket Berlangganan; (e)
 								Mematuhi seluruh ketentuan hukum yang berlaku di wilayah Negara Republik Indonesia; dan (f) Sebelum
-								melakukan pendaftaran, Anda sudah memastikan ke GARUDAKU Customer Service bahwa perangkat atau device
+								melakukan pendaftaran, Anda sudah memastikan ke ORADO Customer Service bahwa perangkat atau device
 								(mobile phone, tab, dan sejenisnya) yang Anda gunakan kompatibel/ mendukung penggunaan Platform Layanan,
-								dengan melakukan konfirmasi ke GARUDAKU Customer Service melalui layanan pelanggan live chat; dan/ atau
-								direct message ke akun Instagram official GARUDAKU: @garudaku.esi untuk selanjutnya memastikan bahwa Anda
+								dengan melakukan konfirmasi ke ORADO Customer Service melalui layanan pelanggan live chat; dan/ atau
+								direct message ke akun Instagram official ORADO: @orado untuk selanjutnya memastikan bahwa Anda
 								telah mendapatkan konfirmasi tertulis dari Kami terkait hal tersebut.</span
 							>
 						</li>
@@ -530,9 +530,9 @@
 										text-align: justify;
 									"
 								>
-									<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-										>Melakukan perbuatan yang tidak pantas, ancaman, atau hinaan terhadap GARUDAKU maupun pihak lainnya
-										yang dapat mempengaruhi reputasi dan nama baik GARUDAKU;</span
+									<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+										>Melakukan perbuatan yang tidak pantas, ancaman, atau hinaan terhadap ORADO maupun pihak lainnya
+											yang dapat mempengaruhi reputasi dan nama baik ORADO;</span
 									>
 								</li>
 								<li
@@ -557,8 +557,8 @@
 										text-align: justify;
 									"
 								>
-									<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-										>Adanya gangguan teknis yang mempengaruhi sistem dan tata kelola internal GARUDAKU;</span
+									<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+										>Adanya gangguan teknis yang mempengaruhi sistem dan tata kelola internal ORADO;</span
 									>
 								</li>
 								<li
@@ -750,8 +750,8 @@
 										text-align: justify;
 									"
 								>
-									<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-										>kegiatan yang dapat merugikan GARUDAKU, baik secara material maupun immaterial.</span
+									<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+										>kegiatan yang dapat merugikan ORADO, baik secara material maupun immaterial.</span
 									>
 								</li>
 							</ol>
@@ -1454,9 +1454,9 @@
 				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif">&nbsp;</span>
 			</p>
 			<p style="margin: 0px; line-height: normal; font-size: 15px; font-family: Calibri, sans-serif; text-align: justify">
-				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-					>Paket Berlangganan GARUDAKU Ketentuan khusus paket berlangganan GARUDAKU ini (“Ketentuan Paket Berlangganan”) adalah
-					ketentuan penggunaan Layanan Berlangganan GARUDAKU yang merupakan satu kesatuan tidak terpisahkan dan tunduk pada
+				<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+					>Paket Berlangganan ORADO Ketentuan khusus paket berlangganan ORADO ini (“Ketentuan Paket Berlangganan”) adalah
+						ketentuan penggunaan Layanan Berlangganan ORADO yang merupakan satu kesatuan tidak terpisahkan dan tunduk pada
 					Ketentuan Umum dan Kebijakan Privasi.</span
 				>
 			</p>
@@ -1482,8 +1482,8 @@
 					text-align: justify;
 				"
 			>
-				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
-					>Paket Berlangganan GARUDAKU (“Paket Berlangganan”) merupakan layanan yang disediakan GARUDAKU, dimana Anda dapat
+				<span style="font-size: 16px; font-family: 'Times New Roman', serif"
+					>Paket Berlangganan Orado (“Paket Berlangganan”) merupakan layanan yang disediakan Orado, dimana Anda dapat
 					mengakses berbagai konten yang disediakan di dalam Platform Layanan, termasuk namun tidak terbatas pada pertandingan
 					olah raga dan berbagai jenis film, baik film lepas maupun serial dalam bentuk live dan on-demand. Paket Berlangganan
 					dapat diakses pada Platform Layanan yang ditunjuk oleh Kami yang diinformasikan dari waktu ke waktu, hanya bagi Anda
@@ -1519,10 +1519,10 @@
 				<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, serif"
 					>Paket Berlangganan mengharuskan Anda untuk melakukan pendaftaran dengan memasukkan data pribadi Anda, sesuai dengan
 					ketentuan dalam Ketentuan Umum. Dengan melakukan pembelian Paket Berlangganan, Anda menyatakan telah memastikan ke
-					GARUDAKU Customer Service bahwa perangkat atau device (mobile phone, tab, dan sejenisnya) yang Anda gunakan kompatibel
-					atau mendukung penggunaan Paket Berlangganan, dengan melakukan konfirmasi ke GARUDAKU Customer Service melalui layanan
-					pelanggan live chat; dan/ atau direct message ke akun Instagram official GARUDAKU: @garudaku.esi untuk selanjutnya
-					memastikan bahwa Anda telah mendapatkan konfirmasi tertulis dari GARUDAKU Customer Service terkait hal tersebut. Setelah
+					Orado Customer Service bahwa perangkat atau device (mobile phone, tab, dan sejenisnya) yang Anda gunakan kompatibel
+					atau mendukung penggunaan Paket Berlangganan, dengan melakukan konfirmasi ke Orado Customer Service melalui layanan
+					pelanggan live chat; dan/ atau direct message ke akun Instagram official Orado: @orado.esi untuk selanjutnya
+					memastikan bahwa Anda telah mendapatkan konfirmasi tertulis dari Orado Customer Service terkait hal tersebut. Setelah
 					melakukan pendaftaran, Anda dapat melakukan login/ mengakses menggunakan akun email yang Anda gunakan pada saat
 					pendaftaran.</span
 				>
@@ -1561,7 +1561,7 @@
 					jawab Kami dari resiko dan kerugian yang timbul dan mungkin timbul karenanya. Anda dengan ini menyadari bahwa pembayaran
 					yang telah Anda lakukan mungkin memerlukan waktu lebih lama untuk proses konfirmasi, rekonsiliasi atau sejenisnya dengan
 					Penyedia Jasa Pembayaran, sehingga membuat Anda tidak dapat segera memperoleh layanan dalam Paket Berlangganan. Dalam
-					hal Anda mengalami kendala tersebut, Anda dipersilahkan untuk menghubungi GARUDAKU Customer Service sebagaimana
+					hal Anda mengalami kendala tersebut, Anda dipersilahkan untuk menghubungi Orado Customer Service sebagaimana
 					disebutkan dalam Butir 2) Ketentuan ini. Seluruh pembelian yang telah Anda lakukan tidak dapat dibatalkan dan
 					dikembalikan, kecuali secara tegas ditentukan sebaliknya dalam Ketentuan Paket Berlangganan ini.</span
 				>

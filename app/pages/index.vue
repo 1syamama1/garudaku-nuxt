@@ -18,10 +18,10 @@ definePageMeta({
 });
 
 useHead({
-	title: "Home | Garudaku",
+	title: "Home | Orado",
 	meta: [
-		{ name: "description", content: "Garudaku adalah platform yang menyediakan berbagai macam event dan turnamen." },
-		{ name: "keywords", content: "garudaku, event, turnamen, platform" },
+		{ name: "description", content: "Orado adalah platform yang menyediakan berbagai macam event dan turnamen." },
+		{ name: "keywords", content: "orado, event, turnamen, platform" },
 	],
 	link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
 });
@@ -89,7 +89,7 @@ await callOnce(userStore.fetchUser);
 		<!-- Berita -->
 		<div class="w-full flex flex-col items-start justify-center gap-4">
 			<div class="w-full flex items-center justify-between">
-				<div class="text-sm sm:text-base leading-none text-black font-bold uppercase px-4">BERITA GARUDAKU</div>
+				<div class="text-sm sm:text-base leading-none text-black font-bold uppercase px-4">BERITA ORADO</div>
 				<ULink to="/news" class="flex items-center justify-center text-muted">
 					<div class="text-sm sm:text-base text-neutral font-medium">Berita Lainnya</div>
 					<UIcon name="i-lucide-chevron-right" class="text-lg sm:text-2xl text-neutral" />

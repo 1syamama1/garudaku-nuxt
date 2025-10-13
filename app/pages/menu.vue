@@ -2,7 +2,7 @@
 import { LazyAlertModal } from "#components";
 
 useHead({
-	title: "Menu | Garudaku",
+	title: "Menu | Orado",
 });
 
 definePageMeta({

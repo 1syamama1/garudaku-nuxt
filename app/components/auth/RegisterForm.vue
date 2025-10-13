@@ -88,7 +88,7 @@ const handleRegister = async () => {
 			<UCheckbox v-model="isAcceptedTerms">
 				<template #label>
 					<div class="text-neutral-500 cursor-pointer">
-						Dengan mendaftar di Garudaku, berarti saya telah menyetujui
+						Dengan mendaftar di Orado, berarti saya telah menyetujui
 						<span class="font-bold">syarat dan ketentuan</span> yang berlaku.
 					</div>
 				</template>

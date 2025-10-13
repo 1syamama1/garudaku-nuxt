@@ -17,7 +17,7 @@ const props = defineProps<{
 			:error="{
 				statusCode: 404,
 				statusMessage: 'Oops, halaman tidak ditemukan :(',
-				message: 'Periksa kembali URL atau laporkan masalah. Yuk, jelajahi penawaran menarik lainnya di Garudaku Store!',
+				message: 'Periksa kembali URL atau laporkan masalah. Yuk, jelajahi penawaran menarik lainnya di Orado Store!',
 			}"
 			:ui="{ statusMessage: '!text-2xl text-primary', message: 'text-base' }"
 		>

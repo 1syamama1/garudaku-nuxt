@@ -7,7 +7,7 @@ defineEmits(["closed"]);
 		class="w-full max-w-(--ui-container) h-15 flex items-center justify-between px-2 sm:px-4 py-2 bg-primary shadow-lg sticky top-0 z-999"
 	>
 		<div class="flex flex-col items-start justify-center">
-			<div class="text-2xs sm:text-sm text-white font-bold">Sekarang Top Up Game di Garudaku bisa tanpa login.</div>
+			<div class="text-2xs sm:text-sm text-white font-bold">Sekarang Top Up Game di Orado bisa tanpa login.</div>
 			<div class="text-3xs sm:text-xs text-white font-normal text-balance">
 				Dapatkan penawaran terbaik cukup dengan nomor whatsapp saja!
 				<ULink to="/topup" class="text-white font-bold underline hover:text-white">Top-Up Sekarang!</ULink>

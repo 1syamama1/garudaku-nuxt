@@ -3,10 +3,10 @@
 <template>
 	<div class="w-full flex flex-col items-center justify-center">
 		<!-- Topup Banner -->
-		<div class="auth-topup w-full h-auto flex flex-col items-start justify-center gap-4 px-4 py-4">
+		<div v-if="false" class="auth-topup w-full h-auto flex flex-col items-start justify-center gap-4 px-4 py-4">
 			<div class="w-full text-base text-white font-bold">Topup Game Praktis, Sekarang Juga!</div>
 			<div class="w-full text-sm text-white font-medium">
-				Segera akses Topup Garudaku untuk berbagai macam item game cukup dengan nomor telpon dan dapatkan penawaran terbaik!
+				Segera akses Topup Orado untuk berbagai macam item game cukup dengan nomor telpon dan dapatkan penawaran terbaik!
 			</div>
 			<UButton
 				to="/topup"
@@ -23,7 +23,7 @@
 		</div>
 
 		<!-- Company Logo -->
-		<div class="w-full flex items-center justify-between px-6 py-4">
+		<div class="w-full flex items-center justify-between px-6 py-4 bg-white">
 			<LazyNuxtImg src="https://assets.garudaku.com/contents/footer/10049935271741754083.webp" :width="160" />
 
 			<div class="w-auto flex items-center justify-center gap-1">
@@ -37,7 +37,7 @@
 		<div class="w-full flex flex-col items-center justify-center bg-[#202020] px-6 py-5 gap-8">
 			<!-- Company Description -->
 			<div class="text-sm text-white">
-				Garudaku adalah platform resmi PBESI untuk mendukung ekosistem esports Indonesia. Kami menyediakan layanan top-up game cepat
+				Orado adalah platform resmi PBESI untuk mendukung ekosistem esports Indonesia. Kami menyediakan layanan top-up game cepat
 				& aman, serta turnamen bagi komunitas gamer di seluruh Indonesia.
 			</div>
 
@@ -45,7 +45,7 @@
 			<div class="w-full flex flex-col items-start justify-center gap-2">
 				<div class="text-base text-white font-bold">Alamat</div>
 				<div class="text-sm text-white">
-					Garudaku adalah platform resmi PBESI untuk mendukung ekosistem esports Indonesia. Kami menyediakan layanan top-up game
+					Orado adalah platform resmi PBESI untuk mendukung ekosistem esports Indonesia. Kami menyediakan layanan top-up game
 					cepat & aman, serta turnamen bagi komunitas gamer di seluruh Indonesia.
 				</div>
 			</div>
@@ -54,7 +54,7 @@
 			<div class="w-full flex flex-col items-start justify-center gap-2">
 				<div class="text-base text-white font-bold">Kontak</div>
 				<div class="text-sm text-white">(021) 22235879</div>
-				<ULink href="mailto:partnership@garudaku.com" class="text-sm text-white">partnership@garudaku.com</ULink>
+				<ULink href="mailto:partnership@orado.com" class="text-sm text-white">partnership@orado.com</ULink>
 			</div>
 
 			<!-- Company Additional -->
@@ -63,7 +63,7 @@
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Fitur</div>
 					<ULink to="/tournament" class="text-sm text-white">Turnamen</ULink>
-					<ULink to="/academy" class="text-sm text-white">Akademi Garudaku</ULink>
+					<ULink to="/academy" class="text-sm text-white">Akademi Orado</ULink>
 					<ULink to="/event" class="text-sm text-white">Event</ULink>
 					<ULink to="/esport" class="text-sm text-white">Esport Masterclass</ULink>
 					<ULink to="/topup" class="text-sm text-white">Top Up Voucher</ULink>
@@ -81,11 +81,11 @@
 				<!-- Social Media -->
 				<div class="flex flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Social Media</div>
-					<ULink to="https://www.instagram.com/garudaku/" target="_blank" class="text-sm text-white">Instagram</ULink>
-					<ULink to="https://www.tiktok.com/@garudaku" target="_blank" class="text-sm text-white">Tiktok</ULink>
-					<ULink to="https://twitter.com/garudaku" target="_blank" class="text-sm text-white">X</ULink>
-					<ULink to="https://www.facebook.com/garudaku" target="_blank" class="text-sm text-white">Facebook</ULink>
-					<ULink to="https://www.youtube.com/@garudaku" target="_blank" class="text-sm text-white">Youtube</ULink>
+					<ULink to="https://www.instagram.com/orado/" target="_blank" class="text-sm text-white">Instagram</ULink>
+					<ULink to="https://www.tiktok.com/@orado" target="_blank" class="text-sm text-white">Tiktok</ULink>
+					<ULink to="https://twitter.com/orado" target="_blank" class="text-sm text-white">X</ULink>
+					<ULink to="https://www.facebook.com/orado" target="_blank" class="text-sm text-white">Facebook</ULink>
+					<ULink to="https://www.youtube.com/@orado" target="_blank" class="text-sm text-white">Youtube</ULink>
 				</div>
 			</div>
 		</div>
@@ -93,7 +93,7 @@
 		<!-- Copyright -->
 		<div class="w-full flex items-center justify-center bg-[#595959] px-6 py-4">
 			<div class="text-xs text-white text-center">
-				Copyright © Garudaku 2025<br />
+				Copyright © Orado 2025<br />
 				All rights reserved by PT. Garuda Digital Kreatif
 			</div>
 		</div>

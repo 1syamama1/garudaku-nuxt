@@ -44,7 +44,7 @@ const userStore = useUserStore();
 				<div>
 					<div class="text-sm sm:text-base font-semibold text-[#fbe18e]">Belum Punya KEI?</div>
 					<div class="text-xs sm:text-sm text-white/80">
-						Buat dan berlangganan KEI sekarang untuk akses turnamen dan konten eksklusif Garudaku
+						Buat dan berlangganan KEI sekarang untuk akses turnamen dan konten eksklusif Orado
 					</div>
 				</div>
 				<button class="bg-red-600 px-3 sm:px-4 py-2 rounded-md text-sm sm:text-base">Daftar</button>
@@ -131,7 +131,7 @@ const userStore = useUserStore();
 									/>
 								</svg>
 							</div>
-							<div class="mt-4">Kamu dapat membuat tim esports kamu untuk mengikuti kompetisi di Garudaku</div>
+							<div class="mt-4">Kamu dapat membuat tim esports kamu untuk mengikuti kompetisi di Orado</div>
 							<div class="mt-6">
 								<button class="bg-slate-100 text-slate-500 px-4 py-3 rounded-md w-full max-w-xs text-sm sm:text-base">
 									+ Buat Team

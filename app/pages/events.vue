@@ -8,7 +8,7 @@ definePageMeta({
 });
 
 useHead({
-	title: "Tournament & Event | Garudaku",
+	title: "Tournament & Event | Orado",
 });
 </script>
 

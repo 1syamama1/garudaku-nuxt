@@ -5,7 +5,7 @@ definePageMeta({
 });
 
 useHead({
-	title: "Lupa Kata Sandi | Garudaku",
+	title: "Lupa Kata Sandi | Orado",
 });
 
 const toast = useToast();

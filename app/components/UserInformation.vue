@@ -24,7 +24,7 @@ const { isDesktop } = useDevice();
 
 			<ULink to="/exchange" class="flex items-center justify-center gap-1 py-2.5 text-neutral">
 				<div class="flex flex-col items-end justify-center">
-					<div class="text-3xs text-neutral font-bold uppercase">GARUDAKU POIN</div>
+					<div class="text-3xs text-neutral font-bold uppercase">ORADO POIN</div>
 					<div class="flex items-center justify-start gap-1">
 						<div class="text-sm sm:text-base font-bold">{{ userStore.balance }}</div>
 						<NuxtImg src="https://assets.garudaku.com/platform/img/garudaku-poin.008359a.svg" class="size-4" />
