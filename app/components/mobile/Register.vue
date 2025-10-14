@@ -200,7 +200,7 @@ const handleSubmit = async () => {
 							</template>
 							<template v-else>
 								<input ref="fileUploadRef" @change="handleFileChange" id="fileUpload" type="file" accept="image/*" hidden />
-								<UIcon name="i-lucide-user" size="90" class="text-dimmed" />
+								<UIcon name="i-lucide-user" size="60" class="text-dimmed" />
 								<UTooltip text="Upload">
 									<UButton
 										@click="handleFileUpload"

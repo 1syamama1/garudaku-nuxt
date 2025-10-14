@@ -179,40 +179,40 @@ const userStore = useUserStore();
 
 							<div class="space-y-5">
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Login Username</div>
-									<div class="text-red-600 font-semibold">{{ userStore.username }}</div>
+									<div class="text-xs font-semibold text-dimmed uppercase">Login Username</div>
+									<div class="text-primary font-semibold">{{ userStore.username }}</div>
 								</div>
 
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Nama Lengkap</div>
-									<div class="font-semibold text-slate-900">{{ userStore.fullname }}</div>
+									<div class="text-xs font-semibold text-dimmed uppercase">Nama Lengkap</div>
+									<div class="font-semibold text-neutral">{{ userStore.fullname }}</div>
 								</div>
 
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Tanggal Lahir</div>
-									<div class="font-semibold text-slate-900">{{ $dayjs(userStore.birthdate).format("DD MMMM YYYY") }}</div>
+									<div class="text-xs font-semibold text-dimmed uppercase">Tanggal Lahir</div>
+									<div class="font-semibold text-neutral">{{ $dayjs(userStore.birthdate).format("DD MMMM YYYY") }}</div>
 								</div>
 
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Usia</div>
-									<div class="font-semibold text-slate-900">{{ $dayjs().diff(userStore.birthdate, "years") }} Tahun</div>
+									<div class="text-xs font-semibold text-dimmed uppercase">Usia</div>
+									<div class="font-semibold text-neutral">{{ $dayjs().diff(userStore.birthdate, "years") }} Tahun</div>
 								</div>
 
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Jenis Kelamin</div>
-									<div class="font-semibold text-slate-900">
+									<div class="text-xs font-semibold text-dimmed uppercase">Jenis Kelamin</div>
+									<div class="font-semibold text-neutral">
 										{{ userStore.gender == "male" ? "Laki-laki" : "Perempuan" }}
 									</div>
 								</div>
 
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Provinsi</div>
-									<div class="font-semibold text-slate-900">{{ userStore.province }}</div>
+									<div class="text-xs font-semibold text-dimmed uppercase">Provinsi</div>
+									<div class="font-semibold text-neutral">{{ userStore.province }}</div>
 								</div>
 
 								<div>
-									<div class="text-xs font-semibold text-slate-500 uppercase">Kota</div>
-									<div class="font-semibold text-slate-900">{{ userStore.city }}</div>
+									<div class="text-xs font-semibold text-dimmed uppercase">Kota</div>
+									<div class="font-semibold text-neutral">{{ userStore.city }}</div>
 								</div>
 							</div>
 						</div>

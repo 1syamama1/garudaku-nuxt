@@ -156,7 +156,7 @@
 		<div class="w-full flex items-center justify-center bg-[#595959] px-6 py-4">
 			<div class="text-xs text-white text-center">
 				Copyright © Orado 2025<br />
-				All rights reserved by PT. Garuda Digital Kreatif
+				All rights reserved by PT. Oredo Bangkit Terus
 			</div>
 		</div>
 	</div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { CalendarDate, DateFormatter, getLocalTimeZone } from "@internationalized/date";
+import HeaderNav from "./ui/HeaderNav.vue";
 
 const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
@@ -13,6 +14,7 @@ const userStore = useUserStore();
 const { fetchProvinces, fetchCities } = useRegisterForm();
 
 const form = reactive({
+	avatar: userStore.avatar,
 	fullname: userStore.fullname,
 	email: userStore.email,
 	phoneCode: userStore.phoneCode,
@@ -75,6 +77,27 @@ onMounted(async () => {
 	selectedCity.value = cities.value.find(city => city.name === form.city);
 });
 
+const fileUploadRef = ref<HTMLInputElement | null>(null);
+
+const handleFileUpload = () => {
+	if (fileUploadRef.value) {
+		fileUploadRef.value.click();
+	}
+};
+
+const handleFileChange = (event: Event) => {
+	const input = event.target as HTMLInputElement;
+	if (input.files) {
+		const imageFile = input.files[0] as File;
+
+		let reader = new FileReader();
+		reader.readAsDataURL(imageFile);
+		reader.onload = event => {
+			form.avatar = event.target?.result as string;
+		};
+	}
+};
+
 const handleUpdateProfile = async () => {
 	try {
 		const result = await userStore.updateProfile({
@@ -124,16 +147,42 @@ const handleUpdateProfile = async () => {
 };
 </script>
 <template>
-	<LazyHeaderNav back-to="/profile" title="Edit Profile" transparent />
+	<HeaderNav back-to="/profile" title="Edit Profile" transparent />
+
 	<div class="w-full p-6 space-y-6">
 		<div class="flex flex-col items-center">
-			<div class="relative">
-				<div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center">
-					<Icon name="i-heroicons-user" class="w-10 h-10 text-gray-400" />
-				</div>
-				<button class="absolute bottom-0 right-0 bg-red-600 p-2 rounded-full text-white">
-					<Icon name="i-heroicons-camera" class="w-4 h-4" />
-				</button>
+			<div
+				class="relative size-30 flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
+			>
+				<template v-if="form.avatar">
+					<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
+					<UTooltip text="Remove">
+						<UButton
+							@click="form.avatar = ''"
+							type="button"
+							variant="solid"
+							color="primary"
+							size="lg"
+							icon="i-lucide-x"
+							class="absolute bottom-0 right-0 rounded-full"
+						/>
+					</UTooltip>
+				</template>
+				<template v-else>
+					<input ref="fileUploadRef" @change="handleFileChange" id="fileUpload" type="file" accept="image/*" hidden />
+					<UIcon name="i-lucide-user" size="60" class="text-dimmed" />
+					<UTooltip text="Upload">
+						<UButton
+							@click="handleFileUpload"
+							type="button"
+							variant="solid"
+							color="primary"
+							size="lg"
+							icon="i-lucide-camera"
+							class="absolute bottom-0 right-0 rounded-full"
+						/>
+					</UTooltip>
+				</template>
 			</div>
 			<div class="mt-3 font-semibold text-gray-800">{{ userStore.username }}</div>
 		</div>
@@ -196,7 +245,7 @@ const handleUpdateProfile = async () => {
 		</div>
 
 		<div class="pt-6">
-			<h3 class="font-semibold text-red-700">Pengaturan Keamanan</h3>
+			<h3 class="font-semibold text-primary">Pengaturan Keamanan</h3>
 			<ULink to="/profile/password/change" class="flex items-center justify-between w-full py-3 border-b border-gray-200">
 				<span>Ganti Password</span>
 				<Icon name="i-heroicons-chevron-right" />
@@ -204,7 +253,7 @@ const handleUpdateProfile = async () => {
 		</div>
 
 		<div class="pt-4">
-			<h3 class="font-semibold text-red-700 mb-2">Pengaturan Privasi</h3>
+			<h3 class="font-semibold text-primary mb-2">Pengaturan Privasi</h3>
 			<div class="space-y-4">
 				<div class="flex items-center justify-between border-b border-gray-200 pb-3">
 					<div>
