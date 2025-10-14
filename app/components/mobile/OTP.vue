@@ -180,15 +180,7 @@ const handleSubmitOTP = async () => {
 					block
 					size="xl"
 				/>
-				<UButton
-					to="/"
-					loading-auto
-					label="Skip"
-					type="button"
-					variant="outline"
-					block
-					size="xl"
-				/>
+				<UButton to="/" loading-auto label="Skip" type="button" variant="outline" block size="xl" />
 			</div>
 		</div>
 	</template>
