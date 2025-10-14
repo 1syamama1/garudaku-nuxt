@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { LazyAlertModal } from "#components";
-
 definePageMeta({
 	middleware: ["auth"],
 });
@@ -13,7 +11,7 @@ const { isDesktop } = useScreen();
 </script>
 
 <template>
-	<NuxtLayout :name="isDesktop ? 'desktop' : 'mobile'" fallback="clean">
+	<NuxtLayout :name="isDesktop ? 'desktop' : 'mobile'">
 		<LazyDesktopMenu v-if="isDesktop" />
 		<LazyMobileMenu v-else />
 	</NuxtLayout>

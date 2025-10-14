@@ -4,7 +4,7 @@ import AppNavbar from "~/components/mobile/ui/AppNavbar.vue";
 </script>
 
 <template>
-	<div class="relative w-full min-h-screen min-w-screen mx-auto">
+	<div class="relative w-full min-h-screen max-w-screen mx-auto">
 		<slot />
 	</div>
 </template>

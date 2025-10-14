@@ -28,13 +28,13 @@ const showNotAvailableAlert = () => {
 		</ULink>
 
 		<div v-if="userStore.isAuthenticated" class="w-auto flex items-center justify-center gap-1">
-			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-search" />
-			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-bell" />
-			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-message-square-more" />
-			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="xl" icon="i-lucide-shopping-basket" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="lg" icon="i-lucide-search" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="lg" icon="i-lucide-bell" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="lg" icon="i-lucide-message-square-more" />
+			<UButton @click="showNotAvailableAlert" variant="link" color="neutral" size="lg" icon="i-lucide-shopping-basket" />
 		</div>
 		<div v-else class="w-auto flex items-center justify-center gap-1">
-			<UButton to="/auth" size="xl" label="Login/Register" />
+			<UButton to="/auth" size="lg" label="Login/Register" />
 		</div>
 	</div>
 </template>

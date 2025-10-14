@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const userStore = useUserStore();
 const navbarItems = [
 	{
 		label: "Home",
@@ -28,7 +29,7 @@ const navbarItems = [
 		label: "Lainnya",
 		link: "/menu",
 		icon: "i-lucide-menu",
-		active: true,
+		active: userStore.isAuthenticated,
 	},
 ];
 </script>

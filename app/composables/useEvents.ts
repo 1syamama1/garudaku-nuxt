@@ -32,7 +32,7 @@ export const useEvents = () => {
 	};
 
 	const fetchTournaments = async () => {
-		const { data, error, refresh } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists", {
+		const { data, error } = await useFetch<ApiResponse<Tournament[]>>("/api/tournaments/lists", {
 			headers: {
 				Authorization: `Bearer ${authStore.accessToken}`,
 			},
@@ -47,6 +47,16 @@ export const useEvents = () => {
 		} else {
 			tournaments.value = [];
 		}
+	};
+
+	const fetchTournamentDetail = async (id: number) => {
+		const { data, error } = await useFetch<ApiResponse<Tournament>>(`/api/tournaments/${id}`);
+
+		if (error.value) {
+			console.error("Error fetching tournament detail:", error.value);
+		}
+
+		return data.value;
 	};
 
 	const joinTournament = async (tournamentId: number) => {
@@ -93,5 +103,6 @@ export const useEvents = () => {
 		fetchEvents,
 		fetchEventCategories,
 		fetchTournaments,
+		fetchTournamentDetail,
 	};
 };

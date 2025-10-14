@@ -40,7 +40,7 @@ export interface NewsItem {
 
 // Tournament types
 export interface Tournament {
-	id: number;
+	id: string;
 	room_id?: number;
 	room_name: string;
 	user_id?: number;

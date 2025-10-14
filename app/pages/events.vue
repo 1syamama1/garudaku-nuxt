@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-	middleware: ["auth"],
-});
-
 useHead({
 	title: "Tournament & Event | Orado",
 });
@@ -14,7 +10,7 @@ await callOnce(fetchTournaments);
 </script>
 
 <template>
-	<NuxtLayout :name="isDesktop ? 'desktop' : 'mobile'" fallback="clean">
+	<NuxtLayout :name="isDesktop ? 'desktop' : 'mobile'">
 		<LazyDesktopEvents v-if="isDesktop" />
 		<LazyMobileEvents v-else />
 	</NuxtLayout>

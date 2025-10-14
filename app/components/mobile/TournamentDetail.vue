@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import type { AccordionItem } from "@nuxt/ui";
+import HeaderNav from "./ui/HeaderNav.vue";
+
+const userStore = useUserStore();
 
 const toast = useToast();
 const route = useRoute();
-const tournamentID = computed(() => Number(route.params.id));
+const tournamentID = computed(() => String(route.params.id));
 
 const activeTab = ref("review");
 const navbarItems = [
@@ -50,9 +53,38 @@ const items: AccordionItem[] = [
 	},
 ];
 
-const { joinTournament } = useEvents();
+const tournament = ref<Tournament | null>(null);
+const { joinTournament, fetchTournamentDetail } = useEvents();
+
+onMounted(async () => {
+	const response = await fetchTournamentDetail(tournamentID.value);
+	if (!response?.success) {
+		toast.add({
+			title: "Failed",
+			description: response?.message,
+			color: "error",
+		});
+		return;
+	}
+
+	if (!response?.data) {
+		toast.add({
+			title: "Failed",
+			description: "Failed to retrieve tournament",
+			color: "error",
+		});
+		return;
+	}
+
+	tournament.value = response.data;
+});
 
 const handleCardClick = async (event: Event) => {
+	if (!userStore.isAuthenticated) {
+		await navigateTo("/auth");
+		return;
+	}
+
 	const response = await joinTournament(tournamentID.value);
 
 	if (!response.success) {
@@ -99,7 +131,7 @@ const handleCardClick = async (event: Event) => {
 				</span>
 			</div>
 
-			<div class="w-full text-lg sm:text-xl text-black text-left font-bold leading-none px-2">TURNAMEN MLBB BY DISCORD GSTORE!</div>
+			<div class="w-full text-lg sm:text-xl text-black text-left font-bold leading-none px-2">{{ tournament?.room_name }}</div>
 
 			<!-- Tabs Button -->
 			<!-- <div class="w-full flex flex-1 items-center justify-center gap-1 py-2">
@@ -129,18 +161,22 @@ const handleCardClick = async (event: Event) => {
 					<div class="w-full flex flex-col items-start justify-center gap-1 px-4">
 						<div class="text-xs text-dimmed">Pendaftaran Dibuka</div>
 						<div class="text-sm sm:text-lg text-black font-bold leading-none">
-							Dari Rabu, 08 Okt 2025 20:00 WIB <br />
-							Hingga Jumat, 10 Okt 2025 15:00 WIB
+							Dari {{ $dayjs(tournament?.open_register).format("DD MMM YYYY HH:mm") }} WIB <br />
+							Hingga {{ $dayjs(tournament?.close_register).format("DD MMM YYYY HH:mm") }} WIB
 						</div>
 					</div>
 					<div class="w-full flex flex-col items-start justify-center gap-1 px-4">
 						<div class="text-xs text-dimmed">Turnamen Dimulai</div>
-						<div class="text-sm sm:text-lg text-black font-bold leading-none">Sabtu, 11 Okt 2025 14:00 WIB</div>
+						<div class="text-sm sm:text-lg text-black font-bold leading-none">
+							{{ $dayjs(tournament?.start_time).format("DD MMM YYYY HH:mm") }} WIB
+						</div>
 					</div>
 					<div class="w-full flex items-end justify-between px-4">
 						<div class="w-full flex flex-col items-start justify-center gap-1">
 							<div class="text-xs text-dimmed">Tim yang Terdaftar</div>
-							<div class="text-sm sm:text-lg text-black font-bold leading-none">32/32</div>
+							<div class="text-sm sm:text-lg text-black font-bold leading-none">
+								{{ tournament?.onlinex_active || 0 }}/{{ tournament?.onlinex_sum || 32 }}
+							</div>
 						</div>
 
 						<UButton
@@ -162,7 +198,7 @@ const handleCardClick = async (event: Event) => {
 							<!-- <div class="w-full text-xs text-dimmed text-center">Detail will be announced soon</div> -->
 							<div class="w-full flex items-center justify-between">
 								<div class="text-sm text-dimmed">Permainan</div>
-								<div class="text-sm text-black font-medium">Mobile Legends</div>
+								<div class="text-sm text-black font-medium">Gaple Tournament</div>
 							</div>
 							<div class="w-full flex items-center justify-between">
 								<div class="text-sm text-dimmed">Mode Permainan</div>

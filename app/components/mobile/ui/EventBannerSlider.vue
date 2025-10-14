@@ -3,6 +3,8 @@ defineProps<{
 	items: Tournament[];
 }>();
 
+const banners = ["banner-1.webp", "banner-2.webp", "banner-3.webp", "banner-4.webp"];
+
 const carousel = useTemplateRef("carousel");
 
 const { pause, resume, isActive } = useIntervalFn(() => {
@@ -20,7 +22,7 @@ const { pause, resume, isActive } = useIntervalFn(() => {
 		loop
 		dots
 		align="center"
-		:items="items"
+		:items="banners"
 		:ui="{
 			container: 'mb-4',
 			dots: '-bottom-1.5',
@@ -28,10 +30,6 @@ const { pause, resume, isActive } = useIntervalFn(() => {
 			item: 'basis-[70%]',
 		}"
 	>
-		<UTooltip :text="item.room_name">
-			<NuxtLink :to="`/tournaments/${item.id}`">
-				<NuxtImg :src="item.game_icon ?? `https://placehold.co/600x300?text=${item.room_name}`" class="rounded-lg" loading="lazy" />
-			</NuxtLink>
-		</UTooltip>
+		<NuxtImg :src="`/assets/banners/${item}`" class="w-full h-auto rounded-lg" loading="lazy" />
 	</UCarousel>
 </template>

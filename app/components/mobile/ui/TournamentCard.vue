@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Tournament } from "#shared/types/api";
 
+const userStore = useUserStore();
+
 const dayjs = useDayjs();
 const toast = useToast();
 
@@ -11,6 +13,11 @@ const props = defineProps<{
 const { joinTournament } = useEvents();
 
 const handleCardClick = async (event: Event) => {
+	if (!userStore.isAuthenticated) {
+		await navigateTo("/auth");
+		return;
+	}
+
 	const response = await joinTournament(props.item.id);
 
 	if (!response.success) {

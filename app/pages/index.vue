@@ -8,8 +8,8 @@ useHead({
 	link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
 });
 
-const userStore = useUserStore();
 const { isDesktop } = useScreen();
+const userStore = useUserStore();
 
 await callOnce(async () => {
 	if (userStore.isAuthenticated) {
