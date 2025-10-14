@@ -151,9 +151,7 @@ const handleUpdateProfile = async () => {
 
 	<div class="w-full p-6 space-y-6">
 		<div class="flex flex-col items-center">
-			<div
-				class="relative size-30 flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full"
-			>
+			<div class="relative size-30 flex flex-col items-center justify-center gap-2 bg-[#f5f5f5] border border-[#e8e8e8] rounded-full">
 				<template v-if="form.avatar">
 					<NuxtImg :src="form.avatar" alt="Avatar" class="w-full h-full object-cover rounded-full" />
 					<UTooltip text="Remove">
