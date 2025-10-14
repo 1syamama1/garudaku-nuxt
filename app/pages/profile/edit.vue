@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { CalendarDate, DateFormatter, getLocalTimeZone } from "@internationalized/date";
 
+definePageMeta({
+	layout: "clean",
+});
+
 const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
 });
 
 const dayjs = useDayjs();
-
-definePageMeta({
-	layout: "clean",
-});
 
 const toast = useToast();
 
@@ -90,7 +90,7 @@ const handleUpdateProfile = async () => {
 			city: form.city,
 			address: `${form.province}, ${form.city}`,
 			hide_age: privacy.hideAge,
-			hide_birth_date: privacy.hideDob,
+			hide_birth_date: privacy.hideBirthdate,
 			hide_province: privacy.hideProvince,
 			hide_city: privacy.hideCity,
 			enable_notification: true,

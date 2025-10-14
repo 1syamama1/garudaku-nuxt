@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { LazyAlertModal } from "#components";
 
-useHead({
-	title: "Menu | Orado",
-});
-
 definePageMeta({
 	middleware: ["auth"],
+});
+
+useHead({
+	title: "Menu | Orado",
 });
 
 const userStore = useUserStore();

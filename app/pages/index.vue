@@ -1,14 +1,6 @@
 <script setup lang="ts">
 import { useEvents, useNews } from "#imports";
-
-const userStore = useUserStore();
-const dayjs = useDayjs();
-
-const activeCategory = ref("Semua");
-
-// Use composables for data fetching
-const { tournaments, eventCategories } = useEvents();
-const { news } = useNews();
+import { useBreakpoints, breakpointsTailwind } from '@vueuse/core'
 
 definePageMeta({
 	middleware: ["auth"],
@@ -22,6 +14,22 @@ useHead({
 	],
 	link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
 });
+
+const userStore = useUserStore();
+const dayjs = useDayjs();
+
+const activeCategory = ref("Semua");
+
+// Use composables for data fetching
+const { tournaments, eventCategories } = useEvents();
+const { news } = useNews();
+
+const bp = useBreakpoints(breakpointsTailwind)
+const isDesktop = ref(false)
+
+onMounted(() => {
+  isDesktop.value = bp.greaterOrEqual('lg').value
+})
 
 await callOnce(userStore.fetchUser);
 </script>

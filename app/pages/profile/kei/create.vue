@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { StepperItem } from "@nuxt/ui";
+
 definePageMeta({
 	layout: "clean",
 });
-import type { StepperItem } from "@nuxt/ui";
 const stepper = useTemplateRef("stepper");
 const items = ref<StepperItem[]>([
 	{
