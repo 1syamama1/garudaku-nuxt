@@ -4,6 +4,11 @@ import type { StepperItem } from "@nuxt/ui";
 definePageMeta({
 	layout: "clean",
 });
+
+useHead({
+	title: "KEI Registration | Orado",
+});
+
 const stepper = useTemplateRef("stepper");
 const items = ref<StepperItem[]>([
 	{

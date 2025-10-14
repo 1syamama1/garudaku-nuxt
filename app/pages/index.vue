@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useEvents, useNews } from "#imports";
-import { useBreakpoints, breakpointsTailwind } from '@vueuse/core'
+import { useBreakpoints, breakpointsTailwind } from "@vueuse/core";
 
 definePageMeta({
 	middleware: ["auth"],
@@ -24,12 +24,12 @@ const activeCategory = ref("Semua");
 const { tournaments, eventCategories } = useEvents();
 const { news } = useNews();
 
-const bp = useBreakpoints(breakpointsTailwind)
-const isDesktop = ref(false)
+const bp = useBreakpoints(breakpointsTailwind);
+const isDesktop = ref(false);
 
 onMounted(() => {
-  isDesktop.value = bp.greaterOrEqual('lg').value
-})
+	isDesktop.value = bp.greaterOrEqual("lg").value;
+});
 
 await callOnce(userStore.fetchUser);
 </script>

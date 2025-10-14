@@ -3,6 +3,10 @@ definePageMeta({
 	layout: "clean",
 });
 
+useHead({
+	title: "Change Password | Orado",
+});
+
 const userStore = useUserStore();
 const toast = useToast();
 

@@ -5,6 +5,10 @@ definePageMeta({
 	layout: "clean",
 });
 
+useHead({
+	title: "Profile | Orado",
+});
+
 const items = [
 	{
 		label: "Aktivitas",

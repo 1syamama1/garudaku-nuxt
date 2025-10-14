@@ -5,6 +5,10 @@ definePageMeta({
 	layout: "clean",
 });
 
+useHead({
+	title: "Edit Profile | Orado",
+});
+
 const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
 });

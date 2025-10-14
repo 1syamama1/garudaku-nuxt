@@ -5,6 +5,10 @@ definePageMeta({
 	layout: "clean",
 });
 
+useHead({
+	title: "Tournament Details | Orado",
+});
+
 const toast = useToast();
 const route = useRoute();
 const tournamentID = computed(() => Number(route.params.id));
