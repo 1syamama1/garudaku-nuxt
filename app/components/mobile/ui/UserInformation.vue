@@ -43,14 +43,7 @@ const { isDesktop } = useDevice();
 				</div>
 			</div>
 
-			<UButton
-				variant="solid"
-				color="primary"
-				:size="isDesktop ? 'lg' : 'sm'"
-				to="/team/create"
-				icon="i-lucide-user-star"
-				label="Buat tim"
-			/>
+			<UButton variant="solid" color="primary" size="sm" to="/team/create" icon="i-lucide-user-star" label="Buat tim" />
 		</div>
 		<ULink
 			v-if="false"

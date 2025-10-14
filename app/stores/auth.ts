@@ -3,8 +3,8 @@ import { defineStore } from "pinia";
 interface LoginRequest {
 	username: string;
 	password: string;
-	platform?: string;
-	userAgent?: string;
+	platform: "desktop" | "mobile";
+	userAgent: string;
 }
 
 interface LoginResponse {
@@ -26,6 +26,8 @@ interface RegisterRequest {
 	province: string;
 	city: string;
 	isMobile: boolean;
+	platform: "desktop" | "mobile";
+	userAgent: string;
 }
 
 interface RegisterResponse {
@@ -91,6 +93,8 @@ export const useAuthStore = defineStore(
 			return login({
 				username: data.username,
 				password: data.password,
+				platform: data.platform,
+				userAgent: data.userAgent,
 			});
 		};
 

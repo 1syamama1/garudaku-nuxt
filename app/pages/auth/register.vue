@@ -7,8 +7,13 @@ definePageMeta({
 useHead({
 	title: "Complete Your Profile | Orado",
 });
+
+const { isDesktop } = useScreen();
 </script>
 
 <template>
-	<LazyProfileForm />
+	<NuxtLayout name="clean">
+		<LazyDesktopRegister v-if="isDesktop" />
+		<LazyMobileRegister v-else />
+	</NuxtLayout>
 </template>

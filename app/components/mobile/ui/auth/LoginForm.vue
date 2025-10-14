@@ -20,7 +20,7 @@ const handleLogin = async () => {
 		await authStore.login({
 			username: authModel.username,
 			password: authModel.password,
-			platform: userPlatform,
+			platform: userPlatform.value,
 			userAgent: userAgent,
 		});
 

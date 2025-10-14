@@ -24,12 +24,12 @@
 
 		<!-- Company Logo -->
 		<div class="w-full flex items-center justify-between px-6 py-4 bg-white">
-			<LazyNuxtImg src="/assets/logo-alt.svg" :width="160" />
+			<NuxtImg src="/assets/logo-alt.svg" :width="160" />
 
 			<div class="w-auto flex items-center justify-center gap-1">
-				<LazyNuxtImg src="https://assets.garudaku.com/contents/footer/1147554951741754253.webp" :width="40" />
-				<LazyNuxtImg src="https://assets.garudaku.com/contents/footer/6330774251741754274.webp" :width="40" />
-				<LazyNuxtImg src="https://assets.garudaku.com/contents/footer/6988611961741754287.webp" :width="40" />
+				<NuxtImg src="https://assets.garudaku.com/contents/footer/1147554951741754253.webp" :width="40" />
+				<NuxtImg src="https://assets.garudaku.com/contents/footer/6330774251741754274.webp" :width="40" />
+				<NuxtImg src="https://assets.garudaku.com/contents/footer/6988611961741754287.webp" :width="40" />
 			</div>
 		</div>
 

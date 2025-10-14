@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppBanner from "./AppBanner.vue";
+
 const hasBanner = ref<boolean>(false);
 
 defineProps({
@@ -19,7 +21,7 @@ defineProps({
 </script>
 
 <template>
-	<LazyAppBanner v-if="hasBanner" @closed="hasBanner = false" />
+	<AppBanner v-if="hasBanner" @closed="hasBanner = false" />
 	<div
 		class="w-full max-w-(--ui-container) h-15 flex items-center justify-between px-0 py-3 sm:px-2 sm:py-4 sticky z-10 shrink-0"
 		:class="{ 'top-[0]': !hasBanner, 'top-15': hasBanner, 'bg-primary': !transparent, 'bg-transparent': transparent }"

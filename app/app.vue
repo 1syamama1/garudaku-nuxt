@@ -1,3 +1,4 @@
+<script setup lang="ts"></script>
 <template>
 	<UApp
 		:toaster="{
@@ -5,11 +6,8 @@
 			duration: 1500,
 		}"
 	>
-		<UMain class="relative w-full min-h-screen max-w-(--ui-container) mx-auto">
-			<NuxtLoadingIndicator />
-			<NuxtLayout>
-				<NuxtPage :keepalive="true" />
-			</NuxtLayout>
-		</UMain>
+		<NuxtLoadingIndicator />
+
+		<NuxtPage :keepalive="true" />
 	</UApp>
 </template>

@@ -8,7 +8,7 @@ export function useScreen() {
 	const isDesktop = computed(() => breakpoints.greaterOrEqual("lg").value);
 	const isMobile = computed(() => breakpoints.smaller("lg").value);
 
-	const userPlatform = isDesktop ? "desktop" : "mobile";
+	const userPlatform = computed(() => (isDesktop.value ? "desktop" : "mobile"));
 
 	return { isDesktop, isMobile, userAgent, userPlatform };
 }

@@ -26,7 +26,15 @@ export default defineNuxtConfig({
 	components: {
 		dirs: [
 			{
-				path: "~/components",
+				path: "~/components/desktop",
+				prefix: "Desktop",
+			},
+			{
+				path: "~/components/mobile",
+				prefix: "Mobile",
+			},
+			{
+				path: "~/components/shared",
 				pathPrefix: false,
 			},
 		],

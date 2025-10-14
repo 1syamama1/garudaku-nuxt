@@ -2,6 +2,7 @@
 import type { StepperItem } from "@nuxt/ui";
 import { CalendarDate, DateFormatter, getLocalTimeZone } from "@internationalized/date";
 
+const { userAgent, userPlatform } = useScreen();
 const dayjs = useDayjs();
 const df = new DateFormatter("en-US", {
 	dateStyle: "medium",
@@ -129,6 +130,8 @@ const handleSubmit = async () => {
 			province: form.value.province,
 			city: form.value.city,
 			isMobile: isMobile,
+			platform: userPlatform.value,
+			userAgent: userAgent,
 		});
 
 		toast.add({
@@ -209,7 +212,7 @@ const handleSubmit = async () => {
 						<div class="text-2xs">Ukuran Foto Max. 2MB</div>
 
 						<div class="w-full flex items-center justify-center gap-4 bg-[#f1f1f1] rounded-lg p-4">
-							<LazyNuxtImg
+							<NuxtImg
 								src="data:image/webp;base64,UklGRoIBAABXRUJQVlA4WAoAAAAQAAAAEQAAEQAAQUxQSGYAAAABf0AgCJligSaIiIj1t84BjmrbVpsbpmFmDApioBpSR5XSSKiDSCgJYaZbeM9DRP8nAABiyDMm0pUToSU31l9PMvo7kuz+XiTnAMb8d4G1UAB3YYqWstUr0UnpnspA/aEMa2WERgZWUDgg9gAAALAFAJ0BKhIAEgA+bTKVR6QioiEoCACADYlsAQYBNmRohWIAXZmOUgN9iJm/+VWsZGjfBuA0IAD90Pjyo7dpmitrn7Vd20jykmjnkN4Xi/kwx9aGDzQZ+IOJXU+m3aII8B1q+uU79pnHoXX00a8KW/nyn/WVmL5l1/L+OQrdqfK/vlF0ENj6fLFZH8ya48iqYf9w3CkMT2zjy0DmSgetDaH49/ejEjJV/BUeU1BN++/YX/NEN//yT//vzqzX5mDBMgJqg2N/9cQ7ujs6tj1h/QjpdAgjwMTBQC5H+B8+/HtseBnE0xWnrp5h3/JzVYnBgrVSxgAAAA=="
 								class="size-8 shrink-0"
 							/>
@@ -409,7 +412,7 @@ const handleSubmit = async () => {
 		<template #verification>
 			<div class="size-full min-h-[50vh] flex flex-1 flex-col items-center justify-center px-2">
 				<div class="w-[80%] h-full mx-auto flex flex-col items-center justify-center gap-2 text-center">
-					<LazyNuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[40%] sm:w-[50%]" />
+					<NuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[40%] sm:w-[50%]" />
 					<div class="text-xl sm:text-3xl text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
 					<div class="text-sm sm:text-base text-muted font-normal">
 						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Orado
