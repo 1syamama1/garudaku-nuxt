@@ -13,6 +13,7 @@ export interface UserInfo {
 	province: string;
 	city: string;
 	address: string;
+	isVerified: boolean;
 	hideAge: boolean;
 	hideBirthdate: boolean;
 	hideProvince: boolean;
@@ -94,6 +95,7 @@ export const useUserStore = defineStore(
 					province: response.data.province,
 					city: response.data.city,
 					address: response.data.user_address,
+					isVerified: !!response.data.isverified,
 					hideAge: !!response.data.user_hide_age,
 					hideBirthdate: !!response.data.user_hide_birth_date,
 					hideProvince: !!response.data.user_hide_province,

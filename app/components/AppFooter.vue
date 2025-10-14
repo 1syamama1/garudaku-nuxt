@@ -24,7 +24,7 @@
 
 		<!-- Company Logo -->
 		<div class="w-full flex items-center justify-between px-6 py-4 bg-white">
-			<LazyNuxtImg src="https://assets.garudaku.com/contents/footer/10049935271741754083.webp" :width="160" />
+			<LazyNuxtImg src="/assets/logo-alt.svg" :width="160" />
 
 			<div class="w-auto flex items-center justify-center gap-1">
 				<LazyNuxtImg src="https://assets.garudaku.com/contents/footer/1147554951741754253.webp" :width="40" />
