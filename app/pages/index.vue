@@ -19,6 +19,8 @@ await callOnce(async () => {
 </script>
 
 <template>
-	<LazyDesktopHome v-if="isDesktop" />
-	<LazyMobileHome v-else />
+	<NuxtLayout :name="isDesktop ? 'desktop' : 'mobile'">
+		<LazyDesktopHome v-if="isDesktop" />
+		<LazyMobileHome v-else />
+	</NuxtLayout>
 </template>
