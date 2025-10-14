@@ -58,66 +58,96 @@
 			</div>
 
 			<!-- Company Additional -->
-			<div class="w-full flex items-start justify-between gap-1">
+			<div class="w-full flex items-start justify-between">
 				<!-- Feature -->
-				<div class="flex flex-col items-start justify-center gap-2">
+				<div class="flex flex-1 flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Fitur</div>
-					<UButton variant="link" to="/events" class="text-sm text-white p-0">Turnamen</UButton>
-					<UButton variant="link" to="/how-to-play" class="text-sm text-white p-0">Cara Bermain</UButton>
-					<UButton variant="link" to="/event" class="text-sm text-white p-0">Event</UButton>
-					<UButton variant="link" to="/academy" class="text-sm text-white p-0">Esports Masterclass</UButton>
+					<UButton variant="link" to="/events" class="text-sm text-white p-0 font-normal">Turnamen</UButton>
+					<UButton variant="link" to="/how-to-play" class="text-sm text-white p-0 font-normal">Cara Bermain</UButton>
+					<UButton variant="link" to="/event" class="text-sm text-white p-0 font-normal">Event</UButton>
+					<UButton variant="link" to="/academy" class="text-sm text-white p-0 font-normal">Esports Masterclass</UButton>
 				</div>
 
 				<!-- Legal -->
-				<div class="flex flex-col items-start justify-center gap-2">
+				<div class="flex flex-1 flex-col items-start justify-center gap-2">
 					<div class="text-base text-white font-bold">Legal</div>
-					<UButton variant="link" to="/legal" class="text-sm text-white p-0">Legal Notice</UButton>
-					<UButton variant="link" to="/privacy" class="text-sm text-white p-0">Privacy Policy</UButton>
-					<UButton variant="link" to="/terms-and-conditions" class="text-sm text-white p-0">Terms and Conditions</UButton>
-					<UButton variant="link" to="/faq" class="text-sm text-white p-0">Frequently Asked Questions</UButton>
+					<UButton variant="link" to="/legal" class="text-sm text-white p-0 font-normal">Legal Notice</UButton>
+					<UButton variant="link" to="/privacy" class="text-sm text-white p-0 font-normal">Privacy Policy</UButton>
+					<UButton variant="link" to="/terms-and-conditions" class="text-sm text-white p-0 font-normal"
+						>Terms and Conditions</UButton
+					>
+					<UButton variant="link" to="/faq" class="text-sm text-white p-0 font-normal">Frequently Asked Questions</UButton>
 				</div>
+			</div>
 
-				<!-- Social Media -->
-				<div class="flex flex-col items-start justify-center gap-2">
-					<div class="text-base text-white font-bold">Social Media</div>
+			<!-- Social Media -->
+			<div class="w-full flex flex-1 flex-col items-start justify-center gap-2">
+				<div class="text-base text-white font-bold">Social Media</div>
+				<div class="w-full grid grid-cols-4 items-center justify-between gap-y-4">
 					<UButton
 						variant="link"
 						to="/social/instagram"
 						target="_blank"
 						icon="i-simple-icons-instagram"
-						class="text-sm text-white p-0"
-						>Instagram</UButton
-					>
-					<UButton variant="link" to="/social/tiktok" target="_blank" icon="i-simple-icons-tiktok" class="text-sm text-white p-0"
-						>Tiktok</UButton
-					>
-					<UButton variant="link" to="/social/x" target="_blank" icon="i-simple-icons-x" class="text-sm text-white p-0"
-						>Twitter</UButton
-					>
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="Instagram"
+					/>
+					<UButton
+						variant="link"
+						to="/social/tiktok"
+						target="_blank"
+						icon="i-simple-icons-tiktok"
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="Tiktok"
+					/>
+					<UButton
+						variant="link"
+						to="/social/x"
+						target="_blank"
+						icon="i-simple-icons-x"
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="Twitter"
+					/>
 					<UButton
 						variant="link"
 						to="/social/facebook"
 						target="_blank"
 						icon="i-simple-icons-facebook"
-						class="text-sm text-white p-0"
-						>Facebook</UButton
-					>
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="Facebook"
+					/>
 					<UButton
 						variant="link"
 						to="/social/youtube"
 						target="_blank"
 						icon="i-simple-icons-youtube"
-						class="text-sm text-white p-0"
-						>Youtube</UButton
-					>
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="Youtube"
+					/>
 					<UButton
 						variant="link"
 						to="/social/linkedin"
 						target="_blank"
 						icon="i-simple-icons-linkedin"
-						class="text-sm text-white p-0"
-						>LinkedIn</UButton
-					>
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="LinkedIn"
+					/>
+					<UButton
+						variant="link"
+						to="/social/whatsapp"
+						target="_blank"
+						icon="i-simple-icons-whatsapp"
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="WhatsApp"
+					/>
+					<UButton
+						variant="link"
+						to="/social/telegram"
+						target="_blank"
+						icon="i-simple-icons-telegram"
+						class="basis-[20%] text-sm text-white p-0 font-normal"
+						label="Telegram"
+					/>
 				</div>
 			</div>
 		</div>
