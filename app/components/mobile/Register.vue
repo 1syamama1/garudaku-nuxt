@@ -46,6 +46,10 @@ const authStore = useAuthStore();
 const { isMobile } = useDevice();
 const { form, fetchProvinces, fetchCities } = useRegisterForm();
 
+if (!form.value.username || !form.value.email) {
+	await navigateTo("/auth");
+}
+
 const selectedProvince = ref<{ id: string; name: string }>();
 const provinces = shallowRef<Array<{ id: string; name: string }>>([]);
 const selectedCity = ref<{ id: string; provinceId: string; name: string }>();
@@ -143,7 +147,9 @@ const handleSubmit = async () => {
 
 		await new Promise(resolve => setTimeout(resolve, 3000));
 
-		reloadNuxtApp({ force: true, path: "/", persistState: true });
+		await navigateTo("/auth/otp");
+
+		// reloadNuxtApp({ force: true, path: "/", persistState: true });
 	} catch (error: any) {
 		const response = error.data;
 		const errors = Object.keys(response.data).reduce((acc: string[], key: string) => {
@@ -413,7 +419,7 @@ const handleSubmit = async () => {
 			<div class="size-full min-h-[50vh] flex flex-1 flex-col items-center justify-center px-2">
 				<div class="w-[80%] h-full mx-auto flex flex-col items-center justify-center gap-2 text-center">
 					<NuxtImg src="https://assets.garudaku.com/platform/img/verification.da8aad3.svg" class="w-[40%] sm:w-[50%]" />
-					<div class="text-xl sm:text-3xl text-neutral font-bold">Verifikasi Nomor Kamu Sekarang</div>
+					<div class="text-xl sm:text-3xl text-neutral font-bold">Verifikasi Email Kamu Sekarang</div>
 					<div class="text-sm sm:text-base text-muted font-normal">
 						Akun kamu belum terbuat, kamu harus memverifikasi akun kamu sebelum menggunakan Orado
 					</div>
@@ -434,6 +440,8 @@ const handleSubmit = async () => {
 			size="xl"
 			block
 		/>
+		<UButton v-else to="/auth" loading-auto label="Back" type="button" variant="outline" class="flex-1" size="xl" block />
+
 		<UButton
 			v-if="stepper?.hasNext"
 			@click="stepper?.next()"

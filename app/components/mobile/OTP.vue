@@ -1,8 +1,17 @@
 <script setup lang="ts">
+const authStore = useAuthStore();
+
 const toast = useToast();
+const { userAgent, userPlatform } = useScreen();
+
+const { form } = useRegisterForm();
+
+if (!form.value.email) {
+	await navigateTo("/auth");
+}
 
 const otpModel = reactive({
-	phone: "+6281234567890",
+	email: form.value.email,
 	code: [],
 	status: "idle",
 	attempts: 0,
@@ -62,7 +71,7 @@ const handleSubmitOTP = async () => {
 
 	toast.add({
 		title: "Success",
-		description: "Account successfully registered, please login",
+		description: "Account successfully verified!",
 		color: "success",
 		icon: "i-lucide-circle-check",
 	});
@@ -70,7 +79,14 @@ const handleSubmitOTP = async () => {
 	otpModel.code = [];
 	otpModel.attempts++;
 
-	await navigateTo("/");
+	await authStore.login({
+		username: form.value.username,
+		password: form.value.password,
+		platform: userPlatform.value,
+		userAgent: userAgent,
+	});
+
+	reloadNuxtApp({ force: true, path: "/", persistState: true });
 };
 </script>
 
@@ -108,14 +124,14 @@ const handleSubmitOTP = async () => {
 						class="size-8"
 					/>
 					<div class="text-sm font-normal text-left">
-						Kirim verifikasi SMS ke nomor: <br />
-						<span class="font-bold">{{ otpModel.phone }}</span>
+						Kirim verifikasi SMS ke email: <br />
+						<span class="font-bold">{{ otpModel.email }}</span>
 					</div>
 				</UButton>
 			</div>
 
 			<div class="text-sm text-center font-normal">
-				Nomor tidak aktif? <ULink to="/auth/register" class="font-bold underline text-primary">Ubah nomor telepon</ULink>
+				Email tidak aktif? <ULink to="/auth/register" class="font-bold underline text-primary">Ubah email</ULink>
 			</div>
 		</div>
 	</template>
@@ -136,10 +152,10 @@ const handleSubmitOTP = async () => {
 					<div class="w-16 h-1 bg-primary"></div>
 
 					<!-- Description -->
-					<div class="text-sm text-center font-normal">Kode verifikasi OTP telah dikirim melalui SMS ke:</div>
+					<div class="text-sm text-center font-normal">Kode verifikasi OTP telah dikirim melalui email ke:</div>
 				</div>
 
-				<div class="text-2xl text-neutral text-center font-bold">{{ otpModel.phone }}</div>
+				<div class="text-2xl text-neutral text-center font-bold">{{ otpModel.email }}</div>
 
 				<UPinInput v-model="otpModel.code" type="number" otp length="6" size="xl" />
 
@@ -161,6 +177,15 @@ const handleSubmitOTP = async () => {
 					label="Kirim"
 					type="button"
 					variant="solid"
+					block
+					size="xl"
+				/>
+				<UButton
+					to="/"
+					loading-auto
+					label="Skip"
+					type="button"
+					variant="outline"
 					block
 					size="xl"
 				/>

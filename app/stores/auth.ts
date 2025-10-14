@@ -90,12 +90,14 @@ export const useAuthStore = defineStore(
 				throw new Error(response.message);
 			}
 
-			return login({
-				username: data.username,
-				password: data.password,
-				platform: data.platform,
-				userAgent: data.userAgent,
-			});
+			return response;
+
+			// return login({
+			// 	username: data.username,
+			// 	password: data.password,
+			// 	platform: data.platform,
+			// 	userAgent: data.userAgent,
+			// });
 		};
 
 		const logout = async () => {
