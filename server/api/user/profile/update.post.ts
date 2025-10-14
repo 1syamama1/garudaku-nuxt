@@ -16,10 +16,10 @@ export default defineEventHandler(async event => {
 				message: "Unauthorized",
 			};
 		}
-		// console.log(body);
 
 		// Make request to external API
-		const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/profile/update`, {
+		const response = await $fetch<FrontApiResponse>(`/api/v1/users/profile/update`, {
+			baseURL: config.api.baseURL,
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",

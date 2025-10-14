@@ -34,27 +34,25 @@ export default defineNuxtConfig({
 
 	runtimeConfig: {
 		// Redis Config
-		redisHost: "127.0.0.1",
-		redisPort: 6379,
-		redisPassword: undefined,
-		redisDb: 0,
+		redis: {
+			connection: "redis",
+			host: "127.0.0.1",
+			port: 6379,
+			password: undefined,
+			db: 0,
+		},
 
 		// Database Config
-		dbConnection: "postgresql",
-		dbHost: "127.0.0.1",
-		dbPort: 5432,
-		dbUsername: "postgres",
-		dbPassword: "postgres",
-		dbName: "garudaku",
+		db: {
+			connection: "postgresql",
+			host: "127.0.0.1",
+			port: 5432,
+			username: "postgres",
+			password: "postgres",
+			name: "garudaku",
+		},
 
 		// SupernovaApi Config
-		apiBaseURL: process.env.SUPERNOVA_API_BASE_URL,
-		apiClientID: process.env.SUPERNOVA_API_CLIENT_ID,
-		apiClientSecret: process.env.SUPERNOVA_API_CLIENT_SECRET,
-		apiClientToken: process.env.SUPERNOVA_API_CLIENT_TOKEN,
-		apiPasswordID: process.env.SUPERNOVA_API_PASSWORD_ID,
-		apiPasswordSecret: process.env.SUPERNOVA_API_PASSWORD_SECRET,
-
 		api: {
 			baseURL: process.env.SUPERNOVA_API_BASE_URL,
 			clientID: process.env.SUPERNOVA_API_CLIENT_ID,
@@ -65,14 +63,10 @@ export default defineNuxtConfig({
 		},
 
 		// Session Config
-		// session: {
-		// 	name: "auth-session",
-		// 	password: "superDup3RS3creTPassw0Rd",
-		// 	cookie: {
-		// 		sameSite: "lax",
-		// 		secure: import.meta.env.PROD,
-		// 	},
-		// },
+		session: {
+			name: "auth-session",
+			password: "superDup3RS3creTPassw0Rd",
+		},
 	},
 
 	modules: [

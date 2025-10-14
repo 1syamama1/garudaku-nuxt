@@ -80,8 +80,6 @@ export const useUserStore = defineStore(
 					},
 				});
 
-				// console.log(response.data);
-
 				setUser({
 					id: response.data.id,
 					avatar: response.data.user_pic,

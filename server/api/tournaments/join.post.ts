@@ -5,8 +5,7 @@ export default defineEventHandler(async event => {
 		const config = useRuntimeConfig(event);
 
 		// Untuk POST request, ambil dari body
-		const body = await readBody(event);
-		const tournamentId = body.tournamentId;
+		const body = await readBody<{ tournamentId: number }>(event);
 
 		const authHeader = getRequestHeader(event, "Authorization");
 		if (!authHeader) {
@@ -19,7 +18,8 @@ export default defineEventHandler(async event => {
 		}
 
 		// Make request to external API
-		const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/tournament/join`, {
+		const response = await $fetch<FrontApiResponse>(`/api/v1/tournament/join`, {
+			baseURL: config.api.baseURL,
 			ignoreResponseError: true,
 			method: "POST",
 			headers: {
@@ -28,11 +28,10 @@ export default defineEventHandler(async event => {
 				Secret: "anothersupersecret",
 			},
 			body: {
-				tournament_id: tournamentId,
+				tournament_id: body.tournamentId,
 				ip: getRequestIP(event) || "127.0.0.1",
 			},
 		});
-		// console.log(response);
 
 		if (!response.success) {
 			setResponseStatus(event, 400);

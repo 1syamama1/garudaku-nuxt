@@ -13,7 +13,8 @@ export default defineEventHandler(async event => {
 		};
 	}
 
-	const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/me`, {
+	const response = await $fetch<FrontApiResponse>(`/api/v1/users/me`, {
+		baseURL: config.api.baseURL,
 		ignoreResponseError: true,
 		headers: {
 			"Content-Type": "application/json",

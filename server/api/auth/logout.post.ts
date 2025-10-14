@@ -13,7 +13,8 @@ export default defineEventHandler(async event => {
 		};
 	}
 
-	await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/logout`, {
+	await $fetch<FrontApiResponse>(`/api/v1/users/logout`, {
+		baseURL: config.api.baseURL,
 		ignoreResponseError: true,
 		method: "POST",
 		headers: {

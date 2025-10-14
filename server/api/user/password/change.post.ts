@@ -22,12 +22,9 @@ export default defineEventHandler(async event => {
 			};
 		}
 
-		console.log("=== CHANGE PASSWORD API ===");
-		console.log("Request body:", body);
-		console.log("Auth header:", authHeader);
-
 		// Make request to external API
-		const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/password/update`, {
+		const response = await $fetch<FrontApiResponse>(`/api/v1/users/password/update`, {
+			baseURL: config.api.baseURL,
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -41,11 +38,6 @@ export default defineEventHandler(async event => {
 			},
 		});
 
-		console.log("External API response:", response);
-		console.log("Response success:", response.success);
-		console.log("Response message:", response.message);
-		console.log("Response data:", response.data);
-
 		if (!response.success) {
 			console.log("❌ API returned error:", response.message);
 			setResponseStatus(event, 400);
@@ -55,8 +47,6 @@ export default defineEventHandler(async event => {
 				message: response.message,
 			};
 		}
-
-		console.log("✅ Password changed successfully!");
 
 		// Return the response data
 		return {

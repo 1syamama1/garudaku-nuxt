@@ -5,22 +5,13 @@ export default defineEventHandler(async event => {
 	try {
 		const config = useRuntimeConfig(event);
 
-		const authHeader = getRequestHeader(event, "Authorization");
-		if (!authHeader) {
-			setResponseStatus(event, 401);
-
-			return {
-				success: false,
-				message: "Unauthorized",
-			};
-		}
-
 		// Make request to external API
-		const response = await $fetch<FrontApiResponse<{ list: Tournament[] }>>(`${config.api.baseURL}/api/v1/tournament/list`, {
+		const response = await $fetch<FrontApiResponse<{ list: Tournament[] }>>(`/api/v1/tournament/list`, {
+			baseURL: config.api.baseURL,
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
-				Authorization: authHeader,
+				Authorization: `Bearer ${config.api.clientToken}`,
 			},
 		});
 

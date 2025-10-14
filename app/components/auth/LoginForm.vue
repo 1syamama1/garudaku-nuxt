@@ -2,6 +2,7 @@
 const authStore = useAuthStore();
 
 const toast = useToast();
+const { userAgent, userPlatform } = useScreen();
 
 const authModel = reactive({
 	username: "",
@@ -16,7 +17,12 @@ const isDisabled = computed(() => {
 
 const handleLogin = async () => {
 	try {
-		await authStore.login({ username: authModel.username, password: authModel.password });
+		await authStore.login({
+			username: authModel.username,
+			password: authModel.password,
+			platform: userPlatform,
+			userAgent: userAgent,
+		});
 
 		toast.add({
 			title: "Success",

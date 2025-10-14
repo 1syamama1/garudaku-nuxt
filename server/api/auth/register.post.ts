@@ -20,7 +20,8 @@ export default defineEventHandler(async event => {
 
 	const body = await readBody<RegisterRequest>(event);
 
-	const response = await $fetch<FrontApiResponse>(`${config.api.baseURL}/api/v1/users/registration`, {
+	const response = await $fetch<FrontApiResponse>(`/api/v1/users/registration`, {
+		baseURL: config.api.baseURL,
 		ignoreResponseError: true,
 		method: "POST",
 		headers: {

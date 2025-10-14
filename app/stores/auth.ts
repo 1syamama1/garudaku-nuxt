@@ -3,6 +3,8 @@ import { defineStore } from "pinia";
 interface LoginRequest {
 	username: string;
 	password: string;
+	platform?: string;
+	userAgent?: string;
 }
 
 interface LoginResponse {
@@ -52,10 +54,7 @@ export const useAuthStore = defineStore(
 		const login = async (credentials: LoginRequest) => {
 			const response = await $fetch<ApiResponse<LoginResponse>>("/api/auth/login", {
 				method: "POST",
-				body: {
-					username: credentials.username,
-					password: credentials.password,
-				},
+				body: credentials,
 			});
 
 			if (!response.success) {
