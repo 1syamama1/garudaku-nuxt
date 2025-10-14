@@ -49,7 +49,7 @@ export const useEvents = () => {
 		}
 	};
 
-	const fetchTournamentDetail = async (id: number) => {
+	const fetchTournamentDetail = async (id: string) => {
 		const { data, error } = await useFetch<ApiResponse<Tournament>>(`/api/tournaments/${id}`);
 
 		if (error.value) {
@@ -59,7 +59,7 @@ export const useEvents = () => {
 		return data.value;
 	};
 
-	const joinTournament = async (tournamentId: number) => {
+	const joinTournament = async (tournamentId: string) => {
 		const response = await $fetch<ApiResponse<{ join_url: string }>>("/api/tournaments/join", {
 			ignoreResponseError: true,
 			method: "POST",
