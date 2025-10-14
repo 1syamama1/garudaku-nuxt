@@ -11,7 +11,11 @@ useHead({
 const userStore = useUserStore();
 const { isDesktop } = useScreen();
 
-await callOnce(userStore.fetchUser);
+await callOnce(async () => {
+	if (userStore.isAuthenticated) {
+		await userStore.fetchUser();
+	}
+});
 </script>
 
 <template>
