@@ -1,17 +1,15 @@
 import { computed } from "vue";
-// import { useBreakpoints, breakpointsTailwind } from "@vueuse/core";
+import { useBreakpoints, breakpointsTailwind } from "@vueuse/core";
 
 export function useScreen() {
-	const { isDesktop: id, isMobile: im, userAgent } = useDevice();
+    const { isDesktop: deviceIsDesktop, isMobile: deviceIsMobile, userAgent } = useDevice();
 
-	// const breakpoints = useBreakpoints(breakpointsTailwind);
-	// const isDesktop = computed(() => id || breakpoints.greaterOrEqual("lg").value);
-	// const isMobile = computed(() => im || breakpoints.smaller("lg").value);
+    // Prefer device detection but also respect viewport breakpoints as a fallback
+    const breakpoints = useBreakpoints(breakpointsTailwind);
+    const isDesktop = computed(() => deviceIsDesktop || breakpoints.greaterOrEqual("lg").value);
+    const isMobile = computed(() => deviceIsMobile || breakpoints.smaller("lg").value);
 
-	const isDesktop = computed(() => false);
-	const isMobile = computed(() => true);
+    const userPlatform = computed(() => (isDesktop.value ? "desktop" : "mobile"));
 
-	const userPlatform = computed(() => (isDesktop.value ? "desktop" : "mobile"));
-
-	return { isDesktop, isMobile, userAgent, userPlatform };
+    return { isDesktop, isMobile, userAgent, userPlatform };
 }

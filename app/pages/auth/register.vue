@@ -5,15 +5,15 @@ definePageMeta({
 });
 
 useHead({
-	title: "Complete Your Profile | Orado",
+    title: "Register | Orado",
 });
 
 const { isDesktop } = useScreen();
 </script>
 
 <template>
-	<NuxtLayout name="clean">
-		<LazyDesktopRegister v-if="isDesktop" />
-		<LazyMobileRegister v-else />
-	</NuxtLayout>
+    <NuxtLayout name="clean">
+        <DesktopRegister v-if="isDesktop" />
+        <LazyMobileRegister v-else />
+    </NuxtLayout>
 </template>

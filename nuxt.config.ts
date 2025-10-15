@@ -29,6 +29,10 @@ export default defineNuxtConfig({
 				path: "~/components/desktop",
 				prefix: "Desktop",
 			},
+      {
+        path: "~/components/desktop",
+        pathPrefix: false,
+      },
 			{
 				path: "~/components/mobile",
 				prefix: "Mobile",

@@ -12,8 +12,8 @@ const { isDesktop } = useScreen();
 </script>
 
 <template>
-	<NuxtLayout name="clean">
-		<LazyDesktopAuth v-if="isDesktop" />
-		<LazyMobileAuth v-else />
-	</NuxtLayout>
+    <NuxtLayout name="clean">
+        <DesktopAuth v-if="isDesktop" />
+        <LazyMobileAuth v-else />
+    </NuxtLayout>
 </template>
